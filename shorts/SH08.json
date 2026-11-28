@@ -172,7 +172,7 @@
      }
     }
    ],
-   "motion": "on the busy Monday morning sidewalk the man in a suit runs as fast as he can with a comic determined face, the hurried working mom walks quickly behind him, the camera tracks along",
+   "motion": "on the quiet sunny sidewalk the man in a suit runs as fast as he can with a comic determined face, the working mom walks quickly behind him, the camera tracks along with the two of them",
    "must": [
     "sidewalk"
    ],
@@ -180,14 +180,15 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S5.png"
+   "key_image": "key_SH08_S5.png",
+   "video_seed_bump": 1
   },
   {
    "lines": [
     5
    ],
    "_id": "S6",
-   "plate": "a Korean apartment elevator lobby seen at eye level, closed brushed metal elevator doors, a small floor display above the doors, a call button panel, a tiled floor, no signs with letters",
+   "plate": "a Korean apartment elevator lobby seen at eye level, closed brushed metal elevator doors, a call button panel, a tiled floor, no signs with letters",
    "char": "m",
    "expr": "surprised",
    "place": {
@@ -195,7 +196,7 @@
     "cx": 0.42,
     "foot": 0.97
    },
-   "motion": "the man in a suit stares up at the floor display above the elevator doors in disbelief and taps his foot impatiently, his shoulders slump",
+   "motion": "the man in a suit stands in front of the closed elevator doors, scratches his head in disbelief and taps his foot impatiently, his shoulders slump",
    "must": [
     "elevator doors"
    ],
@@ -203,7 +204,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S6.png"
+   "key_image": "key_SH08_S6.png",
+   "video_seed_bump": 1
   },
   {
    "lines": [
@@ -267,9 +269,8 @@
   },
   {
    "lines": [
-    7
+    8
    ],
-   "end": 36.2,
    "_id": "S9",
    "plate": "a bright Korean office in the morning seen at eye level, rows of desks with computers, potted plants, large windows, no signs with letters",
    "cast": [
@@ -312,9 +313,8 @@
   },
   {
    "lines": [
-    7
+    9
    ],
-   "end": 39.8,
    "_id": "S10",
    "plate": "a Korean city street at sunset, warm orange sky, office buildings with lit windows, trees, a quiet sidewalk, no signs with letters",
    "char": "m",
@@ -336,7 +336,7 @@
   },
   {
    "lines": [
-    7
+    10
    ],
    "end": 43.4,
    "_id": "S11",
@@ -382,7 +382,7 @@
   },
   {
    "lines": [
-    7
+    10
    ],
    "_id": "S12",
    "still": true,
@@ -431,7 +431,7 @@
   },
   {
    "lines": [
-    8
+    11
    ],
    "_id": "S13",
    "plate": "a cozy Korean apartment living room at night, warm lamp light, a sofa, a window with city lights, no signs with letters",
@@ -455,7 +455,7 @@
      "flip": true
     }
    ],
-   "motion": "the wife smiles warmly and gives her tired husband a gentle pat on the shoulder, he smiles back with relief",
+   "motion": "in the warm living room the wife smiles and gently pats her tired husband on the shoulder, he smiles back with relief",
    "must": [
     "living room at night"
    ],
@@ -463,11 +463,12 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S13.png"
+   "key_image": "key_SH08_S13.png",
+   "video_seed_bump": 1
   },
   {
    "lines": [
-    9
+    12
    ],
    "_id": "S14",
    "plate": "a cozy Korean apartment room corner seen at eye level, soft beige wall, a small wooden nightstand with a round alarm clock and a small warm lamp, a framed family photo, no bed, no bunk bed, no mattress, no signs with letters, the moon shining through a small window, night, soft lamp light",
@@ -501,5 +502,10 @@
    ],
    "key_image": "key_SH08_S15.png"
   }
+ ],
+ "retake": [
+  "S5",
+  "S6",
+  "S13"
  ]
 }

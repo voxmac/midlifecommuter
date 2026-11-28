@@ -199,6 +199,67 @@
   ],
   [
    [
+    "달려라",
+    33.72,
+    34.68
+   ],
+   [
+    "달려라",
+    34.68,
+    36.04
+   ],
+   [
+    "월요일",
+    36.04,
+    36.72
+   ],
+   [
+    "아침",
+    36.72,
+    37.5
+   ]
+  ],
+  [
+   [
+    "엘리베이터는",
+    37.5,
+    39.62
+   ],
+   [
+    "왜",
+    39.62,
+    40.16
+   ],
+   [
+    "꼭대기에",
+    40.16,
+    41.32
+   ]
+  ],
+  [
+   [
+    "부장님은",
+    42.04,
+    43.78
+   ],
+   [
+    "오늘도",
+    43.78,
+    45.0
+   ],
+   [
+    "일찍",
+    45.0,
+    46.66
+   ],
+   [
+    "왔다",
+    46.66,
+    47.86
+   ]
+  ],
+  [
+   [
     "그래도",
     47.86,
     49.14
@@ -293,7 +354,11 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S5",
+  "S6",
+  "S13"
+ ],
  "keys_only": false,
  "upload": {
   "title": "알람 울리면 5분만 더… 월요일 아침 직장인 현실 | 5분만 더 #shorts",
@@ -470,7 +535,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "on the busy Monday morning sidewalk the man in a suit runs as fast as he can with a comic determined face, the hurried working mom walks quickly behind him, the camera tracks along",
+   "motion": "on the quiet sunny sidewalk the man in a suit runs as fast as he can with a comic determined face, the working mom walks quickly behind him, the camera tracks along with the two of them",
    "frames": 73,
    "cast": [
     {
@@ -511,12 +576,12 @@
     20.95,
     25.11
    ],
-   "plate": "a Korean apartment elevator lobby seen at eye level, closed brushed metal elevator doors, a small floor display above the doors, a call button panel, a tiled floor, no signs with letters",
+   "plate": "a Korean apartment elevator lobby seen at eye level, closed brushed metal elevator doors, a call button panel, a tiled floor, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit stares up at the floor display above the elevator doors in disbelief and taps his foot impatiently, his shoulders slump",
+   "motion": "the man in a suit stands in front of the closed elevator doors, scratches his head in disbelief and taps his foot impatiently, his shoulders slump",
    "frames": 73,
    "char": "m",
    "expr": "surprised",
@@ -615,7 +680,7 @@
    "id": "S9",
    "slot": [
     33.6,
-    37.2
+    37.35
    ],
    "plate": "a bright Korean office in the morning seen at eye level, rows of desks with computers, potted plants, large windows, no signs with letters",
    "camera": {
@@ -671,8 +736,8 @@
   {
    "id": "S10",
    "slot": [
-    37.2,
-    40.8
+    37.35,
+    41.85
    ],
    "plate": "a Korean city street at sunset, warm orange sky, office buildings with lit windows, trees, a quiet sidewalk, no signs with letters",
    "camera": {
@@ -680,7 +745,7 @@
     "amount": 0.04
    },
    "motion": "the man in a suit walks home along the sidewalk at sunset with tired but relieved steps, the camera follows him",
-   "frames": 65,
+   "frames": 77,
    "char": "m",
    "expr": "walk",
    "place": {
@@ -701,7 +766,7 @@
   {
    "id": "S11",
    "slot": [
-    40.8,
+    41.85,
     44.4
    ],
    "plate": "the entrance hallway of a cozy Korean apartment in the evening, warm lights, a shoe rack, a wooden floor, no signs with letters",
@@ -710,7 +775,7 @@
     "amount": 0.04
    },
    "motion": "the man in a suit stands in the entrance and smiles warmly, his little daughter and son jump up and down happily beside him to welcome him home",
-   "frames": 65,
+   "frames": 45,
    "cast": [
     {
      "char": "daughter",
@@ -831,7 +896,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the wife smiles warmly and gives her tired husband a gentle pat on the shoulder, he smiles back with relief",
+   "motion": "in the warm living room the wife smiles and gently pats her tired husband on the shoulder, he smiles back with relief",
    "frames": 69,
    "cast": [
     {

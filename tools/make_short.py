@@ -41,6 +41,8 @@ song = json.load(open(f"{ROOT}/songs/{plan['song']}.json", encoding="utf-8"))
 norm = lambda x: re.sub(r"[\W_]", "", x.lower())
 lines = [l.strip() for l in song["lyrics"].split("\n") if l.strip() and not l.strip().startswith("[")]
 starts = [l["start"] for l in tm["lines"]]; ends = [l["end"] for l in tm["lines"]]
+if len(lines) != len(starts) and all("line" in l for l in tm["lines"]):
+    lines = [l["line"] for l in tm["lines"]]   # repeated chorus lines added to the timing (MC08) - captions follow what is sung
 assert len(lines) == len(starts), (len(lines), len(starts))
 heard = tm["heard"]
 SKIP = plan.get("skip", round(starts[0] - 1.0, 2) if (starts[0] > 2.0 or starts[0] < 0.7) else 0.0)   # user: first sung line at 1 s
