@@ -320,7 +320,7 @@ def wan_prompt(s):
     return (split_neg(s["motion"])[0] + steady + ", one continuous shot, the same place and the same characters with the same faces "
             "and designs as in the first frame, only these characters move, pixar style 3d animation, smooth natural motion, cinematic")
 
-def members_mask(shot, grow=0.09, extra=()):
+def members_mask(shot, grow=0.09, extra=(), soft=True):
     """Where the characters are in the keyframe (their real cutout shapes, placed exactly as composite() does), grown by
     `grow` of each character's size so arms, bending and small steps stay inside, plus extra zones [x0,y0,x1,y1] (0-1)
     where background motion is wanted (a bus pulling away, lights switching on). Soft edged. L mode, W x H."""
@@ -342,7 +342,42 @@ def members_mask(shot, grow=0.09, extra=()):
     d = ImageDraw.Draw(m)
     for z in extra: d.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=255)
     for z in shot.get("freeze_zones", []): d.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=0)   # always the keyframe (a clock face)
-    return m.filter(ImageFilter.GaussianBlur(18))
+    return m.filter(ImageFilter.GaussianBlur(18)) if soft else m
+
+TRACK_SCRIPT = r'''
+import sys, numpy as np
+from scipy import ndimage
+from PIL import Image
+from rembg import remove, new_session
+frames = np.load(sys.argv[1]); seed = np.load(sys.argv[2]) > 127; out = sys.argv[3]
+T, h, w, _ = frames.shape; ses = new_session("isnet-general-use")
+reach = ndimage.generate_binary_structure(2, 1); near = max(3, int(0.03 * h))
+prev = seed; masks = np.zeros((T, h, w), np.uint8)
+for t in range(T):
+    fg = np.array(remove(Image.fromarray(frames[t]), session=ses, only_mask=True)) > 100
+    lab, n = ndimage.label(fg)
+    zone = ndimage.binary_dilation(prev, reach, iterations=near)
+    keep = np.zeros_like(fg)
+    for i in range(1, n + 1):   # only shapes that continue a character from the frame before; a new shape is a new person
+        c = lab == i
+        if (c & zone).sum() > 0.3 * c.sum(): keep |= c
+    keep &= ndimage.binary_dilation(prev, reach, iterations=2 * near)   # a shape that grew into the background is cut back
+    if keep.sum() < 0.3 * prev.sum(): keep = prev   # the cut-out missed this frame: keep the last good one
+    masks[t] = keep * 255; prev = keep
+np.save(out, masks)
+'''
+
+def track_members(frames, seed):
+    """Per-frame character masks: rembg finds the foreground in every frame, and only the shapes that continue the
+    characters of the keyframe (frame by frame) are kept. A running man is followed across the frame; a passer-by the
+    video model invents is a new shape and stays out (SH08 S5: a fixed keyframe mask either cut the runner or let a
+    whole street of background through)."""
+    py = venv("rbg", ["rembg[cpu]"])
+    np.save("/tmp/trk_frames.npy", frames); np.save("/tmp/trk_seed.npy", seed)
+    open("/tmp/track_run.py", "w").write(TRACK_SCRIPT)
+    r = subprocess.run([py, "/tmp/track_run.py", "/tmp/trk_frames.npy", "/tmp/trk_seed.npy", "/tmp/trk_masks.npy"], capture_output=True, text=True)
+    if r.returncode: print(r.stderr[-3000:]); return None
+    return np.load("/tmp/trk_masks.npy")
 
 def bg_lock(shot, key_png, video):
     """Root fix for things the video model invents in the background (SH07/SH08: scooters, riders, a bicycle, a neon sign,
@@ -356,10 +391,31 @@ def bg_lock(shot, key_png, video):
     w, h = map(int, re.search(r", (\d{2,5})x(\d{2,5})", probe).groups())
     fps = float((re.search(r"(\d+(?:\.\d+)?) fps", probe) or [None, 16])[1])
     frames = np.frombuffer(pr, np.uint8).reshape(-1, h, w, 3)
-    m = np.array(members_mask(shot, shot.get("lock_grow", 0.09), shot.get("move_zones", [])).resize((w, h), Image.BILINEAR)).astype(np.float32)[..., None] / 255
     key = np.array(Image.open(key_png).convert("RGB").resize((w, h), Image.LANCZOS)).astype(np.float32)
-    wbg = 1 - m; out = np.empty_like(frames)
+    static = np.array(members_mask(shot, shot.get("lock_grow", 0.09), shot.get("move_zones", [])).resize((w, h), Image.BILINEAR)).astype(np.float32) / 255
+    trk = None
+    if shot.get("track", True):
+        seed = np.array(members_mask(shot, 0.0, soft=False).resize((w, h), Image.NEAREST))
+        trk = track_members(frames, seed)
+        log("bg lock: tracking", "ok" if trk is not None else "failed - fixed mask")
+    # where the characters were in the keyframe must also come from the video (the keyframe has them there: a ghost)
+    base = np.array(members_mask(shot, 0.04, soft=False).resize((w, h), Image.NEAREST)) > 127
+    zones = Image.new("L", (W, H), 0); dz = ImageDraw.Draw(zones)
+    for z in shot.get("move_zones", []): dz.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=255)
+    zones = np.array(zones.resize((w, h), Image.NEAREST)) > 127
+    frz = Image.new("L", (W, H), 0); dz = ImageDraw.Draw(frz)
+    for z in shot.get("freeze_zones", []): dz.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=255)
+    frz = np.array(frz.resize((w, h), Image.NEAREST)) > 127
+    g = max(2, int(0.025 * h))
+    out = np.empty_like(frames)
     for i, f in enumerate(frames):
+        if trk is None: m = static
+        else:
+            mm = Image.fromarray(((trk[i] > 127) | base | zones).astype(np.uint8) * 255)
+            mm = mm.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1))
+            mm = np.array(mm); mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face), even if the cut-out took it in
+            m = np.array(Image.fromarray(mm).filter(ImageFilter.GaussianBlur(max(2, g // 2)))).astype(np.float32) / 255
+        m = m[..., None]; wbg = 1 - m
         f = f.astype(np.float32)
         # follow the model's slow colour/light drift so the seam does not show
         shift = np.clip(((f - key) * wbg).sum((0, 1)) / max(1.0, float(wbg.sum())), -12, 12)

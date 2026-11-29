@@ -99,3 +99,14 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   character needs lock_grow ~0.35 or the keyframe shows through where the body moved (ghost hair/briefcase);
   freeze_zones [[x0,y0,x1,y1]] force the keyframe (clock faces, signs) even inside a character's area. Check the mask
   (red = keyframe) before spending GPU: tools members_mask() preview.
+
+## Background lock v3: tracked characters, checked plan keys (SH08, 2026-11-29)
+- Root cause of the SH08 retake that changed nothing: `lock_grow` and `freeze_zones` were written in shorts/SH08.json
+  but make_short.py copied only a fixed list of scene keys, so the renderer never saw them. make_short now **stops on any
+  unknown scene key** (PASS_KEYS = sent to the renderer, SCENE_KEYS = used by make_short). Add a new key to one of them.
+- A fixed keyframe mask cannot follow a running character (too small = ghost limbs, too big = invented street people
+  come through). bg_lock now **tracks the characters per frame**: rembg (isnet) on every frame, keep only shapes that
+  continue last frame's characters (new shapes = invented passers-by stay out), plus the characters' keyframe area
+  (else the keyframe's copy of them shows as a ghost). `freeze_zones` always show the keyframe. `track: false` = old
+  fixed mask. Costs ~3-5 min CPU per shot.
+- After a retake, check `episodes/SHxx.json` really carries the fields you changed before dispatching.

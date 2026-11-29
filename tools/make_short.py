@@ -4,6 +4,10 @@ Plan: {"id", "song": "MC01", "pick": 1, "scenes": [{"lines": [0, 1] | "intro" | 
 Every scene is a still keyframe (plate + M cutout + light harmonising pass) with a slow camera move; captions are the
 song's words, timed letter by letter from the Whisper alignment, coloured in karaoke style."""
 import json, os, re, sys, difflib
+PASS_KEYS = ("must", "avoid", "avoid_key", "props", "key_seed", "still", "key_image",
+             "bg_lock", "lock_grow", "move_zones", "freeze_zones", "track", "video_seed")
+SCENE_KEYS = set(PASS_KEYS) | {"_id", "_n", "lines", "end", "vend", "plate", "motion", "expr", "place", "camera", "cast", "char",
+                               "flip", "extras", "dressed_for_work", "flashback"}
 
 def _free_layouts(sc):
     """Layouts whose text area does not cover a face in this scene (from the cast placements)."""
@@ -162,9 +166,12 @@ for n, sc in enumerate(plan["scenes"]):
     else:
         shot.update({"char": sc["char"] if "char" in sc else plan.get("lead", "m"), "expr": sc.get("expr"), "place": place})
     if sc.get("extras"): shot["extras"] = sc["extras"]   # passers-by, commuters, elderly people in the background
-    for k in ("must", "avoid", "avoid_key", "props", "key_seed", "still", "key_image"):   # scene-specific checks: what the keyframe must show, what must not happen in the shot
-        if sc.get(k): shot[k] = sc[k]
+    for k in PASS_KEYS:   # scene-specific checks and per-shot render settings, copied as they are
+        if k in sc: shot[k] = sc[k]
     shots.append(shot)
+unknown = sorted({k for sc in plan["scenes"] for k in sc} - SCENE_KEYS)
+if unknown:   # SH08: lock_grow/freeze_zones were written in the plan but never reached the renderer - a silently ignored fix
+    sys.exit(f"unknown scene keys {unknown}: add them to PASS_KEYS (passed to the renderer) or SCENE_KEYS")
 spec = {"id": plan["id"], "slug": plan["slug"], "format": "mv", "aspect": "9:16", "lead": plan.get("lead", "m"),
         "song": {"file": f"{plan['song']}_v{plan['pick']}", "at": max(0.0, -SKIP), "skip": max(0.0, SKIP), "sfx_vol": 0.0,
                  **({"segments": [[COLD[1], COLD[2]], [COLD[4], None]]} if COLD else {})},

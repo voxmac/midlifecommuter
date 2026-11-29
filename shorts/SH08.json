@@ -181,7 +181,6 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_image": "key_SH08_S5.png",
-   "video_seed_bump": 1,
    "camera": {
     "move": "pan_right",
     "amount": 0.06
@@ -209,8 +208,7 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S6.png",
-   "video_seed_bump": 1
+   "key_image": "key_SH08_S6.png"
   },
   {
    "lines": [
@@ -468,8 +466,7 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S13.png",
-   "video_seed_bump": 1
+   "key_image": "key_SH08_S13.png"
   },
   {
    "lines": [

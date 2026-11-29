@@ -567,7 +567,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S5.png"
+   "key_image": "key_SH08_S5.png",
+   "lock_grow": 0.35
   },
   {
    "id": "S6",
@@ -959,7 +960,15 @@
     "Are there two beds in the picture?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S14.png"
+   "key_image": "key_SH08_S14.png",
+   "freeze_zones": [
+    [
+     0.5,
+     0.54,
+     0.9,
+     0.72
+    ]
+   ]
   },
   {
    "id": "S15",
