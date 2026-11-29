@@ -349,7 +349,7 @@ import sys, numpy as np
 from scipy import ndimage
 from PIL import Image
 from rembg import remove, new_session
-frames = np.load(sys.argv[1]); seed = np.load(sys.argv[2]) > 127; out = sys.argv[3]
+frames = np.load(sys.argv[1]); seed = np.load(sys.argv[2]) > 127; out = sys.argv[3]; strict = len(sys.argv) > 4
 T, h, w, _ = frames.shape; ses = new_session("isnet-general-use")
 reach = ndimage.generate_binary_structure(2, 1); near = max(3, int(0.03 * h))
 prev = seed; masks = np.zeros((T, h, w), np.uint8)
@@ -362,12 +362,12 @@ for t in range(T):
         c = lab == i
         if (c & zone).sum() > 0.3 * c.sum(): keep |= c
     keep &= ndimage.binary_dilation(prev, reach, iterations=2 * near)   # a shape that grew into the background is cut back
-    if keep.sum() < 0.3 * prev.sum(): keep = prev   # the cut-out missed this frame: keep the last good one
+    if keep.sum() < 0.3 * prev.sum() and not strict: keep = prev   # the cut-out missed this frame: keep the last good one
     masks[t] = keep * 255; prev = keep
 np.save(out, masks)
 '''
 
-def track_members(frames, seed):
+def track_members(frames, seed, strict=False):
     """Per-frame character masks: rembg finds the foreground in every frame, and only the shapes that continue the
     characters of the keyframe (frame by frame) are kept. A running man is followed across the frame; a passer-by the
     video model invents is a new shape and stays out (SH08 S5: a fixed keyframe mask either cut the runner or let a
@@ -375,15 +375,35 @@ def track_members(frames, seed):
     py = venv("rbg", ["rembg[cpu]"])
     np.save("/tmp/trk_frames.npy", frames); np.save("/tmp/trk_seed.npy", seed)
     open("/tmp/track_run.py", "w").write(TRACK_SCRIPT)
-    r = subprocess.run([py, "/tmp/track_run.py", "/tmp/trk_frames.npy", "/tmp/trk_seed.npy", "/tmp/trk_masks.npy"], capture_output=True, text=True)
+    r = subprocess.run([py, "/tmp/track_run.py", "/tmp/trk_frames.npy", "/tmp/trk_seed.npy", "/tmp/trk_masks.npy"] + (["strict"] if strict else []), capture_output=True, text=True)
     if r.returncode: print(r.stderr[-3000:]); return None
     return np.load("/tmp/trk_masks.npy")
+
+def lock_applies(shot):
+    return not (shot.get("bg_lock") is False or CAMERA_WORDS.search(shot.get("motion", "")) or not shot_members(shot))
+
+def make_clean_plate(shot, key_png):
+    """The keyframe's background with the characters painted out (SDXL repaints only their area, the rest is the keyframe
+    pixel for pixel). bg_lock shows it where a character was in the keyframe but no longer is in this frame - a head that
+    bobs down while running, a step to the side. Before: that spot came from the video and showed whatever Wan put there
+    (SH08 S5 v4: a tree trunk flickering above the runner's head)."""
+    if not lock_applies(shot): return None
+    out = key_png.replace(".png", "_clean.png")
+    kim = Image.open(key_png).convert("RGB")
+    m = members_mask(shot, 0.08, soft=False).resize(kim.size, Image.NEAREST)
+    mp = f"/tmp/cleanmask_{shot['id']}.png"; m.convert("RGB").save(mp)
+    plate, pneg = split_neg(shot["plate"]); pneg = (", " + pneg) if pneg else ""
+    f, _ = gen_image(f"{plate}, empty background, {PLATE_STYLE}", neg=PLATE_NEG + ", man, woman, child, face, body, legs, suit, bag" + pneg,
+                     w=kim.width, h=kim.height, init=key_png, mask=mp, denoise=1.0, prefix=f"C_{shot['id']}")
+    soft = m.filter(ImageFilter.GaussianBlur(6))
+    Image.composite(Image.open(f).convert("RGB").resize(kim.size, Image.LANCZOS), kim, soft).save(out)
+    log("clean plate", shot["id"]); return out
 
 def bg_lock(shot, key_png, video):
     """Root fix for things the video model invents in the background (SH07/SH08: scooters, riders, a bicycle, a neon sign,
     doubled clock hands): every frame keeps the approved keyframe outside the characters' area; only the characters (and
     any 'move_zones') come from the video. Off for camera moves (the whole picture must move) or bg_lock: false."""
-    if shot.get("bg_lock") is False or CAMERA_WORDS.search(shot.get("motion", "")) or not shot_members(shot):
+    if not lock_applies(shot):
         return False
     ff = ffmpeg_bin()
     pr = subprocess.run([ff, "-v", "error", "-i", video, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
@@ -412,12 +432,21 @@ def bg_lock(shot, key_png, video):
     # freezing that area once the characters left (a "clean plate" from the video): motion blur outside the cut-out got
     # frozen into patchy smears. The real fix is that characters stay in the picture: the motion says so, and a shot whose
     # tracked characters shrink away is failed below and made again (SH08 S5 v3: both ran out, a stranger walked in).
-    plate = key
+    plate = key; use_base = True
+    cp = key_png.replace(".png", "_clean.png")
+    if trk is not None and os.path.exists(cp):
+        clean = np.array(Image.open(cp).convert("RGB").resize((w, h), Image.LANCZOS))
+        left = track_members(clean[None], seed, strict=True)   # a character the repaint failed to remove (it continues the keyframe's shape)
+        if left is not None and (left[0] > 127).sum() < 0.15 * max(1, (seed > 127).sum()):
+            soft = np.array(Image.fromarray(base.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)[..., None] / 255
+            plate = key * (1 - soft) + clean.astype(np.float32) * soft; use_base = False
+            log("bg lock: clean plate behind the characters")
+        else: log("bg lock: clean plate still shows a character - video used there")
     for i, f in enumerate(frames):
         f = f.astype(np.float32)
         if trk is None: m = static
         else:
-            mm = Image.fromarray(((trk[i] > 127) | base | zones).astype(np.uint8) * 255)
+            mm = Image.fromarray(((trk[i] > 127) | (base & use_base) | zones).astype(np.uint8) * 255)
             mm = np.array(mm.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1)))
             mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face), even if the cut-out took it in
             m = np.array(Image.fromarray(mm).filter(ImageFilter.GaussianBlur(max(2, g // 2)))).astype(np.float32) / 255

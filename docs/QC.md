@@ -115,3 +115,8 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   not say "on the spot / stays in the same place" (travel comes from the edit's camera pan); bg_lock measures the tracked
   character area and a shot whose characters shrink below 60 % of the start fails QC and is made again. Tried freezing the
   vacated area from the video: motion blur got frozen as patches - rejected.
+- v4 (SH08-1129-2037): characters stayed in the picture (on-the-spot running works). Left: where a character stood in the
+  keyframe but not in a later frame (the runner's head bobbing down) the video's background showed - a tree trunk
+  flickering above his head. Fix: `make_clean_plate` paints the characters out of the keyframe with masked SDXL (only
+  their area; checked with the tracker that no character is left) and bg_lock shows that clean plate there. If the
+  repaint still contains a character, the video is used there as before (logged).

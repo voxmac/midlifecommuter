@@ -98,6 +98,9 @@ def produce(spec):
             if spec.get("keys_only"):   # preview run: keyframes only (minutes), looked at before any Wan GPU time is spent
                 report["minutes_total"] = round((time.time() - t0) / 60, 1)
                 json.dump(report, open(f"{E}/report.json", "w"), indent=1, ensure_ascii=False); log("DONE keys only"); return
+            for s in [x for x in todo if not x.get("still") and not x.get("lipsync")]:
+                try: make_clean_plate(s, f"{E}/keys/{s['id']}.png")   # background behind the characters, for bg_lock
+                except Exception as ex: log("clean plate", s["id"], "failed:", ex)
             for s in [x for x in todo if x.get("still")]:
                 still_clip(f"{E}/keys/{s['id']}.png", shot_files[s["id"]], s.get("dur", 5.0))
                 report["shots"][s["id"]]["still"] = True
