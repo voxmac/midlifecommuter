@@ -384,10 +384,13 @@ def soundtrack(spec, tl, total, motion, out_wav, voice_tl=(), chapter=False):
         else:
             sk = int(spec["song"].get("skip", 0.0) * SR)   # Shorts start close to the first sung line
             if sk: a_ = a_[sk:].copy(); fi = min(len(a_), int(0.25 * SR)); a_[:fi] *= np.linspace(0, 1, fi)[:, None]
-        fo = int(1.5 * SR)   # the Short may end before the song does: fade out over the last 1.5 s
-        if len(a_) > N: a_ = a_[:N].copy()
-        if len(a_) >= fo and len(a_) >= N - 5: a_[-fo:] *= np.linspace(1, 0, fo)[:, None]
-        music = np.zeros(N); i0 = int(spec["song"].get("at", 0.0) * SR); n_ = min(N - i0, len(a_))
+        # the Short ends before the song does: a gentle tail (user: never cut off). Cut at what fits AFTER the start offset
+        # (at > 0 used to cut the last second without any fade - SH08), then fade over the last 2.5 s with an ease-out curve.
+        i0 = int(spec["song"].get("at", 0.0) * SR); room = N - i0
+        fo = int(spec["song"].get("fade_out", 2.5) * SR)
+        if len(a_) > room: a_ = a_[:room].copy()
+        if len(a_) >= fo and len(a_) >= room - 5: a_[-fo:] *= (np.cos(np.linspace(0, np.pi, fo)) * 0.5 + 0.5)[:, None]
+        music = np.zeros(N); n_ = min(N - i0, len(a_))
         song_lr = np.zeros((N, 2)); song_lr[i0:i0 + n_] = a_[:n_]
     else:
         music = make_music(N, sections, rests, slow, finale_t) * spec.get("music_vol", 1.0)

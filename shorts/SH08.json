@@ -6,7 +6,7 @@
  "seconds": 66.0,
  "gpu": "T4",
  "lead": "m",
- "outro_sec": 3.0,
+ "outro_sec": 4.5,
  "qc": true,
  "keys_only": false,
  "key_variants": 2,
@@ -493,7 +493,12 @@
     "Are there two beds in the picture?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S14.png"
+   "key_image": "key_SH08_S14.png",
+   "still": true,
+   "camera": {
+    "move": "push",
+    "amount": 0.05
+   }
   },
   {
    "lines": "outro",
@@ -509,6 +514,6 @@
   }
  ],
  "retake": [
-  "S5"
+  "S14"
  ]
 }

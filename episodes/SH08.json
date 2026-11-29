@@ -355,7 +355,7 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S5"
+  "S14"
  ],
  "keys_only": false,
  "upload": {
@@ -939,7 +939,7 @@
    "plate": "a cozy Korean apartment room corner seen at eye level, soft beige wall, a small wooden nightstand with a round alarm clock and a small warm lamp, a framed family photo, no bed, no bunk bed, no mattress, no signs with letters, the moon shining through a small window, night, soft lamp light",
    "camera": {
     "move": "push",
-    "amount": 0.04
+    "amount": 0.05
    },
    "motion": "the man sleeps deeply and peacefully in his bed under the blanket with a happy smile, moonlight shines in, the warm lamp glows",
    "frames": 77,
@@ -959,13 +959,14 @@
     "Are there two beds in the picture?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
+   "still": true,
    "key_image": "key_SH08_S14.png"
   },
   {
    "id": "S15",
    "slot": [
     56.2,
-    58.9
+    60.4
    ],
    "plate": "a quiet Korean apartment complex at night under a big full moon and stars, a few warm lit windows, trees, no vehicles, no signs with letters",
    "camera": {
@@ -973,7 +974,7 @@
     "amount": 0.04
    },
    "motion": "the moon glows over the sleeping apartment complex",
-   "frames": 49,
+   "frames": 73,
    "char": null,
    "expr": null,
    "place": {

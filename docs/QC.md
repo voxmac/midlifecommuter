@@ -90,3 +90,8 @@ animated scenes; motions where someone walks toward another person or object.
 Wan runs at cfg 1, so its negative prompt does nothing and every word in the positive prompt pulls. The fixed suffix said
 "nobody else enters ... every scooter or bicycle keeps its rider" -> delivery scooters rode through 5 of 15 SH07 shots (even an
 office lobby). The suffix now only describes what should be seen, and 'no X' phrases are stripped from the motion text.
+
+## Clocks and endings (SH08, 2026-11-29)
+- Wan doubles clock hands when a clock is in an animated shot: a scene with a clock face in view is a still, or the clock is small/out of focus.
+- Ending: the song was cut without a fade when it starts later than 0 s (at > 0). edit.py now cuts at what fits after the offset and
+  eases out over 2.5 s; outro_sec default 4.5 (last line + ~2 s ringing out + fade).

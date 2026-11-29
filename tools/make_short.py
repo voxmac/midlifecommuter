@@ -139,7 +139,7 @@ for x in notes: print("note:", x)
 if errors:
     print("\n".join("LINT: " + e for e in errors)); sys.exit("scene plan has problems; fix them before spending GPU time")
 total = round(plan["seconds"] - SKIP, 2)
-total = min(total, round(ends[-1] + plan.get("outro_sec", 4.0), 2))   # no long instrumental tail either
+total = min(total, round(ends[-1] + plan.get("outro_sec", 4.5), 2))   # last line + ~2 s of ringing out + 2.5 s fade   # no long instrumental tail either
 shots = []
 for n, sc in enumerate(plan["scenes"]):
     ls = sc["lines"]
