@@ -223,7 +223,7 @@
     "cx": 0.5,
     "foot": 0.97
    },
-   "motion": "the green bus behind him pulls away and drives off down the road, the man in a suit watches it go with his mouth wide open and his arms dropping",
+   "motion": "the green bus behind him drives forward to the left, front first, and leaves the picture on the left side, the man in a suit stands on the spot and watches it go with his mouth wide open and his arms dropping",
    "must": [
     "a green bus"
    ],
@@ -231,7 +231,15 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH08_S7.png"
+   "key_image": "key_SH08_S7.png",
+   "move_zones": [
+    [
+     0.0,
+     0.58,
+     1.0,
+     0.84
+    ]
+   ]
   },
   {
    "lines": [
@@ -518,6 +526,7 @@
   }
  ],
  "retake": [
-  "S5"
+  "S5",
+  "S7"
  ]
 }

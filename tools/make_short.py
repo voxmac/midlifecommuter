@@ -118,6 +118,10 @@ for n, sc in enumerate(plan["scenes"]):
     if _re.search(r"\b(walks?|steps?|moves?|goes|comes) (over |up )?(to|toward|towards|into|around|across)\b", motion) and \
             len(sc.get("cast") or []) + len(sc.get("props") or []) > 1:
         errors.append(f"{tag}: someone walks toward another person/object - the video model walks through furniture; start them in the end position and animate only small moves (bend, turn, lean, reach)")
+    if not sc.get("still") and _re.search(r"\b(bus|car|taxi|train|subway|truck)\b", motion) and \
+            _re.search(r"\b(drives?|pulls? (away|out|off)|leaves?|departs?|moves? off)\b", motion) and \
+            not (_re.search(r"to the (left|right)", motion) and "front first" in motion):
+        errors.append(f"{tag}: a leaving vehicle needs its direction from the keyframe: 'drives forward to the left/right, front first' (look where its windscreen is) - SH08 S7 bus drove off backwards")
     if not sc.get("still") and _re.search(r"\b(runs?|running|walks?|walking|hurr(y|ies)|rush(es)?|dash(es)?)\b", motion) and \
             not _re.search(r"on the spot|in place|stays? in the (same place|middle)", motion):
         errors.append(f"{tag}: runners and walkers leave the picture within 3 s (SH08 S5); say 'runs on the spot ... stays in the same place in the picture' and let the edit's camera pan give the travel")

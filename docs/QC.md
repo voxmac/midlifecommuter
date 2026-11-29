@@ -120,3 +120,8 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   flickering above his head. Fix: `make_clean_plate` paints the characters out of the keyframe with masked SDXL (only
   their area; checked with the tracker that no character is left) and bg_lock shows that clean plate there. If the
   repaint still contains a character, the video is used there as before (logged).
+- v5 (SH08-1129-2234): trunk gone, but the SDXL masked repaint filled the hole with haze - a blurry halo above the head.
+  Clean plate now from Qwen-Image-Edit ("remove the people, keep everything else") colour-matched to the keyframe; SDXL
+  only as fallback. S7: the bus drove away backwards (its windscreen faces left, Wan moved it right). Vehicle motions
+  must name the direction from the keyframe ("drives forward to the left, front first") - lint enforces it - and the
+  road strip is a `move_zones` band so bg_lock lets the bus move.

@@ -383,21 +383,34 @@ def lock_applies(shot):
     return not (shot.get("bg_lock") is False or CAMERA_WORDS.search(shot.get("motion", "")) or not shot_members(shot))
 
 def make_clean_plate(shot, key_png):
-    """The keyframe's background with the characters painted out (SDXL repaints only their area, the rest is the keyframe
-    pixel for pixel). bg_lock shows it where a character was in the keyframe but no longer is in this frame - a head that
-    bobs down while running, a step to the side. Before: that spot came from the video and showed whatever Wan put there
-    (SH08 S5 v4: a tree trunk flickering above the runner's head)."""
+    """The keyframe's background with the characters taken out. bg_lock shows it where a character was in the keyframe but
+    no longer is in this frame (a head that bobs down while running, a step to the side); before, that spot came from the
+    video and showed whatever Wan put there (SH08 S5 v4: a tree trunk flickering above the runner's head).
+    Qwen-Image-Edit removes people with real background detail; plain SDXL masked repaint (the first try, v5) filled the
+    hole with soft haze that showed as a blurry halo above the head. SDXL stays as the fallback."""
     if not lock_applies(shot): return None
     out = key_png.replace(".png", "_clean.png")
     kim = Image.open(key_png).convert("RGB")
     m = members_mask(shot, 0.08, soft=False).resize(kim.size, Image.NEAREST)
-    mp = f"/tmp/cleanmask_{shot['id']}.png"; m.convert("RGB").save(mp)
-    plate, pneg = split_neg(shot["plate"]); pneg = (", " + pneg) if pneg else ""
-    f, _ = gen_image(f"{plate}, empty background, {PLATE_STYLE}", neg=PLATE_NEG + ", man, woman, child, face, body, legs, suit, bag" + pneg,
-                     w=kim.width, h=kim.height, init=key_png, mask=mp, denoise=1.0, prefix=f"C_{shot['id']}")
-    soft = m.filter(ImageFilter.GaussianBlur(6))
-    Image.composite(Image.open(f).convert("RGB").resize(kim.size, Image.LANCZOS), kim, soft).save(out)
-    log("clean plate", shot["id"]); return out
+    try:
+        ensure("edit")
+        f, _, _ = gen_edit(key_png, "Remove all the people from the picture completely and show the background that was behind them: "
+                           "the same street, buildings, trees and light. Keep everything else exactly the same.", prefix=f"C_{shot['id']}")
+        how = "qwen"
+    except Exception as ex:
+        log("clean plate: qwen edit failed, SDXL instead:", ex)
+        ensure("image")
+        mp = f"/tmp/cleanmask_{shot['id']}.png"; m.convert("RGB").save(mp)
+        plate, pneg = split_neg(shot["plate"]); pneg = (", " + pneg) if pneg else ""
+        f, _ = gen_image(f"{plate}, empty background, {PLATE_STYLE}", neg=PLATE_NEG + ", man, woman, child, face, body, legs, suit, bag" + pneg,
+                         w=kim.width, h=kim.height, init=key_png, mask=mp, denoise=1.0, prefix=f"C_{shot['id']}")
+        how = "sdxl"
+    gen = np.array(Image.open(f).convert("RGB").resize(kim.size, Image.LANCZOS)).astype(np.float32)
+    k = np.array(kim).astype(np.float32); out_m = np.array(m) < 128
+    gen += (k[out_m].mean(0) - gen[out_m].mean(0))   # same overall colour as the keyframe around the hole
+    soft = np.array(m.filter(ImageFilter.GaussianBlur(3))).astype(np.float32)[..., None] / 255
+    Image.fromarray(np.clip(k * (1 - soft) + gen * soft, 0, 255).astype(np.uint8)).save(out)
+    log("clean plate", shot["id"], how); return out
 
 def bg_lock(shot, key_png, video):
     """Root fix for things the video model invents in the background (SH07/SH08: scooters, riders, a bicycle, a neon sign,
@@ -438,8 +451,7 @@ def bg_lock(shot, key_png, video):
         clean = np.array(Image.open(cp).convert("RGB").resize((w, h), Image.LANCZOS))
         left = track_members(clean[None], seed, strict=True)   # a character the repaint failed to remove (it continues the keyframe's shape)
         if left is not None and (left[0] > 127).sum() < 0.15 * max(1, (seed > 127).sum()):
-            soft = np.array(Image.fromarray(base.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)[..., None] / 255
-            plate = key * (1 - soft) + clean.astype(np.float32) * soft; use_base = False
+            plate = clean.astype(np.float32); use_base = False   # outside the characters' area it is the keyframe pixel for pixel already
             log("bg lock: clean plate behind the characters")
         else: log("bg lock: clean plate still shows a character - video used there")
     for i, f in enumerate(frames):
