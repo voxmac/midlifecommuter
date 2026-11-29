@@ -408,18 +408,28 @@ def bg_lock(shot, key_png, video):
     frz = np.array(frz.resize((w, h), Image.NEAREST)) > 127
     g = max(2, int(0.025 * h))
     out = np.empty_like(frames)
+    # Where the characters stand in the keyframe always comes from the video (the keyframe has them drawn there). Tried
+    # freezing that area once the characters left (a "clean plate" from the video): motion blur outside the cut-out got
+    # frozen into patchy smears. The real fix is that characters stay in the picture: the motion says so, and a shot whose
+    # tracked characters shrink away is failed below and made again (SH08 S5 v3: both ran out, a stranger walked in).
+    plate = key
     for i, f in enumerate(frames):
+        f = f.astype(np.float32)
         if trk is None: m = static
         else:
             mm = Image.fromarray(((trk[i] > 127) | base | zones).astype(np.uint8) * 255)
-            mm = mm.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1))
-            mm = np.array(mm); mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face), even if the cut-out took it in
+            mm = np.array(mm.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1)))
+            mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face), even if the cut-out took it in
             m = np.array(Image.fromarray(mm).filter(ImageFilter.GaussianBlur(max(2, g // 2)))).astype(np.float32) / 255
         m = m[..., None]; wbg = 1 - m
-        f = f.astype(np.float32)
         # follow the model's slow colour/light drift so the seam does not show
-        shift = np.clip(((f - key) * wbg).sum((0, 1)) / max(1.0, float(wbg.sum())), -12, 12)
-        out[i] = np.clip(f * m + (key + shift) * wbg, 0, 255).astype(np.uint8)
+        shift = np.clip(((f - plate) * wbg).sum((0, 1)) / max(1.0, float(wbg.sum())), -12, 12)
+        out[i] = np.clip(f * m + (plate + shift) * wbg, 0, 255).astype(np.uint8)
+    if trk is not None:   # characters must stay in the picture: a shot that ends on an empty street is not the scene
+        a0 = max(1.0, float((trk[:4] > 127).sum((1, 2)).mean())); a1 = float((trk[-8:] > 127).sum((1, 2)).mean())
+        if a1 < 0.6 * a0:
+            shot["_lock_problem"] = f"the characters leave the picture (end area {a1 / a0:.0%} of start)"
+            log("bg lock:", shot["_lock_problem"])
     tmp = video + ".lock.mp4"
     subprocess.run([ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
                     "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", tmp], input=out.tobytes(), check=True)

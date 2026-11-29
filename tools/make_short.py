@@ -92,6 +92,7 @@ import re as _re
 errors, notes = [], []
 for n, sc in enumerate(plan["scenes"]):
     tag = f"scene {n + 1}"
+    if plan.get("retake") and sc.get("_id", f"S{n + 1}") not in plan["retake"]: continue   # approved shots are kept as they are
     txt = " ".join([sc.get("plate", ""), sc.get("extras", ""), sc.get("motion", "")]).lower()
     if _re.search(r"scooter|motorbike|motorcycle|bicycle|\bbike\b", txt) and not _re.search(r"rid(es|ing|er)|on his|on her|sits on", txt):
         errors.append(f"{tag}: a scooter/bike is mentioned without its rider (it would move empty)")
@@ -117,6 +118,9 @@ for n, sc in enumerate(plan["scenes"]):
     if _re.search(r"\b(walks?|steps?|moves?|goes|comes) (over |up )?(to|toward|towards|into|around|across)\b", motion) and \
             len(sc.get("cast") or []) + len(sc.get("props") or []) > 1:
         errors.append(f"{tag}: someone walks toward another person/object - the video model walks through furniture; start them in the end position and animate only small moves (bend, turn, lean, reach)")
+    if not sc.get("still") and _re.search(r"\b(runs?|running|walks?|walking|hurr(y|ies)|rush(es)?|dash(es)?)\b", motion) and \
+            not _re.search(r"on the spot|in place|stays? in the (same place|middle)", motion):
+        errors.append(f"{tag}: runners and walkers leave the picture within 3 s (SH08 S5); say 'runs on the spot ... stays in the same place in the picture' and let the edit's camera pan give the travel")
     if _re.search(r"\b(sign|poster|screen|tv|television|monitor)\b", plate) and not _re.search(r"no (signs|text|letters)", plate):
         notes.append(f"{tag}: signs and screens get fake letters or moving pictures - consider 'no signs with letters'")
     if not _re.search(r"korea|seoul|busan|daegu", sc.get("plate", "").lower()):

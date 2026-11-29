@@ -110,3 +110,8 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   (else the keyframe's copy of them shows as a ghost). `freeze_zones` always show the keyframe. `track: false` = old
   fixed mask. Costs ~3-5 min CPU per shot.
 - After a retake, check `episodes/SHxx.json` really carries the fields you changed before dispatching.
+- v3 result (SH08-1129-1926): S14 clock fixed (single still hands). S5: tracking worked, but both characters ran out of
+  the picture in 3 s and a stranger walked into the spot they left. Fixes: the lint stops running/walking motions that do
+  not say "on the spot / stays in the same place" (travel comes from the edit's camera pan); bg_lock measures the tracked
+  character area and a shot whose characters shrink below 60 % of the start fails QC and is made again. Tried freezing the
+  vacated area from the video: motion blur got frozen as patches - rejected.

@@ -355,8 +355,7 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S5",
-  "S14"
+  "S5"
  ],
  "keys_only": false,
  "upload": {
@@ -534,7 +533,7 @@
     "move": "pan_right",
     "amount": 0.06
    },
-   "motion": "on the quiet sunny sidewalk the man in a suit runs as fast as he can with a comic determined face, the working mom walks quickly behind him",
+   "motion": "in the middle of the picture the man in a suit runs on the spot pumping his arms, with a comic determined face, the working mom hurries on the spot just behind him, both stay in the same place in the picture the whole time",
    "frames": 73,
    "cast": [
     {
