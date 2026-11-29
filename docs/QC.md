@@ -95,3 +95,7 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - Wan doubles clock hands when a clock is in an animated shot: a scene with a clock face in view is a still, or the clock is small/out of focus.
 - Ending: the song was cut without a fade when it starts later than 0 s (at > 0). edit.py now cuts at what fits after the offset and
   eases out over 2.5 s; outro_sec default 4.5 (last line + ~2 s ringing out + fade).
+- bg_lock tuning (SH08 retake): grow is measured by each cutout's HEIGHT (a wide bed cutout swallowed the clock); a running
+  character needs lock_grow ~0.35 or the keyframe shows through where the body moved (ghost hair/briefcase);
+  freeze_zones [[x0,y0,x1,y1]] force the keyframe (clock faces, signs) even inside a character's area. Check the mask
+  (red = keyframe) before spending GPU: tools members_mask() preview.

@@ -332,12 +332,16 @@ def members_mask(shot, grow=0.09, extra=()):
         ch = ch.resize((max(1, int(ch.width * s_)), max(1, int(ch.height * s_))), Image.LANCZOS)
         x, y = int(W * pl["cx"] - ch.width / 2), int(H * pl["foot"] - ch.height)
         a = ch.split()[-1].point(lambda v: 255 if v > 20 else 0)
-        g = max(8, int(grow * max(ch.width, ch.height)))
+        g = max(8, int(grow * ch.height))   # by height: a wide bed cutout must not swallow the clock next to it (SH08 S14)
         pad = Image.new("L", (ch.width + 2 * g, ch.height + 2 * g), 0); pad.paste(a, (g, g))
-        pad = pad.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1))
+        # dilate on a 1/8 image (a big MaxFilter at full size takes minutes), then back up
+        sm = pad.resize((max(1, pad.width // 8), max(1, pad.height // 8)), Image.BILINEAR).point(lambda v: 255 if v > 10 else 0)
+        sm = sm.filter(ImageFilter.MaxFilter(2 * max(1, g // 8) + 1))
+        pad = sm.resize(pad.size, Image.BILINEAR).point(lambda v: 255 if v > 127 else 0)
         m.paste(255, (x - g, y - g), pad)
     d = ImageDraw.Draw(m)
     for z in extra: d.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=255)
+    for z in shot.get("freeze_zones", []): d.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=0)   # always the keyframe (a clock face)
     return m.filter(ImageFilter.GaussianBlur(18))
 
 def bg_lock(shot, key_png, video):
