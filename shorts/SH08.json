@@ -181,7 +181,12 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_image": "key_SH08_S5.png",
-   "video_seed_bump": 1
+   "video_seed_bump": 1,
+   "still": true,
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.1
+   }
   },
   {
    "lines": [
@@ -504,8 +509,6 @@
   }
  ],
  "retake": [
-  "S5",
-  "S6",
-  "S13"
+  "S5"
  ]
 }

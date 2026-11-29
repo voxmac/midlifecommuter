@@ -355,9 +355,7 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S5",
-  "S6",
-  "S13"
+  "S5"
  ],
  "keys_only": false,
  "upload": {
@@ -532,8 +530,8 @@
    ],
    "plate": "a sunny Korean city sidewalk on a Monday morning, rows of trees, office buildings, a crosswalk, no signs with letters",
    "camera": {
-    "move": "push",
-    "amount": 0.04
+    "move": "pan_right",
+    "amount": 0.1
    },
    "motion": "on the quiet sunny sidewalk the man in a suit runs as fast as he can with a comic determined face, the working mom walks quickly behind him, the camera tracks along with the two of them",
    "frames": 73,
@@ -568,6 +566,7 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
+   "still": true,
    "key_image": "key_SH08_S5.png"
   },
   {
