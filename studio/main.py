@@ -120,9 +120,8 @@ def produce(spec):
                         log("over budget, pending:", s["id"]); continue
                     # Wan runs at cfg 1: its negative prompt is ignored and every word here pulls - "no scooter", "nobody else enters",
                     # "every scooter keeps its rider" put scooters and passers-by into SH07 shots. Only say what should be seen.
-                    prompt = split_neg(s["motion"])[0] + (", one continuous steady shot, the same place and the same characters with the same faces and designs "
-                                            "as in the first frame, only these characters move, the background stays calm and empty, pixar style 3d animation, smooth natural motion, cinematic")
-                    seed, sec = gen_shot(f"{E}/keys/{s['id']}.png", prompt, shot_files[s["id"]], s.get("video_seed"), frames=s.get("frames", 81))
+                    seed, sec = gen_shot(f"{E}/keys/{s['id']}.png", wan_prompt(s), shot_files[s["id"]], s.get("video_seed"), frames=s.get("frames", 81))
+                    bg_lock(s, f"{E}/keys/{s['id']}.png", shot_files[s["id"]])
                     report["shots"][s["id"]].update({"video_seed": seed, "minutes": round(sec / 60, 1)})
                     log("shot", s["id"], f"{sec/60:.1f} min")
                 stop_server()
@@ -134,8 +133,10 @@ def produce(spec):
                             r = qc_check(qc_frames(f, f"{E}/keys/{s['id']}_qc"), s["plate"] + ". Motion: " + s["motion"], qc_who(s), avoid=s.get("avoid"))
                             if r["ok"] or attempt == 1: break
                             log("QC shot", s["id"], "remake:", r["problems"]); qc_unload(); ensure("video")
-                            prompt = s["motion"] + ", the characters keep exactly the same faces and designs as in the first frame, no new people or objects appear, every scooter or bicycle keeps its rider, pixar style 3d animation, smooth natural motion, cinematic"
-                            seed, sec = gen_shot(f"{E}/keys/{s['id']}.png", prompt, f, None, frames=s.get("frames", 81))
+                            # (this remake path still had the old words "no new people ... every scooter or bicycle keeps its rider" -
+                            #  so every QC remake asked for scooters: SH07/SH08 retakes; now the same prompt as the first take)
+                            seed, sec = gen_shot(f"{E}/keys/{s['id']}.png", wan_prompt(s), f, None, frames=s.get("frames", 81))
+                            bg_lock(s, f"{E}/keys/{s['id']}.png", f)
                             report["shots"][s["id"]]["video_seed"] = seed; stop_server()
                         report.setdefault("qc", {}).setdefault(s["id"], {}).update({"shot_ok": r["ok"], "shot_problems": r["problems"]})
                         log("QC shot", s["id"], "ok" if r["ok"] else f"still failing: {r['problems']}")

@@ -312,6 +312,61 @@ def shot_members(shot):
     items += [{"char": "prop:" + p["prop"], "flip": p.get("flip", False), "place": p.get("place", {})} for p in shot.get("props", [])]
     return [{**m, "place": {**base, **m.get("place", {})}} for m in items]
 
+CAMERA_WORDS = re.compile(r"\bcamera (tracks|follows|moves|pans|pulls|pushes|tilts|circles|zooms)\b", re.I)
+
+def wan_prompt(s):
+    """Wan runs at cfg 1: the negative prompt does nothing and every word here pulls. Only what should be seen."""
+    steady = "" if CAMERA_WORDS.search(s["motion"]) else ", the camera stays still"
+    return (split_neg(s["motion"])[0] + steady + ", one continuous shot, the same place and the same characters with the same faces "
+            "and designs as in the first frame, only these characters move, pixar style 3d animation, smooth natural motion, cinematic")
+
+def members_mask(shot, grow=0.09, extra=()):
+    """Where the characters are in the keyframe (their real cutout shapes, placed exactly as composite() does), grown by
+    `grow` of each character's size so arms, bending and small steps stay inside, plus extra zones [x0,y0,x1,y1] (0-1)
+    where background motion is wanted (a bus pulling away, lights switching on). Soft edged. L mode, W x H."""
+    m = Image.new("L", (W, H), 0)
+    for mem in shot_members(shot):
+        ch = cutout(mem["char"], mem.get("expr"), mem.get("flip", False)); pl = mem["place"]
+        s_ = (H * pl["h"]) / ch.height
+        if ch.width * s_ > W * 0.9: s_ = W * 0.9 / ch.width
+        ch = ch.resize((max(1, int(ch.width * s_)), max(1, int(ch.height * s_))), Image.LANCZOS)
+        x, y = int(W * pl["cx"] - ch.width / 2), int(H * pl["foot"] - ch.height)
+        a = ch.split()[-1].point(lambda v: 255 if v > 20 else 0)
+        g = max(8, int(grow * max(ch.width, ch.height)))
+        pad = Image.new("L", (ch.width + 2 * g, ch.height + 2 * g), 0); pad.paste(a, (g, g))
+        pad = pad.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1))
+        m.paste(255, (x - g, y - g), pad)
+    d = ImageDraw.Draw(m)
+    for z in extra: d.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=255)
+    return m.filter(ImageFilter.GaussianBlur(18))
+
+def bg_lock(shot, key_png, video):
+    """Root fix for things the video model invents in the background (SH07/SH08: scooters, riders, a bicycle, a neon sign,
+    doubled clock hands): every frame keeps the approved keyframe outside the characters' area; only the characters (and
+    any 'move_zones') come from the video. Off for camera moves (the whole picture must move) or bg_lock: false."""
+    if shot.get("bg_lock") is False or CAMERA_WORDS.search(shot.get("motion", "")) or not shot_members(shot):
+        return False
+    ff = ffmpeg_bin()
+    pr = subprocess.run([ff, "-v", "error", "-i", video, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    probe = subprocess.run([ff, "-i", video], capture_output=True, text=True).stderr
+    w, h = map(int, re.search(r", (\d{2,5})x(\d{2,5})", probe).groups())
+    fps = float((re.search(r"(\d+(?:\.\d+)?) fps", probe) or [None, 16])[1])
+    frames = np.frombuffer(pr, np.uint8).reshape(-1, h, w, 3)
+    m = np.array(members_mask(shot, shot.get("lock_grow", 0.09), shot.get("move_zones", [])).resize((w, h), Image.BILINEAR)).astype(np.float32)[..., None] / 255
+    key = np.array(Image.open(key_png).convert("RGB").resize((w, h), Image.LANCZOS)).astype(np.float32)
+    wbg = 1 - m; out = np.empty_like(frames)
+    for i, f in enumerate(frames):
+        f = f.astype(np.float32)
+        # follow the model's slow colour/light drift so the seam does not show
+        shift = np.clip(((f - key) * wbg).sum((0, 1)) / max(1.0, float(wbg.sum())), -12, 12)
+        out[i] = np.clip(f * m + (key + shift) * wbg, 0, 255).astype(np.uint8)
+    tmp = video + ".lock.mp4"
+    subprocess.run([ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
+                    "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", tmp], input=out.tobytes(), check=True)
+    os.replace(tmp, video)
+    log("bg lock", shot["id"])
+    return True
+
 PROP_STYLE = ("single object, centered, whole object fully in frame, isolated on a plain light grey studio background, "
               "3d render, pixar style animated movie prop, glossy, soft studio light, high detail")
 PROP_NEG = ("character, animal, creature, face, eyes, person, hands, text, watermark, logo, several objects, cropped, cut off, "

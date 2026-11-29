@@ -172,7 +172,7 @@
      }
     }
    ],
-   "motion": "on the quiet sunny sidewalk the man in a suit runs as fast as he can with a comic determined face, the working mom walks quickly behind him, the camera tracks along with the two of them",
+   "motion": "on the quiet sunny sidewalk the man in a suit runs as fast as he can with a comic determined face, swinging his briefcase, the working mom walks quickly behind him",
    "must": [
     "sidewalk"
    ],
@@ -182,10 +182,9 @@
    ],
    "key_image": "key_SH08_S5.png",
    "video_seed_bump": 1,
-   "still": true,
    "camera": {
     "move": "pan_right",
-    "amount": 0.1
+    "amount": 0.06
    }
   },
   {
@@ -484,7 +483,7 @@
     "cx": 0.5,
     "foot": 0.9
    },
-   "motion": "the man sleeps deeply and peacefully in his bed under the blanket with a happy smile, moonlight shines in, the warm lamp glows",
+   "motion": "the man sleeps deeply and peacefully in his bed under the blanket with a happy smile, his chest rises and falls slowly with each breath, soft moonlight",
    "must": [
     "moon",
     "window"
@@ -494,10 +493,9 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_image": "key_SH08_S14.png",
-   "still": true,
    "camera": {
     "move": "push",
-    "amount": 0.05
+    "amount": 0.04
    }
   },
   {
@@ -514,6 +512,7 @@
   }
  ],
  "retake": [
+  "S5",
   "S14"
  ]
 }
