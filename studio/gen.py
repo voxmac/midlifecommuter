@@ -671,7 +671,7 @@ def cast_candidates_edit(spec, out_dir):
         pairs = spec.get("pairs")   # [[char, edit], ...] when each character gets its own edit
         for expr in ([e for c, e in pairs if c == char] if pairs else spec.get("exprs", list(ed))):
             for k in range(spec.get("per_item", 2)):
-                f, sd, sec = gen_edit(init, ed[expr].format(n=NAMES[char]) + KEEP, prefix=f"E_{char}_{expr}")
+                f, sd, sec = gen_edit(init, ed.get(expr, EDITS.get(expr, "")).format(n=NAMES[char]) + KEEP, prefix=f"E_{char}_{expr}")   # a char-specific table falls back to the shared one
                 dst = f"{out_dir}/{char}_{expr}_{k}.png"; shutil.copy(f, dst); made.setdefault(f"{char}_{expr}", []).append(dst)
                 log("edit", char, expr, k, sd, f"{sec:.0f}s")
     return made
