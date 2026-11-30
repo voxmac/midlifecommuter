@@ -42,7 +42,7 @@ jobs:
               mkdir -p picks; done_list=""
               for pair in $(echo "$CMD" | sed -E 's#^/pick ?##'); do
                 key=${pair%%=*}; n=${pair##*=}
-                echo "$key=$n" | grep -Eq '^[a-z]+(_[a-z]+)?=[0-9]+$' || { echo "skip $pair"; continue; }
+                echo "$key=$n" | grep -Eq '^[a-z]+(_[a-z]+)*=[0-9]+$' || { echo "skip $pair"; continue; }
                 gh release download "$TAG" -p "${key}_${n}.png" -D picks --clobber || { echo "missing ${key}_${n}"; continue; }
                 python tools/make_cutout.py "picks/${key}_${n}.png" "assets/${key}_cut.png" && done_list="$done_list ${key}"
               done
