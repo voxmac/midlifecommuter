@@ -139,3 +139,6 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - Repaint windows (MC09): give the repaint only the lines that belong in its window (`extend.lyrics`), ~4 s per line at
   120 BPM, and keep windows short (<= ~30 s, <= 6-7 lines). With the whole lyric sheet and a 46 s window all 4 takes
   lost their place (sang the verse again, skipped lines, left 14 s gaps). Several fixes = several short passes.
+- Repaint cannot add a new sung section where the source take is instrumental (MC09 0352: 39-66 s stayed almost
+  instrumental). The song must be written full length from the start: ~16 lines for a 60 s Short at 110-125 BPM
+  (verse 4, chorus 4, bridge 2, chorus 4, outro 2); 10 lines get sung in ~38 s and leave a long instrumental tail.
