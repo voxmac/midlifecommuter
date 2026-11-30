@@ -67,7 +67,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "dressed_for_work": true
+   "dressed_for_work": true,
+   "key_image": "key_SH09_S1.png"
   },
   {
    "lines": [
@@ -103,7 +104,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S2.png"
   },
   {
    "lines": [
@@ -126,7 +128,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S3.png"
   },
   {
    "lines": [
@@ -169,7 +172,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S4.png"
   },
   {
    "lines": [
@@ -191,7 +195,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S5.png"
   },
   {
    "lines": [
@@ -213,7 +218,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S6.png"
   },
   {
    "lines": [
@@ -249,7 +255,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S7.png"
   },
   {
    "lines": [
@@ -262,15 +269,7 @@
      "char": "junior",
      "place": {
       "h": 0.5,
-      "cx": 0.2,
-      "foot": 0.95
-     }
-    },
-    {
-     "char": "wm",
-     "place": {
-      "h": 0.5,
-      "cx": 0.77,
+      "cx": 0.8,
       "foot": 0.95
      },
      "flip": true
@@ -280,17 +279,17 @@
      "expr": "coffee",
      "place": {
       "h": 0.58,
-      "cx": 0.5,
+      "cx": 0.42,
       "foot": 0.98
      }
     }
    ],
-   "motion": "the man in a suit lifts his very large coffee cup proudly and takes a sip, his two coworkers beside him laugh",
+   "motion": "the man in a suit lifts his very large coffee cup proudly and takes a sip, the young coworker beside him laughs",
    "must": [
     "office"
    ],
    "avoid": [
-    "Are there more than 3 people?",
+    "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ]
   },
@@ -315,7 +314,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "dressed_for_work": true
+   "dressed_for_work": true,
+   "key_image": "key_SH09_S9.png"
   },
   {
    "lines": [
@@ -360,7 +360,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "dressed_for_work": true
+   "dressed_for_work": true,
+   "key_image": "key_SH09_S10.png"
   },
   {
    "lines": [
@@ -396,7 +397,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S11.png"
   },
   {
    "lines": [
@@ -418,7 +420,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S12.png"
   },
   {
    "lines": [
@@ -427,14 +430,6 @@
    "_id": "S13",
    "plate": "inside a small Korean convenience store seen at eye level, open wooden shelves full of colourful snacks and drinks, a simple counter, bright warm lights, no glass, no fridge, no signs with letters",
    "cast": [
-    {
-     "char": "junior",
-     "place": {
-      "h": 0.5,
-      "cx": 0.22,
-      "foot": 0.95
-     }
-    },
     {
      "char": "friend",
      "place": {
@@ -448,18 +443,18 @@
      "char": "m",
      "expr": "kimbap",
      "place": {
-      "h": 0.56,
-      "cx": 0.5,
-      "foot": 0.97
+      "h": 0.58,
+      "cx": 0.42,
+      "foot": 0.98
      }
     }
    ],
-   "motion": "the three office workers stand together holding their lunch, the man in a suit looks at his rice ball and laughs, his coworkers laugh with him",
+   "motion": "the man in a suit looks at the rice ball in his hand and laughs at himself, his chubby friend beside him laughs with him",
    "must": [
     "shelves"
    ],
    "avoid": [
-    "Are there more than 3 people?",
+    "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ]
   },
@@ -483,7 +478,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S14.png"
   },
   {
    "lines": [
@@ -529,7 +525,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "dressed_for_work": true
+   "dressed_for_work": true,
+   "key_image": "key_SH09_S15.png"
   },
   {
    "lines": [
@@ -541,16 +538,25 @@
     {
      "char": "wife",
      "place": {
-      "h": 0.5,
-      "cx": 0.2,
+      "h": 0.46,
+      "cx": 0.18,
       "foot": 0.95
+     }
+    },
+    {
+     "char": "m",
+     "expr": "smile",
+     "place": {
+      "h": 0.56,
+      "cx": 0.45,
+      "foot": 0.98
      }
     },
     {
      "char": "daughter",
      "place": {
       "h": 0.33,
-      "cx": 0.64,
+      "cx": 0.68,
       "foot": 0.96
      }
     },
@@ -558,19 +564,10 @@
      "char": "son",
      "place": {
       "h": 0.33,
-      "cx": 0.84,
+      "cx": 0.86,
       "foot": 0.96
      },
      "flip": true
-    },
-    {
-     "char": "m",
-     "expr": "smile",
-     "place": {
-      "h": 0.56,
-      "cx": 0.42,
-      "foot": 0.98
-     }
     }
    ],
    "motion": "the whole family smiles together in the warm living room, the man in a suit gives a small proud nod",
@@ -592,7 +589,8 @@
    "motion": "the moon glows over the apartment complex",
    "must": [
     "full moon"
-   ]
+   ],
+   "key_image": "key_SH09_S17.png"
   }
  ]
 }
