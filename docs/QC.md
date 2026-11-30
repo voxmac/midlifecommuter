@@ -125,3 +125,8 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   only as fallback. S7: the bus drove away backwards (its windscreen faces left, Wan moved it right). Vehicle motions
   must name the direction from the keyframe ("drives forward to the left, front first") - lint enforces it - and the
   road strip is a `move_zones` band so bg_lock lets the bus move.
+
+## Upbeat songs and voice height (MC09, 2026-11-30)
+- Upbeat words in the style ("cheerfully", "energetic", "catchy") push ACE-Step's male voice up: MC09's first take sang
+  38-47% above F#4 in all 4 seeds (ballads ~12%, MC08 pick 23%). Give the energy to the band, keep the voice "relaxed
+  laid-back crooner, melody stays low, half-spoken verses", and use a low key (A major / C major). Aim high_share < 0.25.
