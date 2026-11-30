@@ -10,19 +10,20 @@
  "time": "4",
  "duration": 66,
  "seeds": [
-  9161,
-  9162,
-  9163,
-  9164
+  9171,
+  9172,
+  9173,
+  9174
  ],
- "lyrics": "[Verse]\n이십오 일 월급날 아침\n통장에 숫자가 반짝인다\n카드값 관리비 학원비\n문자 세 통에 사라졌다\n\n[Chorus]\n스쳐 간다 스쳐 간다 내 월급\n안녕 하기도 전에 떠나네\n점심은 오늘도 편의점\n그래도 커피는 큰 걸로\n\n[Bridge]\n다음 달엔 꼭 모아야지\n매달 하는 똑같은 다짐\n\n[Chorus]\n스쳐 간다 스쳐 간다 내 월급\n안녕 하기도 전에 떠나네\n점심은 오늘도 편의점\n그래도 커피는 큰 걸로\n\n[Outro]\n아빠 최고 그 한마디면\n이번 달도 버틸 수 있어",
+ "lyrics": "[Verse]\n이십오 일 월급날 아침\n통장에 숫자가 반짝인다\n카드값 관리비 학원비\n문자 세 통에 사라졌다\n\n[Chorus]\n스쳐 간다 스쳐 간다 내 월급\n안녕 하기도 전에 떠나네\n점심은 오늘도 편의점\n그래도 커피는 큰 걸로\n\n[Interlude]\n아빠 최고 그 한마디면\n이번 달도 버틸 수 있어\n\n[Bridge]\n다음 달엔 꼭 모아야지\n매달 하는 똑같은 다짐\n\n[Chorus]\n스쳐 간다 스쳐 간다 내 월급\n안녕 하기도 전에 떠나네\n\n[Outro]\n그래도 아빠 최고니까\n이번 달도 웃어 본다",
  "gpu": "T4",
- "note": "Song 9 (upbeat, 2026-11-24 direction 70/30, 웃픈). Payday: the salary lands in the morning and leaves with three text messages (card bill, maintenance fee, academy fee); convenience-store lunch but a large coffee; warm twist: '아빠 최고' from the kids keeps him going. Hook at 1 s: 이십오 일 월급날 아침. Killing part: 스쳐 간다 스쳐 간다 내 월급. Numbers spelled as sung (이십오 일). Positive-only male style (guidance 1: no 'no X' words). | 2026-11-30 first take (MC09-1130-0050): all 4 versions sang 38-47% of the time above F#4 (MC08 pick 23%, ballads ~12%) - upbeat words ('cheerfully', 'energetic', 'catchy') and E major push the voice up. Retake: A major, 'relaxed laid-back crooner, melody stays low, half-spoken verses', the brightness given to the band instead of the voice. | 2026-11-30 retake MC09-1130-0154: high_share v1 .29 v2 .23 v3 .14 v4 .32. User picked v3 (11:44 KST) and asked to fill the Short with lyrics to the end (v3 sang only to ~38 s). Repaint pass 1: keep 0-19.8 s (verse + first chorus line, heard right; line 2 starts 20.1 s), redo 19.8-66 s: rest of chorus ('떠나네' was heard as '또 너나', '점심은 오늘도' as '점심을 올'), new bridge (다음 달엔 꼭 모아야지 / 매달 하는 똑같은 다짐), chorus again, outro.",
+ "note": "Song 9 (upbeat, 2026-11-24 direction 70/30, 웃픈). Payday: the salary lands in the morning and leaves with three text messages (card bill, maintenance fee, academy fee); convenience-store lunch but a large coffee; warm twist: '아빠 최고' from the kids keeps him going. Hook at 1 s: 이십오 일 월급날 아침. Killing part: 스쳐 간다 스쳐 간다 내 월급. Numbers spelled as sung (이십오 일). Positive-only male style (guidance 1: no 'no X' words). | 2026-11-30 first take (MC09-1130-0050): all 4 versions sang 38-47% of the time above F#4 (MC08 pick 23%, ballads ~12%) - upbeat words ('cheerfully', 'energetic', 'catchy') and E major push the voice up. Retake: A major, 'relaxed laid-back crooner, melody stays low, half-spoken verses', the brightness given to the band instead of the voice. | 2026-11-30 retake MC09-1130-0154: high_share v1 .29 v2 .23 v3 .14 v4 .32. User picked v3 (11:44 KST) and asked to fill the Short with lyrics to the end (v3 sang only to ~38 s). Repaint pass 1: keep 0-19.8 s (verse + first chorus line, heard right; line 2 starts 20.1 s), redo 19.8-66 s: rest of chorus ('떠나네' was heard as '또 너나', '점심은 오늘도' as '점심을 올'), new bridge (다음 달엔 꼭 모아야지 / 매달 하는 똑같은 다짐), chorus again, outro. | pass 1 try (MC09-1130-0301, window 19.8-66 with the whole new lyric sheet): all 4 lost their place - verse sung again, lines skipped, 14 s gaps. Cause: the repaint got the full lyric sheet and a 46 s window with 11 lines, so it guessed where it was. Now: keep v3 0-39 s (whole first part incl. 아빠 최고 interlude), repaint only 39-66 s and give the repaint ONLY the lines of that window (6 lines, ~4 s each). Chorus line 2-3 pronunciation fix comes as a separate short pass after.",
  "extend": {
   "from": "MC09_v3.mp3",
-  "start": 19.8,
+  "start": 39.0,
   "end": 66.02,
   "total": 66.02,
-  "caption": "the same deep low male baritone man continues in his relaxed low chest voice, no break in the song: 안녕 하기도 전에 떠나네, 점심은 오늘도 편의점, 그래도 커피는 큰 걸로, then a half-spoken playful bridge: 다음 달엔 꼭 모아야지, 매달 하는 똑같은 다짐, then the whole chorus once more low and smooth: 스쳐 간다 스쳐 간다 내 월급, 안녕 하기도 전에 떠나네, 점심은 오늘도 편의점, 그래도 커피는 큰 걸로, then warmly the last two lines: 아빠 최고 그 한마디면, 이번 달도 버틸 수 있어, then the band plays a short bright instrumental ending and stops"
+  "lyrics": "[Bridge]\n다음 달엔 꼭 모아야지\n매달 하는 똑같은 다짐\n\n[Chorus]\n스쳐 간다 스쳐 간다 내 월급\n안녕 하기도 전에 떠나네\n\n[Outro]\n그래도 아빠 최고니까\n이번 달도 웃어 본다",
+  "caption": "the same deep low male baritone man sings on in his relaxed low chest voice: a half-spoken playful bridge 다음 달엔 꼭 모아야지, 매달 하는 똑같은 다짐, then the catchy chorus line 스쳐 간다 스쳐 간다 내 월급, 안녕 하기도 전에 떠나네, then warmly 그래도 아빠 최고니까, 이번 달도 웃어 본다, then the band plays a short bright instrumental ending and stops"
  }
 }

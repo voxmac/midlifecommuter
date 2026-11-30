@@ -136,3 +136,6 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   to back means roughly U B U B with a ballad at least every other song). MC08 upbeat, MC09 upbeat -> MC10 is a ballad.
 - Fill the whole Short with singing: lyrics run to the end (verse, chorus, bridge, chorus, outro) - no 20-30 s
   instrumental tail. If a take stops singing early, repaint the tail with the added sections.
+- Repaint windows (MC09): give the repaint only the lines that belong in its window (`extend.lyrics`), ~4 s per line at
+  120 BPM, and keep windows short (<= ~30 s, <= 6-7 lines). With the whole lyric sheet and a 46 s window all 4 takes
+  lost their place (sang the verse again, skipped lines, left 14 s gaps). Several fixes = several short passes.
