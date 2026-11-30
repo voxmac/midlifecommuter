@@ -468,7 +468,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S1.png"
   },
   {
    "id": "S2",
@@ -514,7 +515,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S2.png"
   },
   {
    "id": "S3",
@@ -544,7 +546,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S3.png"
   },
   {
    "id": "S4",
@@ -600,7 +603,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S4.png"
   },
   {
    "id": "S5",
@@ -629,7 +633,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S5.png"
   },
   {
    "id": "S6",
@@ -658,7 +663,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S6.png"
   },
   {
    "id": "S7",
@@ -703,7 +709,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S7.png"
   },
   {
    "id": "S8",
@@ -716,27 +723,16 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit lifts his very large coffee cup proudly and takes a sip, his two coworkers beside him laugh",
+   "motion": "the man in a suit lifts his very large coffee cup proudly and takes a sip, the young coworker beside him laughs",
    "frames": 61,
    "cast": [
     {
      "char": "junior",
      "expr": null,
-     "flip": false,
-     "place": {
-      "h": 0.5,
-      "cx": 0.2,
-      "foot": 0.95,
-      "shadow": 0.45
-     }
-    },
-    {
-     "char": "wm",
-     "expr": null,
      "flip": true,
      "place": {
       "h": 0.5,
-      "cx": 0.77,
+      "cx": 0.8,
       "foot": 0.95,
       "shadow": 0.45
      }
@@ -747,7 +743,7 @@
      "flip": false,
      "place": {
       "h": 0.58,
-      "cx": 0.5,
+      "cx": 0.42,
       "foot": 0.98,
       "shadow": 0.45
      }
@@ -757,7 +753,7 @@
     "office"
    ],
    "avoid": [
-    "Are there more than 3 people?",
+    "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ]
   },
@@ -788,7 +784,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S9.png"
   },
   {
    "id": "S10",
@@ -844,7 +841,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S10.png"
   },
   {
    "id": "S11",
@@ -890,7 +888,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S11.png"
   },
   {
    "id": "S12",
@@ -919,7 +918,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S12.png"
   },
   {
    "id": "S13",
@@ -932,20 +932,9 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the three office workers stand together holding their lunch, the man in a suit looks at his rice ball and laughs, his coworkers laugh with him",
+   "motion": "the man in a suit looks at the rice ball in his hand and laughs at himself, his chubby friend beside him laughs with him",
    "frames": 73,
    "cast": [
-    {
-     "char": "junior",
-     "expr": null,
-     "flip": false,
-     "place": {
-      "h": 0.5,
-      "cx": 0.22,
-      "foot": 0.95,
-      "shadow": 0.45
-     }
-    },
     {
      "char": "friend",
      "expr": null,
@@ -962,9 +951,9 @@
      "expr": "kimbap",
      "flip": false,
      "place": {
-      "h": 0.56,
-      "cx": 0.5,
-      "foot": 0.97,
+      "h": 0.58,
+      "cx": 0.42,
+      "foot": 0.98,
       "shadow": 0.45
      }
     }
@@ -973,7 +962,7 @@
     "shelves"
    ],
    "avoid": [
-    "Are there more than 3 people?",
+    "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ]
   },
@@ -1004,7 +993,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S14.png"
   },
   {
    "id": "S15",
@@ -1060,7 +1050,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S15.png"
   },
   {
    "id": "S16",
@@ -1081,9 +1072,20 @@
      "expr": null,
      "flip": false,
      "place": {
-      "h": 0.5,
-      "cx": 0.2,
+      "h": 0.44,
+      "cx": 0.21,
       "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.47,
+      "foot": 0.98,
       "shadow": 0.45
      }
     },
@@ -1093,7 +1095,7 @@
      "flip": false,
      "place": {
       "h": 0.33,
-      "cx": 0.64,
+      "cx": 0.7,
       "foot": 0.96,
       "shadow": 0.45
      }
@@ -1104,19 +1106,8 @@
      "flip": true,
      "place": {
       "h": 0.33,
-      "cx": 0.84,
+      "cx": 0.86,
       "foot": 0.96,
-      "shadow": 0.45
-     }
-    },
-    {
-     "char": "m",
-     "expr": "smile",
-     "flip": false,
-     "place": {
-      "h": 0.56,
-      "cx": 0.42,
-      "foot": 0.98,
       "shadow": 0.45
      }
     }
@@ -1153,7 +1144,8 @@
    "must": [
     "full moon"
    ],
-   "still": true
+   "still": true,
+   "key_image": "key_SH09_S17.png"
   }
  ]
 }
