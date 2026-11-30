@@ -1,0 +1,21 @@
+{
+ "id": "MC09",
+ "type": "song",
+ "title": "스쳐 간다 내 월급",
+ "lang": "ko",
+ "voice": "male",
+ "style": "bright upbeat Korean retro disco pop, four-on-the-floor dance drums, bouncy funky bass, bright synth brass riffs, handclaps, cowbell, sparkling electric piano, one man sings alone: a deep low male baritone voice in his late 40s, warm chest voice in a low comfortable range, singing cheerfully with a playful self-mocking humorous tone, the same man from start to end, catchy sing-along chorus, comedic payday story, a short bright instrumental ending, energetic and fun",
+ "bpm": 122,
+ "key": "E major",
+ "time": "4",
+ "duration": 66,
+ "seeds": [
+  9141,
+  9142,
+  9143,
+  9144
+ ],
+ "lyrics": "[Verse]\n이십오 일 월급날 아침\n통장에 숫자가 반짝인다\n카드값 관리비 학원비\n문자 세 통에 사라졌다\n\n[Chorus]\n스쳐 간다 스쳐 간다 내 월급\n안녕 하기도 전에 떠나네\n점심은 오늘도 편의점\n그래도 커피는 큰 걸로\n\n[Outro]\n아빠 최고 그 한마디면\n이번 달도 버틸 수 있어",
+ "gpu": "T4",
+ "note": "Song 9 (upbeat, 2026-11-24 direction 70/30, 웃픈). Payday: the salary lands in the morning and leaves with three text messages (card bill, maintenance fee, academy fee); convenience-store lunch but a large coffee; warm twist: '아빠 최고' from the kids keeps him going. Hook at 1 s: 이십오 일 월급날 아침. Killing part: 스쳐 간다 스쳐 간다 내 월급. Numbers spelled as sung (이십오 일). Positive-only male style (guidance 1: no 'no X' words)."
+}
