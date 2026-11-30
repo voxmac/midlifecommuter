@@ -130,3 +130,9 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - Upbeat words in the style ("cheerfully", "energetic", "catchy") push ACE-Step's male voice up: MC09's first take sang
   38-47% above F#4 in all 4 seeds (ballads ~12%, MC08 pick 23%). Give the energy to the band, keep the voice "relaxed
   laid-back crooner, melody stays low, half-spoken verses", and use a low key (A major / C major). Aim high_share < 0.25.
+
+## Song order (user rule, 2026-11-30)
+- Never two upbeat songs in a row: alternate so the 70/30 mix is spread out (e.g. U B U U B U U B ... with no U U back
+  to back means roughly U B U B with a ballad at least every other song). MC08 upbeat, MC09 upbeat -> MC10 is a ballad.
+- Fill the whole Short with singing: lyrics run to the end (verse, chorus, bridge, chorus, outro) - no 20-30 s
+  instrumental tail. If a take stops singing early, repaint the tail with the added sections.
