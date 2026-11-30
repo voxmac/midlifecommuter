@@ -648,6 +648,13 @@ EDITS_WM = {k: v.replace("hoodie, jeans and sneakers", "blazer, blouse, slacks a
 EDITS_KID = {"bed": ("Show the {n} sleeping peacefully on her back in a small bed under a thick pastel pink blanket pulled up to her chin, "
                      "eyes closed, calm face, only her head on a white pillow showing above the blanket. Side view of the whole small bed "
                      "with its wooden frame, nothing else.")}
+# MC09 payday song: M with his phone, waving his salary goodbye, convenience-store lunch, a big coffee, a piggy bank
+EDITS["phone_joy"] = "Make the {n} hold a smartphone in his right hand at chest height and look at its screen with a delighted wide grin and sparkling happy eyes, the briefcase standing at his feet. Same clothes."
+EDITS["phone_shock"] = "Make the {n} hold a smartphone in his right hand at chest height and stare at its screen in comic shock: eyes wide open, jaw dropped, eyebrows high. The briefcase standing at his feet. Same clothes."
+EDITS["bye"] = "Make the {n} wave goodbye with his right hand raised at shoulder height and a sad, wobbly little smile, the briefcase in his left hand. Same clothes."
+EDITS["coffee"] = "Make the {n} hold a very large takeaway coffee cup with a lid in his right hand at chest height, chin up with a proud satisfied little smile, the briefcase in his left hand. Same clothes."
+EDITS["kimbap"] = "Make the {n} hold a small triangle rice ball wrapped in seaweed in his right hand and look at it with a resigned but funny smile, the briefcase in his left hand. Same clothes."
+EDITS["piggy"] = "Make the {n} hold a small pink piggy bank up in both hands at chest height with a determined serious face, tightly pressed lips. Same clothes."
 EDITS_MH["surprised"] = EDITS["surprised"]   # MC08: wakes up, sees the clock
 EDITS_BY_CHAR = {"mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID}
 KEEP = " Keep exactly the same character design, colours, proportions and glossy 3D animated style. Plain light grey background."
