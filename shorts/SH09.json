@@ -8,7 +8,7 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": true,
- "keys_only": true,
+ "keys_only": false,
  "key_variants": 2,
  "thumb": {
   "text": [
@@ -291,7 +291,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S8.png"
   },
   {
    "lines": [
@@ -456,7 +457,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH09_S13.png"
   },
   {
    "lines": [
@@ -578,7 +580,8 @@
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "dressed_for_work": true
+   "dressed_for_work": true,
+   "key_image": "key_SH09_S16.png"
   },
   {
    "lines": "outro",
