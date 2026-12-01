@@ -6,8 +6,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, "studio")
-src = open("studio/gen.py").read()
-g = {"__name__": "gen"}; exec(compile(src, "studio/gen.py", "exec"), g)
+g = {"__name__": "gen", "json": json}   # the kernel is the studio modules pasted together (tools/build_kernel.py)
+for m in ("sfx.py", "voice.py", "gen.py", "edit.py", "qc.py"): exec(compile(open(f"studio/{m}").read(), f"studio/{m}", "exec"), g)
 
 ep_id, want = sys.argv[1], sys.argv[2:]
 ep = json.load(open(f"episodes/{ep_id}.json"))
