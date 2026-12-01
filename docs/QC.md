@@ -174,3 +174,13 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - SH09 S9 with the girl: M stepped to the centre and the girl walked out, the total area stayed the same so nothing
   failed. bg_lock now checks every character on its own (each must keep 50-160 % of its start area inside its own
   reach zone).
+
+## See-through hands and arms (user report SH09 S3, 2026-12-01)
+- Cause: bg_lock keeps the approved background everywhere except the tracked characters. rembg (the cut-out model)
+  misses motion-blurred hands and thin limbs; there the background - and since the Qwen clean plate, an EMPTY
+  background - was laid over the hand, so it looked half transparent. Shots with big arm moves (waving, raising a
+  phone/cup) were hit; shots with small moves looked clean.
+- Fix: near each character (8 % of the frame height around the tracked shape, inside the reach zone) every pixel that
+  differs from the background plate is treated as character. A moving hand is never painted over again.
+- The untouched Wan output is now kept as <shot>_raw.mp4, so bg_lock can be redone without GPU time.
+- Review: check hands/arms on every frame of moving shots, not 6 frames per shot (the S3 ghost hand was missed).

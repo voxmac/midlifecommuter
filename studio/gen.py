@@ -465,11 +465,20 @@ def bg_lock(shot, key_png, video):
             plate = clean.astype(np.float32); use_base = False   # outside the characters' area it is the keyframe pixel for pixel already
             log("bg lock: clean plate behind the characters")
         else: log("bg lock: clean plate still shows a character - video used there")
+    # Anything near a character that does not look like the background IS the character (or what he holds), whether or
+    # not the cut-out model saw it. rembg misses motion-blurred hands and thin limbs; without this the plate was laid
+    # over them and they turned see-through (SH09 S3: the waving hand was half transparent).
+    near_r = max(3, int(0.08 * h))
     for i, f in enumerate(frames):
         f = f.astype(np.float32)
         if trk is None: m = static
         else:
-            mm = Image.fromarray(((trk[i] > 127) | (base & use_base) | zones).astype(np.uint8) * 255)
+            body = trk[i] > 127
+            near = np.array(Image.fromarray(body.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(2 * (near_r // 2) + 1))) > 127
+            near = (near | base) & reach_zone
+            diff = np.abs(f - plate).mean(2) > 28
+            moved = np.array(Image.fromarray((diff & near).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(5))) > 127
+            mm = Image.fromarray((body | moved | (base & use_base) | zones).astype(np.uint8) * 255)
             mm = np.array(mm.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1)))
             mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face), even if the cut-out took it in
             m = np.array(Image.fromarray(mm).filter(ImageFilter.GaussianBlur(max(2, g // 2)))).astype(np.float32) / 255
@@ -493,6 +502,8 @@ def bg_lock(shot, key_png, video):
         elif a1 > 1.5 * a0 and not shot.get("still"):   # SH09 S5/S9: the man walked up to the camera until his face filled the frame
             shot["_lock_problem"] = f"the characters walk toward the camera (end area {a1 / a0:.0%} of start)"
         if shot.get("_lock_problem"): log("bg lock:", shot["_lock_problem"])
+    raw = video[:-4] + "_raw.mp4"
+    shutil.copy(video, raw)   # the untouched Wan output (latest take): bg_lock can be redone later without the GPU
     tmp = video + ".lock.mp4"
     subprocess.run([ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
                     "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", tmp], input=out.tobytes(), check=True)

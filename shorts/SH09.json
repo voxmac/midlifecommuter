@@ -68,7 +68,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "dressed_for_work": true,
-   "key_image": "key_SH09_S1.png"
+   "key_image": "key_SH09_S1.png",
+   "video_seed": 1946982838
   },
   {
    "lines": [
@@ -105,7 +106,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S2.png"
+   "key_image": "key_SH09_S2.png",
+   "video_seed": 167596240
   },
   {
    "lines": [
@@ -129,7 +131,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S3.png"
+   "key_image": "key_SH09_S3.png",
+   "video_seed": 1970244486
   },
   {
    "lines": [
@@ -173,7 +176,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S4.png"
+   "key_image": "key_SH09_S4.png",
+   "video_seed": 1412198523
   },
   {
    "lines": [
@@ -196,7 +200,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S5.png"
+   "key_image": "key_SH09_S5.png",
+   "video_seed": 891133438
   },
   {
    "lines": [
@@ -219,7 +224,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S6.png"
+   "key_image": "key_SH09_S6.png",
+   "video_seed": 764404426
   },
   {
    "lines": [
@@ -256,7 +262,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S7.png"
+   "key_image": "key_SH09_S7.png",
+   "video_seed": 1580553951
   },
   {
    "lines": [
@@ -292,7 +299,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S8.png"
+   "key_image": "key_SH09_S8.png",
+   "video_seed": 192264263
   },
   {
    "lines": [
@@ -329,7 +337,8 @@
      "flip": true
     }
    ],
-   "key_image": "key_SH09_S9.png"
+   "key_image": "key_SH09_S9.png",
+   "video_seed": 909149555
   },
   {
    "lines": [
@@ -375,7 +384,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "dressed_for_work": true,
-   "key_image": "key_SH09_S10.png"
+   "key_image": "key_SH09_S10.png",
+   "video_seed": 1271022322
   },
   {
    "lines": [
@@ -412,7 +422,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S11.png"
+   "key_image": "key_SH09_S11.png",
+   "video_seed": 799354425
   },
   {
    "lines": [
@@ -435,7 +446,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S12.png"
+   "key_image": "key_SH09_S12.png",
+   "video_seed": 2852604
   },
   {
    "lines": [
@@ -471,7 +483,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S13.png"
+   "key_image": "key_SH09_S13.png",
+   "video_seed": 599952512
   },
   {
    "lines": [
@@ -542,7 +555,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "dressed_for_work": true,
-   "key_image": "key_SH09_S15.png"
+   "key_image": "key_SH09_S15.png",
+   "video_seed": 1650655293
   },
   {
    "lines": [
@@ -595,7 +609,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "dressed_for_work": true,
-   "key_image": "key_SH09_S16.png"
+   "key_image": "key_SH09_S16.png",
+   "video_seed": 114949681
   },
   {
    "lines": "outro",
@@ -611,7 +626,21 @@
   }
  ],
  "retake": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8",
   "S9",
-  "S14"
+  "S10",
+  "S11",
+  "S12",
+  "S13",
+  "S14",
+  "S15",
+  "S16"
  ]
 }

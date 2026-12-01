@@ -406,8 +406,22 @@
  "captions": true,
  "props": {},
  "retake": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8",
   "S9",
-  "S14"
+  "S10",
+  "S11",
+  "S12",
+  "S13",
+  "S14",
+  "S15",
+  "S16"
  ],
  "keys_only": false,
  "upload": {
@@ -472,7 +486,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S1.png"
+   "key_image": "key_SH09_S1.png",
+   "video_seed": 1946982838
   },
   {
    "id": "S2",
@@ -519,7 +534,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S2.png"
+   "key_image": "key_SH09_S2.png",
+   "video_seed": 167596240
   },
   {
    "id": "S3",
@@ -550,7 +566,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S3.png"
+   "key_image": "key_SH09_S3.png",
+   "video_seed": 1970244486
   },
   {
    "id": "S4",
@@ -607,7 +624,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S4.png"
+   "key_image": "key_SH09_S4.png",
+   "video_seed": 1412198523
   },
   {
    "id": "S5",
@@ -637,7 +655,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S5.png"
+   "key_image": "key_SH09_S5.png",
+   "video_seed": 891133438
   },
   {
    "id": "S6",
@@ -645,7 +664,7 @@
     21.03,
     24.27
    ],
-   "plate": "a quiet office rooftop garden at sunset seen at eye level, wooden benches, potted plants and small trees, a low wall, warm orange sky, no signs with letters",
+   "plate": "a quiet office rooftop garden at sunset seen at eye level, wooden benches, potted plants and small trees, a low wall, warm orange sky, no signs with letters, in present-day South Korea",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -667,7 +686,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S6.png"
+   "key_image": "key_SH09_S6.png",
+   "video_seed": 764404426
   },
   {
    "id": "S7",
@@ -713,7 +733,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S7.png"
+   "key_image": "key_SH09_S7.png",
+   "video_seed": 1580553951
   },
   {
    "id": "S8",
@@ -759,7 +780,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S8.png"
+   "key_image": "key_SH09_S8.png",
+   "video_seed": 192264263
   },
   {
    "id": "S9",
@@ -805,7 +827,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S9.png"
+   "key_image": "key_SH09_S9.png",
+   "video_seed": 909149555
   },
   {
    "id": "S10",
@@ -862,7 +885,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S10.png"
+   "key_image": "key_SH09_S10.png",
+   "video_seed": 1271022322
   },
   {
    "id": "S11",
@@ -909,7 +933,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S11.png"
+   "key_image": "key_SH09_S11.png",
+   "video_seed": 799354425
   },
   {
    "id": "S12",
@@ -917,7 +942,7 @@
     44.59,
     47.67
    ],
-   "plate": "a quiet riverside park at sunset seen at eye level, a calm river, grass, trees, a warm orange sky, no vehicles, no signs with letters",
+   "plate": "a quiet riverside park at sunset seen at eye level, a calm river, grass, trees, a warm orange sky, no vehicles, no signs with letters, in present-day South Korea",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -939,7 +964,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S12.png"
+   "key_image": "key_SH09_S12.png",
+   "video_seed": 2852604
   },
   {
    "id": "S13",
@@ -985,7 +1011,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S13.png"
+   "key_image": "key_SH09_S13.png",
+   "video_seed": 599952512
   },
   {
    "id": "S14",
@@ -1073,7 +1100,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S15.png"
+   "key_image": "key_SH09_S15.png",
+   "video_seed": 1650655293
   },
   {
    "id": "S16",
@@ -1141,7 +1169,8 @@
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S16.png"
+   "key_image": "key_SH09_S16.png",
+   "video_seed": 114949681
   },
   {
    "id": "S17",
