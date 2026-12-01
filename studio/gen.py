@@ -480,7 +480,8 @@ def bg_lock(shot, key_png, video):
         if trk is None: m = static
         else:
             body = trk[i] > 127
-            near = np.array(Image.fromarray(body.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(2 * (near_r // 2) + 1))) > 127
+            small = Image.fromarray(body.astype(np.uint8) * 255).resize((w // 4, h // 4), Image.BILINEAR)   # dilate at 1/4 size: a 67 px
+            near = np.array(small.filter(ImageFilter.MaxFilter(2 * max(1, near_r // 8) + 1)).resize((w, h), Image.NEAREST)) > 127   # kernel took 5 min a shot
             near = (near | base) & reach_zone
             diff = np.abs(f - plate).mean(2) > 28
             moved = np.array(Image.fromarray((diff & near).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(5))) > 127
