@@ -998,7 +998,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit stands alone on the spot holding his big plain white coffee cup up beside his face, he smiles happily and his shoulders relax",
+   "motion": "the man in a suit stands alone on the spot and holds his big coffee up beside his face the whole time, he smiles happily and his shoulders relax",
    "frames": 61,
    "char": "m",
    "expr": "coffee",
@@ -1016,14 +1016,7 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_image": "key_SH09_S14.png",
-   "freeze_zones": [
-    [
-     0.21,
-     0.4,
-     0.51,
-     0.62
-    ]
-   ]
+   "video_seed": 1626720579
   },
   {
    "id": "S15",

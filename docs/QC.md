@@ -168,3 +168,9 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   cloned). Fix: a second character in the shot (daughter looking up at him).
 - SH09 S14: Wan wrote fake text on the big plain cup while it was held still. A prop the motion keeps still is a
   freeze zone like a clock face ([0.21,0.40,0.51,0.62] = the cup above the hand); the wording says "plain white cup".
+- SH09 S14 freeze zone on a hand-held cup = double cup (the hand still moves). Freeze zones only for things nobody
+  holds (clocks, signs on walls). Instead S14 reuses the clean take's seed (video_seed 1626720579 from SH09-1201-0732):
+  same Wan output, and its one-frame cup flash is gone with the temporal mask union.
+- SH09 S9 with the girl: M stepped to the centre and the girl walked out, the total area stayed the same so nothing
+  failed. bg_lock now checks every character on its own (each must keep 50-160 % of its start area inside its own
+  reach zone).

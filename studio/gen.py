@@ -479,7 +479,16 @@ def bg_lock(shot, key_png, video):
         out[i] = np.clip(f * m + (plate + shift) * wbg, 0, 255).astype(np.uint8)
     if trk is not None:   # characters must stay in the picture: a shot that ends on an empty street is not the scene
         a0 = max(1.0, float((trk[:4] > 127).sum((1, 2)).mean())); a1 = float((trk[-8:] > 127).sum((1, 2)).mean())
-        if a1 < 0.6 * a0:
+        # each character on its own: one can leave while another grows and the total stays the same (SH09 S9: the girl
+        # walked out while M stepped to the centre)
+        for mem in shot_members(shot):
+            if mem["char"].startswith("prop:"): continue
+            own = np.array(members_mask({"cast": [mem]}, 0.15, soft=False).resize((w, h), Image.NEAREST)) > 127
+            b0 = max(1.0, float(((trk[:4] > 127) & own[None]).sum((1, 2)).mean())); b1 = float(((trk[-8:] > 127) & own[None]).sum((1, 2)).mean())
+            if b1 < 0.5 * b0 or b1 > 1.6 * b0:
+                shot["_lock_problem"] = f"{mem['char']} does not stay in place (end area {b1 / b0:.0%} of start)"
+        if shot.get("_lock_problem"): pass
+        elif a1 < 0.6 * a0:
             shot["_lock_problem"] = f"the characters leave the picture (end area {a1 / a0:.0%} of start)"
         elif a1 > 1.5 * a0 and not shot.get("still"):   # SH09 S5/S9: the man walked up to the camera until his face filled the frame
             shot["_lock_problem"] = f"the characters walk toward the camera (end area {a1 / a0:.0%} of start)"
