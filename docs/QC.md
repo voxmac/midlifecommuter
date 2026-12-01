@@ -163,3 +163,8 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - bg_lock guards added: tracked shapes are bounded to `lock_reach` (0.15 of each character's height) around the
   keyframe shape, and the masks are unioned with the neighbouring frames (a cup missed for one frame no longer
   flashes away, SH09 S14).
+- SH09 S9 again (off-centre key): Wan still grew faint copies of the man holding the piggy bank beside him (ghosts
+  after the reach bound). A single character holding an object at his chest is the trigger (S10 with wife + son never
+  cloned). Fix: a second character in the shot (daughter looking up at him).
+- SH09 S14: Wan wrote fake text on the big plain cup while it was held still. A prop the motion keeps still is a
+  freeze zone like a clock face ([0.21,0.40,0.51,0.62] = the cup above the hand); the wording says "plain white cup".

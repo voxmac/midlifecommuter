@@ -8,7 +8,7 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": true,
- "keys_only": false,
+ "keys_only": true,
  "key_variants": 3,
  "thumb": {
   "text": [
@@ -300,23 +300,35 @@
    ],
    "_id": "S9",
    "plate": "a cozy Korean apartment living room in the evening seen at eye level, warm lamp light, a sofa, a low wooden table, a potted plant, no signs with letters",
-   "char": "m",
-   "expr": "piggy",
-   "place": {
-    "h": 0.5,
-    "cx": 0.4,
-    "foot": 0.93
-   },
-   "motion": "the man in a suit nods firmly twice with a determined serious face, the pink piggy bank stays in his hands",
+   "motion": "the man in a suit holds the pink piggy bank and nods firmly twice with a determined face, the little girl beside him looks up at him and giggles",
    "must": [
     "living room"
    ],
    "avoid": [
-    "Are there more than 1 people (one man)?",
+    "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "dressed_for_work": true,
-   "key_image": "key_SH09_S9.png"
+   "cast": [
+    {
+     "char": "m",
+     "expr": "piggy",
+     "place": {
+      "h": 0.56,
+      "cx": 0.4,
+      "foot": 0.96
+     }
+    },
+    {
+     "char": "daughter",
+     "place": {
+      "h": 0.34,
+      "cx": 0.78,
+      "foot": 0.95
+     },
+     "flip": true
+    }
+   ]
   },
   {
    "lines": [
@@ -473,7 +485,7 @@
     "cx": 0.5,
     "foot": 0.98
    },
-   "motion": "the man in a suit stands alone on the spot and holds his big coffee up beside his face the whole time, he smiles happily and his shoulders relax",
+   "motion": "the man in a suit stands alone on the spot holding his big plain white coffee cup up beside his face, he smiles happily and his shoulders relax",
    "must": [
     "rooftop garden"
    ],
@@ -481,7 +493,15 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH09_S14.png"
+   "key_image": "key_SH09_S14.png",
+   "freeze_zones": [
+    [
+     0.21,
+     0.4,
+     0.51,
+     0.62
+    ]
+   ]
   },
   {
    "lines": [
