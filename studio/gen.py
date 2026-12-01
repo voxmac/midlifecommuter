@@ -515,8 +515,7 @@ def bg_lock(shot, key_png, video):
         if shot.get("_lock_problem"): pass
         elif a1 < 0.6 * a0:
             shot["_lock_problem"] = f"the characters leave the picture (end area {a1 / a0:.0%} of start)"
-        elif a1 > 1.5 * a0 and not shot.get("still"):   # SH09 S5/S9: the man walked up to the camera until his face filled the frame
-            shot["_lock_problem"] = f"the characters walk toward the camera (end area {a1 / a0:.0%} of start)"
+        # (walking up to the camera is caught per character by height above; total area also grows with an arm gesture)
         if shot.get("_lock_problem"): log("bg lock:", shot["_lock_problem"])
     raw = video[:-4] + "_raw.mp4"
     shutil.copy(video, raw)   # the untouched Wan output (latest take): bg_lock can be redone later without the GPU
