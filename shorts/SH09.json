@@ -165,7 +165,7 @@
      }
     }
    ],
-   "motion": "the man in a suit lets out a long sigh and his shoulders sink, his two coworkers beside him pat his back and chuckle kindly",
+   "motion": "the man in a suit lets out a long sigh and his shoulders sink, his two coworkers beside him chuckle kindly and nod",
    "must": [
     "office"
    ],
@@ -188,7 +188,7 @@
     "cx": 0.5,
     "foot": 0.98
    },
-   "motion": "the man in a suit waves goodbye slowly with a sad wobbly little smile, a gentle breeze moves his tie",
+   "motion": "the man in a suit stands on the spot and waves goodbye slowly with a sad wobbly little smile, a gentle breeze moves his tie",
    "must": [
     "sidewalk"
    ],
@@ -473,7 +473,7 @@
     "cx": 0.5,
     "foot": 0.98
    },
-   "motion": "the man in a suit takes a slow happy sip of his big coffee and his shoulders relax with a satisfied smile",
+   "motion": "the man in a suit holds his big coffee up beside his face the whole time and smiles happily, his shoulders relax",
    "must": [
     "rooftop garden"
    ],
@@ -595,5 +595,10 @@
    ],
    "key_image": "key_SH09_S17.png"
   }
+ ],
+ "retake": [
+  "S4",
+  "S5",
+  "S14"
  ]
 }

@@ -405,7 +405,11 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S4",
+  "S5",
+  "S14"
+ ],
  "keys_only": false,
  "upload": {
   "title": "월급날 아침, 문자 세 통에 사라진 내 월급… 직장인 현실 | 스쳐 간다 내 월급 #shorts",
@@ -560,7 +564,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit lets out a long sigh and his shoulders sink, his two coworkers beside him pat his back and chuckle kindly",
+   "motion": "the man in a suit lets out a long sigh and his shoulders sink, his two coworkers beside him chuckle kindly and nod",
    "frames": 73,
    "cast": [
     {
@@ -617,7 +621,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit waves goodbye slowly with a sad wobbly little smile, a gentle breeze moves his tie",
+   "motion": "the man in a suit stands on the spot and waves goodbye slowly with a sad wobbly little smile, a gentle breeze moves his tie",
    "frames": 81,
    "char": "m",
    "expr": "bye",
@@ -642,7 +646,7 @@
     21.03,
     24.27
    ],
-   "plate": "a quiet office rooftop garden at sunset seen at eye level, wooden benches, potted plants and small trees, a low wall, warm orange sky, no signs with letters, in present-day South Korea",
+   "plate": "a quiet office rooftop garden at sunset seen at eye level, wooden benches, potted plants and small trees, a low wall, warm orange sky, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -898,7 +902,7 @@
     44.59,
     47.67
    ],
-   "plate": "a quiet riverside park at sunset seen at eye level, a calm river, grass, trees, a warm orange sky, no vehicles, no signs with letters, in present-day South Korea",
+   "plate": "a quiet riverside park at sunset seen at eye level, a calm river, grass, trees, a warm orange sky, no vehicles, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -979,7 +983,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit takes a slow happy sip of his big coffee and his shoulders relax with a satisfied smile",
+   "motion": "the man in a suit holds his big coffee up beside his face the whole time and smiles happily, his shoulders relax",
    "frames": 61,
    "char": "m",
    "expr": "coffee",

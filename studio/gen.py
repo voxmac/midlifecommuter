@@ -318,7 +318,7 @@ def wan_prompt(s):
     """Wan runs at cfg 1: the negative prompt does nothing and every word here pulls. Only what should be seen."""
     steady = "" if CAMERA_WORDS.search(s["motion"]) else ", the camera stays still"
     return (split_neg(s["motion"])[0] + steady + ", one continuous shot, the same place and the same characters with the same faces "
-            "and designs as in the first frame, only these characters move, pixar style 3d animation, smooth natural motion, cinematic")
+            "and designs as in the first frame, only these characters move and they stay where they stand in the picture, everything they hold stays in their hands, pixar style 3d animation, smooth natural motion, cinematic")
 
 def members_mask(shot, grow=0.09, extra=(), soft=True):
     """Where the characters are in the keyframe (their real cutout shapes, placed exactly as composite() does), grown by
@@ -351,7 +351,7 @@ from PIL import Image
 from rembg import remove, new_session
 frames = np.load(sys.argv[1]); seed = np.load(sys.argv[2]) > 127; out = sys.argv[3]; strict = len(sys.argv) > 4
 T, h, w, _ = frames.shape; ses = new_session("isnet-general-use")
-reach = ndimage.generate_binary_structure(2, 1); near = max(3, int(0.03 * h))
+reach = ndimage.generate_binary_structure(2, 1); near = max(3, int(0.04 * h))
 prev = seed; masks = np.zeros((T, h, w), np.uint8)
 for t in range(T):
     fg = np.array(remove(Image.fromarray(frames[t]), session=ses, only_mask=True)) > 100
@@ -361,7 +361,7 @@ for t in range(T):
     for i in range(1, n + 1):   # only shapes that continue a character from the frame before; a new shape is a new person
         c = lab == i
         if (c & zone).sum() > 0.3 * c.sum(): keep |= c
-    keep &= ndimage.binary_dilation(prev, reach, iterations=2 * near)   # a shape that grew into the background is cut back
+    keep &= ndimage.binary_dilation(prev, reach, iterations=3 * near)   # a shape that grew into the background is cut back (3x: a cup lowered fast was cut off at 2x, SH09 S14)
     if keep.sum() < 0.3 * prev.sum() and not strict: keep = prev   # the cut-out missed this frame: keep the last good one
     masks[t] = keep * 255; prev = keep
 np.save(out, masks)
@@ -470,7 +470,9 @@ def bg_lock(shot, key_png, video):
         a0 = max(1.0, float((trk[:4] > 127).sum((1, 2)).mean())); a1 = float((trk[-8:] > 127).sum((1, 2)).mean())
         if a1 < 0.6 * a0:
             shot["_lock_problem"] = f"the characters leave the picture (end area {a1 / a0:.0%} of start)"
-            log("bg lock:", shot["_lock_problem"])
+        elif a1 > 1.5 * a0 and not shot.get("still"):   # SH09 S5/S9: the man walked up to the camera until his face filled the frame
+            shot["_lock_problem"] = f"the characters walk toward the camera (end area {a1 / a0:.0%} of start)"
+        if shot.get("_lock_problem"): log("bg lock:", shot["_lock_problem"])
     tmp = video + ".lock.mp4"
     subprocess.run([ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-",
                     "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", tmp], input=out.tobytes(), check=True)

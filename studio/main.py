@@ -136,7 +136,7 @@ def produce(spec):
                         for attempt in range(2):
                             r = qc_check(qc_frames(f, f"{E}/keys/{s['id']}_qc"), s["plate"] + ". Motion: " + s["motion"], qc_who(s), avoid=s.get("avoid"))
                             if s.pop("_lock_problem", None):   # measured from the tracked masks: more reliable than the picture check
-                                r = {"ok": False, "problems": r["problems"] + ["the characters leave the picture"]}
+                                r = {"ok": False, "problems": r["problems"] + ["the characters leave the picture or walk up to the camera"]}
                             if r["ok"] or attempt == 1: break
                             log("QC shot", s["id"], "remake:", r["problems"]); qc_unload(); ensure("video")
                             # (this remake path still had the old words "no new people ... every scooter or bicycle keeps its rider" -

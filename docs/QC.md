@@ -142,3 +142,11 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - Repaint cannot add a new sung section where the source take is instrumental (MC09 0352: 39-66 s stayed almost
   instrumental). The song must be written full length from the start: ~16 lines for a 60 s Short at 110-125 BPM
   (verse 4, chorus 4, bridge 2, chorus 4, outro 2); 10 lines get sung in ~38 s and leave a long instrumental tail.
+
+## SH09 first render (Modal, 2026-12-01)
+- S5/S9: Wan walked the man up to the camera until his face filled the frame (no "stay" words). wan_prompt now always
+  adds "they stay where they stand in the picture, everything they hold stays in their hands", and bg_lock fails a shot
+  whose tracked character area grows past 150 % (remake).
+- S14: "takes a sip" -> he lowered the big cup fast; the tracker's 2x growth cap cut the cup off and the clean plate
+  showed through (cup vanished, a smear). Cap now 3x with a 4 % reach; motion keeps props up ("holds ... the whole time").
+- S4: "pat his back" pulled the coworkers into M and off the edge - keep touches out of multi-person motions.
