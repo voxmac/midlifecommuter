@@ -393,6 +393,11 @@ def make_clean_plate(shot, key_png):
     hole with soft haze that showed as a blurry halo above the head. SDXL stays as the fallback."""
     if not lock_applies(shot): return None
     out = key_png.replace(".png", "_clean.png")
+    import hashlib   # cached by keyframe + layout: a retake does not repaint it again (SH09: 16 x 4.3 min of Qwen per re-render)
+    tag = hashlib.md5(open(key_png, "rb").read() + json.dumps(shot_members(shot), sort_keys=True).encode()).hexdigest()[:16]
+    cdir = os.environ.get("STUDIO_PLATES"); cached = f"{cdir}/{tag}.png" if cdir else None
+    if cached and os.path.exists(cached):
+        shutil.copy(cached, out); log("clean plate", shot["id"], "cached"); return out
     kim = Image.open(key_png).convert("RGB")
     m = members_mask(shot, 0.08, soft=False).resize(kim.size, Image.NEAREST)
     try:
@@ -413,6 +418,7 @@ def make_clean_plate(shot, key_png):
     gen += (k[out_m].mean(0) - gen[out_m].mean(0))   # same overall colour as the keyframe around the hole
     soft = np.array(m.filter(ImageFilter.GaussianBlur(3))).astype(np.float32)[..., None] / 255
     Image.fromarray(np.clip(k * (1 - soft) + gen * soft, 0, 255).astype(np.uint8)).save(out)
+    if cached: os.makedirs(cdir, exist_ok=True); shutil.copy(out, cached)
     log("clean plate", shot["id"], how); return out
 
 def bg_lock(shot, key_png, video):

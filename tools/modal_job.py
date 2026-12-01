@@ -57,7 +57,7 @@ def run(spec, source, files):
     print("GPU", gpu, flush=True)
     os.makedirs("/cache/shots", exist_ok=True)   # finished shots are kept: a re-run redoes only the shots in "retake"
     env = {**os.environ, "STUDIO_OUT": "/kaggle/working/out", "HF_HOME": "/cache/hf", "PYTHONUNBUFFERED": "1",
-           "STUDIO_DEPS_READY": "1", "STUDIO_SHOTS": "/cache/shots"}
+           "STUDIO_DEPS_READY": "1", "STUDIO_SHOTS": "/cache/shots", "STUDIO_PLATES": "/cache/plates"}
     p = subprocess.Popen([sys.executable, "/root/kernel.py"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
     log = []
     for line in p.stdout:
