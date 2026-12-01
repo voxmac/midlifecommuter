@@ -153,3 +153,7 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - SH09 retake 2: S14 Wan added a second "coffee man" stepping in beside M; with the wider 3x reach the tracker took him
   in as part of M. Tracker now refuses a frame whose new pixels beyond the small reach exceed 20 % of the character
   (only small moves are followed); the 150 % area check fails gradual walk-ins. S9 also pushed in (area growth) - retaken.
+- SH09 retake 3: on Modal T4 the visual QC is off, so a measured bg_lock problem (S9: three clones, area 314 %) did
+  not trigger a remake. Now any bg_lock problem is remade right away (up to 2 more takes, new seed) without the
+  checker; if it still fails, report.json marks the shot "problem". Also seen: the Qwen clean plate is often rejected
+  by the strict tracker check ("still shows a character") -> video used there; to investigate.

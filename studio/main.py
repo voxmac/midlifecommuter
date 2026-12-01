@@ -126,6 +126,13 @@ def produce(spec):
                     # "every scooter keeps its rider" put scooters and passers-by into SH07 shots. Only say what should be seen.
                     seed, sec = gen_shot(f"{E}/keys/{s['id']}.png", wan_prompt(s), shot_files[s["id"]], s.get("video_seed"), frames=s.get("frames", 81))
                     bg_lock(s, f"{E}/keys/{s['id']}.png", shot_files[s["id"]])
+                    for _ in range(2):   # measured problem (characters left / walked up to the camera): make it again right away -
+                        if not s.get("_lock_problem") or qc_on(spec): break   # does not need the visual checker (off on a T4: SH09 S9 kept 3 clones)
+                        log("remake", s["id"], "-", s.pop("_lock_problem"))
+                        seed, sec2 = gen_shot(f"{E}/keys/{s['id']}.png", wan_prompt(s), shot_files[s["id"]], None, frames=s.get("frames", 81))
+                        bg_lock(s, f"{E}/keys/{s['id']}.png", shot_files[s["id"]]); sec += sec2
+                    if s.get("_lock_problem") and not qc_on(spec):
+                        report["shots"][s["id"]]["problem"] = s.pop("_lock_problem")
                     report["shots"][s["id"]].update({"video_seed": seed, "minutes": round(sec / 60, 1)})
                     log("shot", s["id"], f"{sec/60:.1f} min")
                 stop_server()
