@@ -4,7 +4,7 @@
  "song": "MC09",
  "pick": 2,
  "seconds": 75.0,
- "gpu": "T4",
+ "gpu": "L40S",
  "lead": "m",
  "outro_sec": 4.5,
  "qc": true,

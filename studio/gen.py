@@ -500,9 +500,18 @@ def bg_lock(shot, key_png, video):
         for mem in shot_members(shot):
             if mem["char"].startswith("prop:"): continue
             own = np.array(members_mask({"cast": [mem]}, 0.15, soft=False).resize((w, h), Image.NEAREST)) > 127
-            b0 = max(1.0, float(((trk[:4] > 127) & own[None]).sum((1, 2)).mean())); b1 = float(((trk[-8:] > 127) & own[None]).sum((1, 2)).mean())
-            if b1 < 0.5 * b0 or b1 > 1.6 * b0:
-                shot["_lock_problem"] = f"{mem['char']} does not stay in place (end area {b1 / b0:.0%} of start)"
+            # height of the character (top of head to feet) and where he stands, not mask area: raising an arm with a
+            # phone doubled the area and failed honest shots 3 times (SH09 S3/S6 re-render) - walking up to the camera
+            # changes the height, walking out changes the area and position
+            def hy(t):
+                rows = np.where(((trk[t] > 127) & own).any(1))[0]; cols = np.where(((trk[t] > 127) & own).any(0))[0]
+                return (rows[-1] - rows[0], cols.mean(), ((trk[t] > 127) & own).sum()) if len(rows) else (0, 0, 0)
+            s0 = [hy(t) for t in range(min(4, len(trk)))]; s1 = [hy(t) for t in range(max(0, len(trk) - 8), len(trk))]
+            h0 = max(1.0, np.mean([x[0] for x in s0])); h1 = np.mean([x[0] for x in s1])
+            a0m = max(1.0, np.mean([x[2] for x in s0])); a1m = np.mean([x[2] for x in s1])
+            dx = abs(np.mean([x[1] for x in s1]) - np.mean([x[1] for x in s0])) / w
+            if a1m < 0.45 * a0m or h1 > 1.35 * h0 or h1 < 0.6 * h0 or dx > 0.2:
+                shot["_lock_problem"] = f"{mem['char']} does not stay in place (height {h1 / h0:.0%}, area {a1m / a0m:.0%}, moved {dx:.0%})"
         if shot.get("_lock_problem"): pass
         elif a1 < 0.6 * a0:
             shot["_lock_problem"] = f"the characters leave the picture (end area {a1 / a0:.0%} of start)"

@@ -135,6 +135,10 @@ def produce(spec):
                         report["shots"][s["id"]]["problem"] = s.pop("_lock_problem")
                     report["shots"][s["id"]].update({"video_seed": seed, "minutes": round(sec / 60, 1)})
                     log("shot", s["id"], f"{sec/60:.1f} min")
+                    save = os.environ.get("STUDIO_SHOTS")   # keep each finished shot at once: a run cut off by a time limit
+                    if save and os.access(save, os.W_OK):   # loses nothing (SH09: 4 h of Modal T4 lost at the 4 h timeout)
+                        try: shutil.copy(shot_files[s["id"]], f"{save}/{ep}_{s['id']}.mp4")
+                        except Exception as ex: log("save shot failed:", ex)
                 stop_server()
                 if qc_on(spec):   # check the animated shots too (first, middle, last frame); a failing one is made once more
                     for s in moving:

@@ -184,3 +184,8 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   differs from the background plate is treated as character. A moving hand is never painted over again.
 - The untouched Wan output is now kept as <shot>_raw.mp4, so bg_lock can be redone without GPU time.
 - Review: check hands/arms on every frame of moving shots, not 6 frames per shot (the S3 ghost hand was missed).
+- SH09 full re-render on Modal T4 was killed by the function's 4 h timeout and every finished shot was lost (shots were
+  copied to the volume only at the end). Now: each finished shot is copied to the volume right away and the volume is
+  committed every 2 min; timeout 10 h; long re-renders use L40S (3-4x faster, visual QC on, similar total cost).
+- The per-character check used mask area: raising an arm with a phone doubled it and honest shots failed 3 times.
+  Now it compares each character's height (walking up to the camera), position (walking away) and only a big area loss.

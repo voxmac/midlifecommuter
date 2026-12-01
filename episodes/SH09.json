@@ -439,7 +439,7 @@
   ],
   "made_for_kids": false
  },
- "gpu": "T4",
+ "gpu": "L40S",
  "shots": [
   {
    "id": "S1",

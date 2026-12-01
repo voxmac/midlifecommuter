@@ -33,7 +33,7 @@ app = modal.App("midlife-commuter", image=image)
 vol = modal.Volume.from_name("midlife-commuter-cache", create_if_missing=True)
 
 
-@app.function(gpu=GPU, volumes={"/cache": vol}, timeout=4 * 3600, memory=65536)
+@app.function(gpu=GPU, volumes={"/cache": vol}, timeout=10 * 3600, memory=65536)
 def run(spec, source, files):
     import shutil
     t0 = time.time()
@@ -58,6 +58,13 @@ def run(spec, source, files):
     os.makedirs("/cache/shots", exist_ok=True)   # finished shots are kept: a re-run redoes only the shots in "retake"
     env = {**os.environ, "STUDIO_OUT": "/kaggle/working/out", "HF_HOME": "/cache/hf", "PYTHONUNBUFFERED": "1",
            "STUDIO_DEPS_READY": "1", "STUDIO_SHOTS": "/cache/shots", "STUDIO_PLATES": "/cache/plates"}
+    import threading
+    def keep_committing():   # finished shots / clean plates reach the volume while the job runs, not only at the end
+        while True:
+            time.sleep(120)
+            try: vol.commit()
+            except Exception: pass
+    threading.Thread(target=keep_committing, daemon=True).start()
     p = subprocess.Popen([sys.executable, "/root/kernel.py"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
     log = []
     for line in p.stdout:
