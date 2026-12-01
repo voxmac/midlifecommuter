@@ -32,6 +32,7 @@ jobs:
           modal volume get midlife-commuter-cache /plates vol/ || echo "no plates"
           ls -R vol | head -60
           echo "S=$S" >> $GITHUB_ENV
+      - run: sudo mkdir -p /kaggle/input && sudo ln -s $PWD/assets /kaggle/input/assets   # where the studio code looks for cut-outs
       - run: python tools/relock.py ${{ inputs.id }} $S
       - name: publish
         run: |
