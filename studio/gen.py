@@ -364,9 +364,9 @@ from rembg import remove, new_session
 frames = np.load(sys.argv[1]); seed = np.load(sys.argv[2]) > 127; out = sys.argv[3]; strict = len(sys.argv) > 4
 T, h, w, _ = frames.shape; ses = new_session("isnet-general-use")
 reach = ndimage.generate_binary_structure(2, 1); near = max(3, int(0.04 * h))
-prev = seed; masks = np.zeros((T, h, w), np.uint8)
+prev = seed; masks = np.zeros((T, h, w), np.uint8); alphas = np.zeros((T, h, w), np.uint8)
 for t in range(T):
-    fg = np.array(remove(Image.fromarray(frames[t]), session=ses, only_mask=True)) > 100
+    a = np.array(remove(Image.fromarray(frames[t]), session=ses, only_mask=True)); fg = a > 100
     lab, n = ndimage.label(fg)
     zone = ndimage.binary_dilation(prev, reach, iterations=near)
     keep = np.zeros_like(fg)
@@ -379,8 +379,14 @@ for t in range(T):
         keep &= ndimage.binary_dilation(prev, reach, iterations=near)
     if keep.sum() < 0.3 * prev.sum() and not strict: keep = prev   # the cut-out missed this frame: keep the last good one
     masks[t] = keep * 255; prev = keep
-np.save(out, masks)
+    soft = ndimage.binary_dilation(keep, reach, iterations=2)   # the cut-out's own soft edge (hair, blur) around what is kept
+    # inside what is kept the character is solid (a frame where the cut-out missed him and the last mask was kept must not
+    # make him see-through); only the 1-2 px rim outside takes the cut-out's soft value
+    alphas[t] = np.maximum(np.where(soft, a, 0), ndimage.binary_erosion(keep, iterations=1) * 255).astype(np.uint8)
+np.save(out, masks); np.save(out.replace(".npy", "_a.npy"), alphas)
 '''
+
+TRACK_ALPHA = {}
 
 def track_members(frames, seed, strict=False):
     """Per-frame character masks: rembg finds the foreground in every frame, and only the shapes that continue the
@@ -388,10 +394,13 @@ def track_members(frames, seed, strict=False):
     video model invents is a new shape and stays out (SH08 S5: a fixed keyframe mask either cut the runner or let a
     whole street of background through)."""
     py = venv("rbg", ["rembg[cpu]"])
+    for f in ("/tmp/trk_masks.npy", "/tmp/trk_masks_a.npy"):
+        if os.path.exists(f): os.remove(f)
     np.save("/tmp/trk_frames.npy", frames); np.save("/tmp/trk_seed.npy", seed)
     open("/tmp/track_run.py", "w").write(TRACK_SCRIPT)
     r = subprocess.run([py, "/tmp/track_run.py", "/tmp/trk_frames.npy", "/tmp/trk_seed.npy", "/tmp/trk_masks.npy"] + (["strict"] if strict else []), capture_output=True, text=True)
     if r.returncode: print(r.stderr[-3000:]); return None
+    TRACK_ALPHA["last"] = np.load("/tmp/trk_masks_a.npy") if os.path.exists("/tmp/trk_masks_a.npy") else None
     return np.load("/tmp/trk_masks.npy")
 
 def lock_applies(shot):
@@ -447,13 +456,13 @@ def bg_lock(shot, key_png, video):
     frames = np.frombuffer(pr, np.uint8).reshape(-1, h, w, 3)
     key = np.array(Image.open(key_png).convert("RGB").resize((w, h), Image.LANCZOS)).astype(np.float32)
     static = np.array(members_mask(shot, shot.get("lock_grow", 0.09), shot.get("move_zones", [])).resize((w, h), Image.BILINEAR)).astype(np.float32) / 255
-    trk = None
+    trk = None; alpha = None
     if shot.get("track", True):
         seed = np.array(members_mask(shot, 0.0, soft=False).resize((w, h), Image.NEAREST))
-        trk = track_members(frames, seed)
+        trk = track_members(frames, seed); alpha = TRACK_ALPHA.get("last")
         log("bg lock: tracking", "ok" if trk is not None else "failed - fixed mask")
     # where the characters were in the keyframe must also come from the video (the keyframe has them there: a ghost)
-    base = np.array(members_mask(shot, 0.04, soft=False).resize((w, h), Image.NEAREST)) > 127
+    base = np.array(members_mask(shot, 0.01, soft=False).resize((w, h), Image.NEAREST)) > 127
     # characters may only move within reach of where they stand in the keyframe (they are told to stay): anything the
     # tracker follows further away is a new body Wan grew out of them (SH09 S9: M split into three men with piggy banks)
     reach_zone = np.array(members_mask(shot, shot.get("lock_reach", 0.15), soft=False).resize((w, h), Image.NEAREST)) > 127
@@ -462,6 +471,9 @@ def bg_lock(shot, key_png, video):
         # a prop or limb the cut-out misses for a frame or two must not flash away: union with the neighbouring frames
         # (SH09 S14: the big cup vanished for one frame and the clean plate showed through)
         b = trk > 127; u = b.copy(); u[1:] |= b[:-1]; u[:-1] |= b[1:]; trk = u.astype(np.uint8) * 255
+        if alpha is not None:
+            alpha = np.where(reach_zone[None], alpha, 0)
+            al = alpha.copy(); al[1:] = np.maximum(al[1:], alpha[:-1]); al[:-1] = np.maximum(al[:-1], alpha[1:]); alpha = al
     zones = Image.new("L", (W, H), 0); dz = ImageDraw.Draw(zones)
     for z in shot.get("move_zones", []): dz.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=255)
     zones = np.array(zones.resize((w, h), Image.NEAREST)) > 127
@@ -478,8 +490,11 @@ def bg_lock(shot, key_png, video):
     cp = key_png.replace(".png", "_clean.png")
     if trk is not None and os.path.exists(cp):
         clean = np.array(Image.open(cp).convert("RGB").resize((w, h), Image.LANCZOS))
-        left = track_members(clean[None], seed, strict=True)   # a character the repaint failed to remove (it continues the keyframe's shape)
-        if left is not None and (left[0] > 127).sum() < 0.15 * max(1, (seed > 127).sum()):
+        # accepted when the characters' area really changed (the people were painted out). The old test ran the cut-out
+        # model on the plate and refused it whenever furniture behind the person looked like a "shape" - most plates were
+        # refused and the video's moving background showed around the characters
+        sd = seed > 127
+        if (np.abs(clean.astype(np.float32) - key).mean(2)[sd] > 25).mean() > 0.6:
             plate = clean.astype(np.float32); use_base = False   # outside the characters' area it is the keyframe pixel for pixel already
             log("bg lock: clean plate behind the characters")
         else: log("bg lock: clean plate still shows a character - video used there")
@@ -501,10 +516,13 @@ def bg_lock(shot, key_png, video):
             lab, n_ = _nd.label(moved)        # standing next to him (SH09 S3: suited clones beside M came through the near zone)
             if n_:
                 touch = np.unique(lab[_nd.binary_dilation(body, iterations=3) & moved]); moved = np.isin(lab, touch[touch > 0])
-            mm = Image.fromarray((body | moved | (base & use_base) | zones).astype(np.uint8) * 255)
-            mm = np.array(mm.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1)))
-            mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face), even if the cut-out took it in
-            m = np.array(Image.fromarray(mm).filter(ImageFilter.GaussianBlur(max(2, g // 2)))).astype(np.float32) / 255
+            # The matte is the cut-out's own soft edge, not a wide grown band: a 20 px band of VIDEO background around
+            # every character moved and blurred with him (user, SH09: "the background moves along, see-through").
+            hard = (moved | (base & use_base) | zones).astype(np.uint8) * 255
+            hard = np.array(Image.fromarray(hard).filter(ImageFilter.GaussianBlur(1.5)))
+            soft = alpha[i] if alpha is not None else np.array(Image.fromarray(body.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(1.5)))
+            mm = np.maximum(soft, hard); mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face)
+            m = mm.astype(np.float32) / 255
         m = m[..., None]; wbg = 1 - m
         # follow the model's slow colour/light drift so the seam does not show
         shift = np.clip(((f - plate) * wbg).sum((0, 1)) / max(1.0, float(wbg.sum())), -12, 12)

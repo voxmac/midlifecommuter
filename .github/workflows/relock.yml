@@ -1,0 +1,39 @@
+# Redo bg_lock on a finished Short's saved raw Wan shots, on the free CPU runner (no GPU credit):
+# checks a compositing change before it is used in a paid run. Result: release relock-<id>-<time> with comparison sheets.
+name: relock
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "Short id, e.g. SH09", required: true}
+      shots: {description: "shot ids separated by spaces (empty = all)", required: false, default: ""}
+permissions: {contents: write}
+jobs:
+  relock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      GH_TOKEN: ${{ github.token }}
+      STUDIO_LOCAL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q modal numpy pillow scipy imageio-ffmpeg requests
+      - name: fetch raw shots and clean plates
+        run: |
+          mkdir -p vol/plates
+          S="${{ inputs.shots }}"; [ -n "$S" ] || S=$(python -c "import json;print(' '.join(s['id'] for s in json.load(open('episodes/${{ inputs.id }}.json'))['shots']))")
+          for s in $S; do
+            modal volume get midlife-commuter-cache /shots/${{ inputs.id }}_${s}_raw.mp4 vol/ || echo "no raw $s"
+            modal volume get midlife-commuter-cache /shots/${{ inputs.id }}_${s}.mp4 vol/ || echo "no shot $s"
+          done
+          modal volume get midlife-commuter-cache /plates vol/ || echo "no plates"
+          ls -R vol | head -60
+          echo "S=$S" >> $GITHUB_ENV
+      - run: python tools/relock.py ${{ inputs.id }} $S
+      - name: publish
+        run: |
+          T=relock-${{ inputs.id }}-$(date +%m%d-%H%M)
+          gh release create $T relock/* --title "$T" --notes "bg_lock redone on CPU: raw | old | new" --prerelease
