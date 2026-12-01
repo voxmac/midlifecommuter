@@ -436,6 +436,14 @@ def bg_lock(shot, key_png, video):
         log("bg lock: tracking", "ok" if trk is not None else "failed - fixed mask")
     # where the characters were in the keyframe must also come from the video (the keyframe has them there: a ghost)
     base = np.array(members_mask(shot, 0.04, soft=False).resize((w, h), Image.NEAREST)) > 127
+    # characters may only move within reach of where they stand in the keyframe (they are told to stay): anything the
+    # tracker follows further away is a new body Wan grew out of them (SH09 S9: M split into three men with piggy banks)
+    reach_zone = np.array(members_mask(shot, shot.get("lock_reach", 0.15), soft=False).resize((w, h), Image.NEAREST)) > 127
+    if trk is not None:
+        trk = ((trk > 127) & reach_zone[None]).astype(np.uint8) * 255
+        # a prop or limb the cut-out misses for a frame or two must not flash away: union with the neighbouring frames
+        # (SH09 S14: the big cup vanished for one frame and the clean plate showed through)
+        b = trk > 127; u = b.copy(); u[1:] |= b[:-1]; u[:-1] |= b[1:]; trk = u.astype(np.uint8) * 255
     zones = Image.new("L", (W, H), 0); dz = ImageDraw.Draw(zones)
     for z in shot.get("move_zones", []): dz.rectangle([z[0] * W, z[1] * H, z[2] * W, z[3] * H], fill=255)
     zones = np.array(zones.resize((w, h), Image.NEAREST)) > 127

@@ -157,3 +157,9 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   not trigger a remake. Now any bg_lock problem is remade right away (up to 2 more takes, new seed) without the
   checker; if it still fails, report.json marks the shot "problem". Also seen: the Qwen clean plate is often rejected
   by the strict tracker check ("still shows a character") -> video used there; to investigate.
+- SH09 S9: Wan turned a centred, front-facing man holding an object at his chest into THREE identical men on 3 of 3
+  seeds (stock-photo pose). bg_lock cannot repair that (ghost clones). Keyframes: avoid the dead-centre symmetric
+  front pose for a single character - place him off-centre, smaller, with the room around him.
+- bg_lock guards added: tracked shapes are bounded to `lock_reach` (0.15 of each character's height) around the
+  keyframe shape, and the masks are unioned with the neighbouring frames (a cup missed for one frame no longer
+  flashes away, SH09 S14).

@@ -8,8 +8,8 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": true,
- "keys_only": false,
- "key_variants": 2,
+ "keys_only": true,
+ "key_variants": 3,
  "thumb": {
   "text": [
    "스쳐 간다",
@@ -303,11 +303,11 @@
    "char": "m",
    "expr": "piggy",
    "place": {
-    "h": 0.6,
-    "cx": 0.5,
-    "foot": 0.98
+    "h": 0.5,
+    "cx": 0.4,
+    "foot": 0.93
    },
-   "motion": "the man in a suit stands on the spot and holds up the pink piggy bank with a determined serious face and nods firmly twice",
+   "motion": "the man in a suit nods firmly twice with a determined serious face, the pink piggy bank stays in his hands",
    "must": [
     "living room"
    ],
@@ -315,8 +315,7 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "dressed_for_work": true,
-   "key_image": "key_SH09_S9.png"
+   "dressed_for_work": true
   },
   {
    "lines": [
