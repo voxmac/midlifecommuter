@@ -68,6 +68,9 @@ def run(spec, source, files):
         shutil.copy(f"{E}/shots/{f}", f"/cache/shots/{spec['id']}_{f}")
     vol.commit()
     res = {f: open(f"{E}/{f}", "rb").read() for f in (os.listdir(E) if os.path.isdir(E) else []) if os.path.isfile(f"{E}/{f}")}
+    if spec.get("keys_only") and os.path.isdir(f"{E}/keys"):   # keyframe preview: publish.sh needs keys/*.png (SH09: a Modal
+        for f in os.listdir(f"{E}/keys"):                        # keys-only run came back without them and was filed as a "test")
+            if f.endswith(".png"): res[f"keys/{f}"] = open(f"{E}/keys/{f}", "rb").read()
     mins = (time.time() - t0) / 60
     res["run.log"] = "".join(log[-4000:]).encode()
     res["modal.json"] = json.dumps({"id": spec["id"], "gpu": gpu, "exit": p.returncode, "minutes": round(mins, 1),
@@ -86,6 +89,7 @@ def main(spec: str, out: str):
              if p.is_file() and not p.name.startswith(".") and p.stat().st_size < 50 * 2**20}
     res = run.remote(sp, build_source(sp), files)
     os.makedirs(out, exist_ok=True)
-    for f, data in res.items(): open(f"{out}/{f}", "wb").write(data)
+    for f, data in res.items():
+        os.makedirs(os.path.dirname(f"{out}/{f}"), exist_ok=True); open(f"{out}/{f}", "wb").write(data)
     print(res["modal.json"].decode())
     if json.loads(res["modal.json"])["exit"] != 0: sys.exit(1)
