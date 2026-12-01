@@ -189,3 +189,9 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   committed every 2 min; timeout 10 h; long re-renders use L40S (3-4x faster, visual QC on, similar total cost).
 - The per-character check used mask area: raising an arm with a phone doubled it and honest shots failed 3 times.
   Now it compares each character's height (walking up to the camera), position (walking away) and only a big area loss.
+- SH09 L40S re-render: S3, S6, S12 (all M alone) grew a crowd of suited clones. Cause found: the wan_prompt suffix
+  added 2026-12-01 said "only these characters move and they stay where they stand" - plural words for ONE man pull
+  more men in (S9's clones started with the same suffix). wan_prompt now states the count: "only one person is in
+  the picture the whole time ... he stays where he stands" / "only these two people ...".
+- The see-through fix (pixels near a character that differ from the background stay video) let those clones in
+  beside M. Now only changed regions attached to the tracked character count (a hand, a cup), not a separate body.

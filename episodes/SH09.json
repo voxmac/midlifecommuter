@@ -406,22 +406,9 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S1",
-  "S2",
   "S3",
-  "S4",
-  "S5",
   "S6",
-  "S7",
-  "S8",
-  "S9",
-  "S10",
-  "S11",
-  "S12",
-  "S13",
-  "S14",
-  "S15",
-  "S16"
+  "S12"
  ],
  "keys_only": false,
  "upload": {
@@ -1020,7 +1007,7 @@
     51.87,
     55.27
    ],
-   "plate": "a quiet office rooftop garden at sunset seen at eye level, wooden benches, potted plants and small trees, a low wall, warm orange sky, no signs with letters, in present-day South Korea",
+   "plate": "a quiet office rooftop garden at sunset seen at eye level, wooden benches, potted plants and small trees, a low wall, warm orange sky, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04

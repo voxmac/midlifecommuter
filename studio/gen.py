@@ -317,8 +317,20 @@ CAMERA_WORDS = re.compile(r"\bcamera (tracks|follows|moves|pans|pulls|pushes|til
 def wan_prompt(s):
     """Wan runs at cfg 1: the negative prompt does nothing and every word here pulls. Only what should be seen."""
     steady = "" if CAMERA_WORDS.search(s["motion"]) else ", the camera stays still"
-    return (split_neg(s["motion"])[0] + steady + ", one continuous shot, the same place and the same characters with the same faces "
-            "and designs as in the first frame, only these characters move and they stay where they stand in the picture, everything they hold stays in their hands, pixar style 3d animation, smooth natural motion, cinematic")
+    # The count matters: "these characters ... they" with ONE man made Wan add more men (SH09 S3/S6/S9/S12: suited clones
+    # walked in). Say how many there are, singular for one.
+    n = len([m for m in shot_members(s) if not m["char"].startswith("prop:")])
+    if n == 1:
+        who = ("only one person is in the picture the whole time, the same face and design as in the first frame, "
+               "he stays where he stands and what he holds stays in his hands")
+    elif n > 1:
+        num = {2: "two", 3: "three", 4: "four", 5: "five"}.get(n, str(n))
+        who = (f"only these {num} people are in the picture the whole time, the same faces and designs as in the first frame, "
+               "they stay where they stand and what they hold stays in their hands")
+    else:
+        who = "the same place as in the first frame, nobody is in the picture"
+    return (split_neg(s["motion"])[0] + steady + ", one continuous shot in the same place, " + who
+            + ", pixar style 3d animation, smooth natural motion, cinematic")
 
 def members_mask(shot, grow=0.09, extra=(), soft=True):
     """Where the characters are in the keyframe (their real cutout shapes, placed exactly as composite() does), grown by
@@ -485,6 +497,10 @@ def bg_lock(shot, key_png, video):
             near = (near | base) & reach_zone
             diff = np.abs(f - plate).mean(2) > 28
             moved = np.array(Image.fromarray((diff & near).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(5))) > 127
+            from scipy import ndimage as _nd   # only what is attached to the character: a hand, a cup - not a separate body
+            lab, n_ = _nd.label(moved)        # standing next to him (SH09 S3: suited clones beside M came through the near zone)
+            if n_:
+                touch = np.unique(lab[_nd.binary_dilation(body, iterations=3) & moved]); moved = np.isin(lab, touch[touch > 0])
             mm = Image.fromarray((body | moved | (base & use_base) | zones).astype(np.uint8) * 255)
             mm = np.array(mm.filter(ImageFilter.MaxFilter(2 * (g // 2) + 1)))
             mm[frz] = 0   # a freeze zone always shows the keyframe (a clock face), even if the cut-out took it in
