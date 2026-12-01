@@ -37,4 +37,5 @@ jobs:
       - name: publish
         run: |
           T=relock-${{ inputs.id }}-$(date +%m%d-%H%M)
+          tar czf relock/inputs.tgz vol   # raw shots + clean plates, to try matte changes on any machine
           gh release create $T relock/* --title "$T" --notes "bg_lock redone on CPU: raw | old | new" --prerelease
