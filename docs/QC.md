@@ -150,3 +150,6 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
 - S14: "takes a sip" -> he lowered the big cup fast; the tracker's 2x growth cap cut the cup off and the clean plate
   showed through (cup vanished, a smear). Cap now 3x with a 4 % reach; motion keeps props up ("holds ... the whole time").
 - S4: "pat his back" pulled the coworkers into M and off the edge - keep touches out of multi-person motions.
+- SH09 retake 2: S14 Wan added a second "coffee man" stepping in beside M; with the wider 3x reach the tracker took him
+  in as part of M. Tracker now refuses a frame whose new pixels beyond the small reach exceed 20 % of the character
+  (only small moves are followed); the 150 % area check fails gradual walk-ins. S9 also pushed in (area growth) - retaken.

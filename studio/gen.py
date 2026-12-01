@@ -362,6 +362,9 @@ for t in range(T):
         c = lab == i
         if (c & zone).sum() > 0.3 * c.sum(): keep |= c
     keep &= ndimage.binary_dilation(prev, reach, iterations=3 * near)   # a shape that grew into the background is cut back (3x: a cup lowered fast was cut off at 2x, SH09 S14)
+    far_new = keep & ~ndimage.binary_dilation(prev, reach, iterations=near)
+    if far_new.sum() > 0.2 * prev.sum():   # a whole new body arrived in one frame (SH09 S14: a second coffee man stepped in beside M) - only small moves are followed
+        keep &= ndimage.binary_dilation(prev, reach, iterations=near)
     if keep.sum() < 0.3 * prev.sum() and not strict: keep = prev   # the cut-out missed this frame: keep the last good one
     masks[t] = keep * 255; prev = keep
 np.save(out, masks)

@@ -307,7 +307,7 @@
     "cx": 0.5,
     "foot": 0.98
    },
-   "motion": "the man in a suit holds up the pink piggy bank with a determined serious face and nods firmly twice",
+   "motion": "the man in a suit stands on the spot and holds up the pink piggy bank with a determined serious face and nods firmly twice",
    "must": [
     "living room"
    ],
@@ -473,7 +473,7 @@
     "cx": 0.5,
     "foot": 0.98
    },
-   "motion": "the man in a suit holds his big coffee up beside his face the whole time and smiles happily, his shoulders relax",
+   "motion": "the man in a suit stands alone on the spot and holds his big coffee up beside his face the whole time, he smiles happily and his shoulders relax",
    "must": [
     "rooftop garden"
    ],
@@ -597,8 +597,7 @@
   }
  ],
  "retake": [
-  "S4",
-  "S5",
+  "S9",
   "S14"
  ]
 }

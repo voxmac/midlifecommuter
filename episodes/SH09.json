@@ -406,8 +406,7 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S4",
-  "S5",
+  "S9",
   "S14"
  ],
  "keys_only": false,
@@ -773,7 +772,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit holds up the pink piggy bank with a determined serious face and nods firmly twice",
+   "motion": "the man in a suit stands on the spot and holds up the pink piggy bank with a determined serious face and nods firmly twice",
    "frames": 77,
    "char": "m",
    "expr": "piggy",
@@ -983,7 +982,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in a suit holds his big coffee up beside his face the whole time and smiles happily, his shoulders relax",
+   "motion": "the man in a suit stands alone on the spot and holds his big coffee up beside his face the whole time, he smiles happily and his shoulders relax",
    "frames": 61,
    "char": "m",
    "expr": "coffee",
