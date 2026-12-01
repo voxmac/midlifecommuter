@@ -8,7 +8,7 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": true,
- "keys_only": true,
+ "keys_only": false,
  "key_variants": 3,
  "thumb": {
   "text": [
@@ -328,7 +328,8 @@
      },
      "flip": true
     }
-   ]
+   ],
+   "key_image": "key_SH09_S9.png"
   },
   {
    "lines": [
