@@ -191,7 +191,7 @@ spec = {"id": plan["id"], "slug": plan["slug"], "format": "mv", "aspect": "9:16"
                        "text": plan.get("thumb", {}).get("text", []), "until": round(min(ends[0] + 0.4, 4.5), 2), **(plan.get("title_card") or {})},
         "qc": plan.get("qc", True), "budget_min": plan.get("budget_min", 220), "wan_min": plan.get("wan_min", 8), "hook": plan.get("hook", []),
         "end_tag": "", "loop_drop": False, "chirps": False, "tracker": False, "captions": True,
-        "props": plan.get("props", {}), "retake": plan.get("retake", []), "keys_only": plan.get("keys_only", False), "upload": plan["upload"], "gpu": plan.get("gpu", "T4"), "shots": shots}
+        "props": plan.get("props", {}), "retake": plan.get("retake", []), "keys_only": plan.get("keys_only", False), "key_variants": plan.get("key_variants", 3), "upload": plan["upload"], "gpu": plan.get("gpu", "T4"), "shots": shots}
 dst = f"{ROOT}/episodes/{plan['id']}.json"
 json.dump(spec, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(dst, len(shots), "scenes,", sum(len(x) for x in lyrics_tl), "caption words")

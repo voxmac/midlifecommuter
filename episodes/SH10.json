@@ -1,0 +1,854 @@
+{
+ "id": "SH10",
+ "slug": "아직은괜찮다",
+ "format": "mv",
+ "aspect": "9:16",
+ "lead": "m",
+ "song": {
+  "file": "MC10_v2",
+  "at": 0.0,
+  "skip": 11.2,
+  "sfx_vol": 0.0
+ },
+ "lyrics_tl": [
+  [
+   [
+    "일",
+    1.0,
+    1.39
+   ],
+   [
+    "년에",
+    1.39,
+    2.17
+   ],
+   [
+    "한",
+    2.17,
+    2.56
+   ],
+   [
+    "번",
+    2.56,
+    2.94
+   ],
+   [
+    "건강검진",
+    2.94,
+    4.5
+   ]
+  ],
+  [
+   [
+    "전날",
+    6.0,
+    6.76
+   ],
+   [
+    "밤부터",
+    6.76,
+    7.9
+   ],
+   [
+    "물도",
+    7.9,
+    8.66
+   ],
+   [
+    "참는다",
+    8.66,
+    9.8
+   ]
+  ],
+  [
+   [
+    "결과지",
+    12.6,
+    13.7
+   ],
+   [
+    "펼친",
+    13.7,
+    14.43
+   ],
+   [
+    "저녁",
+    14.43,
+    15.17
+   ],
+   [
+    "식탁",
+    15.17,
+    15.9
+   ]
+  ],
+  [
+   [
+    "빨간",
+    17.3,
+    18.26
+   ],
+   [
+    "글씨가",
+    18.26,
+    19.69
+   ],
+   [
+    "줄을",
+    19.69,
+    20.64
+   ],
+   [
+    "섰다",
+    20.64,
+    21.6
+   ]
+  ],
+  [
+   [
+    "괜찮다",
+    22.7,
+    24.36
+   ],
+   [
+    "괜찮다",
+    24.36,
+    26.03
+   ],
+   [
+    "나는",
+    26.03,
+    27.14
+   ],
+   [
+    "괜찮다",
+    27.14,
+    28.8
+   ]
+  ],
+  [
+   [
+    "계단",
+    29.2,
+    30.04
+   ],
+   [
+    "세",
+    30.04,
+    30.47
+   ],
+   [
+    "층에",
+    30.47,
+    31.31
+   ],
+   [
+    "숨이",
+    31.31,
+    32.16
+   ],
+   [
+    "차도",
+    32.16,
+    33.0
+   ]
+  ],
+  [
+   [
+    "아내는",
+    34.2,
+    35.48
+   ],
+   [
+    "몰래",
+    35.48,
+    36.34
+   ],
+   [
+    "반찬을",
+    36.34,
+    37.62
+   ],
+   [
+    "바꾸고",
+    37.62,
+    38.9
+   ]
+  ],
+  [
+   [
+    "아이는",
+    40.8,
+    42.24
+   ],
+   [
+    "내",
+    42.24,
+    42.72
+   ],
+   [
+    "손을",
+    42.72,
+    43.68
+   ],
+   [
+    "잡아",
+    43.68,
+    44.64
+   ],
+   [
+    "끈다",
+    44.64,
+    45.6
+   ]
+  ],
+  [
+   [
+    "오래오래",
+    47.0,
+    48.64
+   ],
+   [
+    "곁에",
+    48.64,
+    49.45
+   ],
+   [
+    "있어",
+    49.45,
+    50.27
+   ],
+   [
+    "달라는",
+    50.27,
+    51.5
+   ]
+  ],
+  [
+   [
+    "그",
+    52.5,
+    52.93
+   ],
+   [
+    "말에",
+    52.93,
+    53.79
+   ],
+   [
+    "운동화",
+    53.79,
+    55.08
+   ],
+   [
+    "끈을",
+    55.08,
+    55.94
+   ],
+   [
+    "맨다",
+    55.94,
+    56.8
+   ]
+  ]
+ ],
+ "font": "Jua-Regular",
+ "font_url": "https://github.com/google/fonts/raw/main/ofl/jua/Jua-Regular.ttf",
+ "thumb": {
+  "layout": "bottom_left",
+  "font": "dohyeon",
+  "colors": "sunset",
+  "shot": "S1",
+  "text": [
+   "아직은",
+   "괜찮다"
+  ]
+ },
+ "brand": "MIDLIFE COMMUTER",
+ "cap_y": 0.83,
+ "cap_size": 60,
+ "cap_line": true,
+ "top_label": null,
+ "title_card": {
+  "font": "dohyeon",
+  "colors": "sunset",
+  "text": [
+   "아직은",
+   "괜찮다"
+  ],
+  "until": 4.5
+ },
+ "qc": true,
+ "budget_min": 220,
+ "wan_min": 8,
+ "hook": [],
+ "end_tag": "",
+ "loop_drop": false,
+ "chirps": false,
+ "tracker": false,
+ "captions": true,
+ "props": {},
+ "retake": [],
+ "keys_only": true,
+ "key_variants": 2,
+ "upload": {
+  "title": "건강검진 결과지 앞에서… 그래도 아직은 괜찮다 | 직장인 가장 발라드 #shorts",
+  "description": "일 년에 한 번 건강검진, 전날 밤부터 물도 참았습니다.\n저녁 식탁에 펼친 결과지엔 빨간 글씨가 줄을 섰고요.\n괜찮다 괜찮다, 계단 세 층에 숨이 차도 괜찮다.\n아내는 몰래 반찬을 바꾸고, 아이는 손을 잡아 끕니다.\n\n오래오래 곁에 있어 달라는 그 말에, 오늘 운동화 끈을 맵니다.\n\n🎵 아직은 괜찮다 - MIDLIFE COMMUTER\n💬 올해 건강검진 결과, 괜찮으셨나요? 댓글로 나눠 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#건강검진 #가장 #직장인공감 #중년 #웃픈현실 #발라드 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "건강검진",
+   "가장",
+   "직장인 공감",
+   "중년",
+   "웃픈 현실",
+   "발라드",
+   "위로 노래",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "gpu": "T4",
+ "shots": [
+  {
+   "id": "S1",
+   "slot": [
+    0.0,
+    5.85
+   ],
+   "plate": "a bright Korean hospital health check-up center hallway seen at eye level, light walls, a row of padded waiting chairs along the wall, potted plants, clean floor, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in a suit fidgets nervously and glances around, the old man beside him yawns and stretches a little",
+   "frames": 101,
+   "cast": [
+    {
+     "char": "grandpa",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.24,
+      "foot": 0.93,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "sigh",
+     "flip": true,
+     "place": {
+      "h": 0.58,
+      "cx": 0.62,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "hospital"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S2",
+   "slot": [
+    5.85,
+    12.45
+   ],
+   "plate": "a cozy Korean apartment kitchen at night seen at eye level, a small wooden dining table with one cup of water on it, warm pendant lamp light, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes stares longingly at the cup of water on the table, swallows hard and slowly turns his head away",
+   "frames": 113,
+   "char": "mh",
+   "expr": "sigh",
+   "place": {
+    "h": 0.58,
+    "cx": 0.55,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "kitchen",
+    "cup"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S3",
+   "slot": [
+    12.45,
+    17.15
+   ],
+   "plate": "a cozy Korean apartment dining room in the evening seen at eye level, a wooden dining table with a few white printed paper sheets on it, warm lamp light, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes stares down at the papers on the table with wide eyes, his wife beside him peeks at them and raises her eyebrows",
+   "frames": 81,
+   "cast": [
+    {
+     "char": "wife",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.22,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "surprised",
+     "flip": true,
+     "place": {
+      "h": 0.58,
+      "cx": 0.62,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "dining table",
+    "papers"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1010
+  },
+  {
+   "id": "S4",
+   "slot": [
+    17.15,
+    22.55
+   ],
+   "plate": "a cozy Korean apartment dining room in the evening seen at eye level, a wooden dining table with a few white printed paper sheets on it, warm lamp light, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes lets out a long sigh and his shoulders sink, the boy beside him giggles and covers his mouth",
+   "frames": 93,
+   "cast": [
+    {
+     "char": "son",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.34,
+      "cx": 0.2,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "sigh",
+     "flip": true,
+     "place": {
+      "h": 0.58,
+      "cx": 0.58,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "dining table"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1010
+  },
+  {
+   "id": "S5",
+   "slot": [
+    22.55,
+    25.8
+   ],
+   "plate": "a cozy Korean apartment living room in the evening seen at eye level, warm lamp light, a sofa, a low wooden table, a potted plant, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes smiles bravely and nods twice, his wife and the little girl look at him and tilt their heads doubtfully",
+   "frames": 57,
+   "cast": [
+    {
+     "char": "wife",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.2,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.58,
+      "cx": 0.55,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": null,
+     "flip": true,
+     "place": {
+      "h": 0.34,
+      "cx": 0.85,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S6",
+   "slot": [
+    25.8,
+    29.05
+   ],
+   "plate": "a bright Korean office in the afternoon seen at eye level, rows of desks with computers, potted plants, light walls, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in a suit smiles and nods cheerfully as if to say he is fine, the young coworker beside him gives a worried little nod",
+   "frames": 57,
+   "cast": [
+    {
+     "char": "junior",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.22,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.58,
+      "cx": 0.62,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "office"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S7",
+   "slot": [
+    29.05,
+    34.05
+   ],
+   "plate": "a Korean office building stairwell in the daytime seen at eye level, grey concrete stairs going up, a metal handrail, light walls, a window with daylight, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in a suit stands on the stairs out of breath, his shoulders heave up and down and he puffs his cheeks",
+   "frames": 85,
+   "char": "m",
+   "expr": "sigh",
+   "place": {
+    "h": 0.6,
+    "cx": 0.5,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "stairs"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S8",
+   "slot": [
+    34.05,
+    37.4
+   ],
+   "plate": "a cozy Korean apartment dining room in the evening seen at eye level, a wooden dining table covered with plates of green salad, steamed broccoli and vegetables, warm lamp light, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the woman stands by the table, covers a sly giggle with her hand and winks",
+   "frames": 61,
+   "char": "wife",
+   "expr": "laugh",
+   "place": {
+    "h": 0.55,
+    "cx": 0.5,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "dining table",
+    "salad"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one woman)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1080
+  },
+  {
+   "id": "S9",
+   "slot": [
+    37.4,
+    40.65
+   ],
+   "plate": "a cozy Korean apartment dining room in the evening seen at eye level, a wooden dining table covered with plates of green salad, steamed broccoli and vegetables, warm lamp light, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes blinks at the plates of vegetables in disbelief and his mouth falls open",
+   "frames": 57,
+   "char": "mh",
+   "expr": "surprised",
+   "place": {
+    "h": 0.58,
+    "cx": 0.5,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "dining table",
+    "salad"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1080
+  },
+  {
+   "id": "S10",
+   "slot": [
+    40.65,
+    46.85
+   ],
+   "plate": "a Korean neighborhood park in the early evening seen at eye level, a walking path, green trees, benches, soft golden light, no vehicles, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy and the little girl bounce happily and wave their arms to cheer him on, the man in home clothes laughs and nods",
+   "frames": 105,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "flip": false,
+     "place": {
+      "h": 0.34,
+      "cx": 0.18,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.52,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.34,
+      "cx": 0.85,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "park"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S11",
+   "slot": [
+    46.85,
+    52.35
+   ],
+   "plate": "a cozy Korean apartment living room in the evening seen at eye level, warm lamp light, a sofa, a low wooden table, a potted plant, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the family smiles warmly at the man, the little girl sways from side to side, the man in home clothes smiles back with moist eyes",
+   "frames": 93,
+   "cast": [
+    {
+     "char": "wife",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.48,
+      "cx": 0.21,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "son",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.32,
+      "cx": 0.4,
+      "foot": 0.96,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.54,
+      "cx": 0.62,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": null,
+     "flip": true,
+     "place": {
+      "h": 0.3,
+      "cx": 0.83,
+      "foot": 0.96,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 4 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S12",
+   "slot": [
+    52.35,
+    57.1
+   ],
+   "plate": "a Korean apartment entrance hall at dawn seen at eye level, a wooden shoe cabinet, a pair of white running shoes on the floor, a wooden floor, soft blue morning light, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes looks up with a determined smile and takes a deep breath, his chest rises",
+   "frames": 81,
+   "char": "mh",
+   "expr": "lookup",
+   "place": {
+    "h": 0.58,
+    "cx": 0.55,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "entrance",
+    "running shoes"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S13",
+   "slot": [
+    57.1,
+    61.3
+   ],
+   "plate": "a Korean apartment complex walking path at sunrise seen at eye level, trees, flower beds, soft pink and gold morning light, no vehicles, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes stretches his arms and breathes in the morning air with a calm smile, the sky glows brighter",
+   "frames": 73,
+   "char": "mh",
+   "expr": "smile",
+   "place": {
+    "h": 0.56,
+    "cx": 0.5,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "sunrise"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  }
+ ]
+}
