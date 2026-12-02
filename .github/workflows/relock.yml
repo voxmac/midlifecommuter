@@ -6,6 +6,7 @@ on:
     inputs:
       id: {description: "Short id, e.g. SH09", required: true}
       shots: {description: "shot ids separated by spaces (empty = all)", required: false, default: ""}
+      put: {description: "write the relocked shots back to the volume (the next run keeps them)", required: false, default: "no"}
 permissions: {contents: write}
 jobs:
   relock:
@@ -34,6 +35,9 @@ jobs:
           echo "S=$S" >> $GITHUB_ENV
       - run: sudo mkdir -p /kaggle/input && sudo ln -s $PWD/assets /kaggle/input/assets   # where the studio code looks for cut-outs
       - run: python tools/relock.py ${{ inputs.id }} $S
+      - name: write back
+        if: ${{ inputs.put == 'yes' }}
+        run: for f in relock/*.mp4; do modal volume put --force midlife-commuter-cache "$f" /shots/$(basename $f); done
       - name: publish
         run: |
           T=relock-${{ inputs.id }}-$(date +%m%d-%H%M)

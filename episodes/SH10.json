@@ -289,9 +289,7 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S1",
-  "S2",
-  "S12"
+  "S9"
  ],
  "keys_only": false,
  "make_plates": false,
@@ -311,7 +309,7 @@
   ],
   "made_for_kids": false
  },
- "gpu": "L40S",
+ "gpu": "T4",
  "shots": [
   {
    "id": "S1",
@@ -660,7 +658,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in home clothes blinks at the plates of vegetables in disbelief and his mouth falls open",
+   "motion": "the man in home clothes looks down at the table in disbelief, blinks twice and his mouth falls open, his hands stay down at his sides",
    "frames": 57,
    "char": "mh",
    "expr": "surprised",
@@ -671,8 +669,7 @@
     "shadow": 0.45
    },
    "must": [
-    "dining table",
-    "salad"
+    "dining table"
    ],
    "avoid": [
     "Are there more than 1 people (one man)?",

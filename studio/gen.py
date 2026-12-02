@@ -398,7 +398,15 @@ for t in range(T):
     soft = np.isin(rl, np.unique(rl[keep])[1:]) if rn else keep
     # inside what is kept the character is solid (a frame where the cut-out missed him and the last mask was kept must not
     # make him see-through); only the 1-2 px rim outside takes the cut-out's soft value
-    alphas[t] = np.maximum(np.where(soft, a, 0), ndimage.binary_erosion(keep, iterations=1) * 255).astype(np.uint8)
+    # What he holds: the cut-out model gives a plate, a cup or a stretched hand only half alpha (60-150), so the solid mask
+    # dropped it and the plate was laid over it - a salad plate and both hands cut off (SH10 S9, S13, user report). A
+    # piece with a > 60 that touches the body, within 3x the near distance, is his and is shown solid.
+    held = ndimage.binary_dilation(keep, reach, iterations=3 * near) & (a > 60)
+    hl, hn = ndimage.label(held | keep)
+    held = (np.isin(hl, np.unique(hl[keep])[1:]) & held) if hn else np.zeros_like(keep)
+    held = ndimage.binary_opening(held, iterations=1)
+    alphas[t] = np.maximum.reduce([np.where(soft, a, 0), ndimage.binary_erosion(keep, iterations=1) * 255,
+                                   ndimage.binary_erosion(held, iterations=1) * 255, np.where(held, a, 0)]).astype(np.uint8)
 np.save(out, masks); np.save(out.replace(".npy", "_a.npy"), alphas)
 '''
 
@@ -485,7 +493,7 @@ def bg_lock(shot, key_png, video):
     base = np.array(members_mask(shot, 0.01, soft=False).resize((w, h), Image.NEAREST)) > 127
     # characters may only move within reach of where they stand in the keyframe (they are told to stay): anything the
     # tracker follows further away is a new body Wan grew out of them (SH09 S9: M split into three men with piggy banks)
-    reach_zone = np.array(members_mask(shot, shot.get("lock_reach", 0.15), soft=False).resize((w, h), Image.NEAREST)) > 127
+    reach_zone = np.array(members_mask(shot, shot.get("lock_reach", 0.3), soft=False).resize((w, h), Image.NEAREST)) > 127
     if trk is not None:
         trk = ((trk > 127) & reach_zone[None]).astype(np.uint8) * 255
         # a prop or limb the cut-out misses for a frame or two must not flash away: union with the neighbouring frames
