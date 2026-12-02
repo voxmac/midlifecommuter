@@ -227,3 +227,17 @@ may move outside the characters' outline.
 - Repainting single lines inside a sung passage failed (0355, all 4 garbled): Whisper large-v3 segment starts were 1.5-2.5 s
   early, so the window cut a line in half. New full takes with the corrected lyrics (8 seeds, ~$0.08 on T4) are cheaper
   and safer than repaint passes.
+
+## SH10 (2026-12-02): street painted into indoor clean plates; cost lessons
+- The Qwen clean-plate prompt said "the same street, buildings, trees and light" (written for SH08). Indoors it painted a
+  tree-lined street where the people stood (S1 hospital, S2 kitchen, S12 hall); the new difference test accepted it
+  (it had changed a lot), and grey/street patches showed around the characters. Now the prompt names the place from the
+  plan; plates are versioned (v2) in the cache. Numeric "fits its surroundings" tests did not separate good from bad plates
+  (row-band colour distance: bad 22-64, good 13-56) - so plates are LOOKED AT before the paid animation:
+  `keys_only: true` + `make_plates: true` makes the approved keyframes' plates on a T4 (~5 min each) and publishes them
+  next to the keys (keys/Sx_clean.png).
+- Wan cfg 1: "stares at the cup of water" made him pick it up and drink (lyric: he holds off). Do not name an object the
+  character must NOT touch.
+- Modal costs: a T4 Wan shot took 21.5 min + 7.5 min tracking; L40S 1-1.5 min. The tracking ran on Modal's default
+  0.125-core share: cpu=8 cut it to ~1.5 min. Animate on L40S with 8 cores, QC off; plates on T4.
+- Shots are saved per shot with their raw take, so a cancelled run never loses the raw for relock.
