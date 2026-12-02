@@ -4,11 +4,11 @@
  "song": "MC10",
  "pick": 2,
  "seconds": 76.0,
- "gpu": "T4",
+ "gpu": "L40S",
  "lead": "m",
  "outro_sec": 4.5,
  "qc": false,
- "keys_only": true,
+ "keys_only": false,
  "key_variants": 2,
  "thumb": {
   "text": [
@@ -470,5 +470,5 @@
   "S2",
   "S12"
  ],
- "make_plates": true
+ "make_plates": false
 }
