@@ -241,3 +241,12 @@ may move outside the characters' outline.
 - Modal costs: a T4 Wan shot took 21.5 min + 7.5 min tracking; L40S 1-1.5 min. The tracking ran on Modal's default
   0.125-core share: cpu=8 cut it to ~1.5 min. Animate on L40S with 8 cores, QC off; plates on T4.
 - Shots are saved per shot with their raw take, so a cancelled run never loses the raw for relock.
+
+## Held things and stretched hands cut off (user, SH10 39 s / 58 s, 2026-12-03)
+- The cut-out model gives a held plate or a stretched hand only half alpha (60-150); the tracked mask kept a > 100 and the
+  lock reach ended at 15% around the keyframe silhouette, so the plate was laid over the salad plates and both hands.
+  Fix: lock_reach 0.3 by default; pieces with a > 60 touching the body (within 3x the near distance) are shown solid.
+- S9's plates were invented by Wan ("blinks at the plates of vegetables" -> plates flew into his hands): retaken without
+  naming them. Again: name in the motion only what the character really does.
+- relock.yml can now write relocked shots back to the volume (put=yes), so a compositing fix needs no GPU re-render;
+  relock.py clears a stale plate per episode (a SH09 plate was once laid under SH10 S9 in a local test).
