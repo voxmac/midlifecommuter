@@ -361,6 +361,7 @@ import sys, numpy as np
 from scipy import ndimage
 from PIL import Image
 from rembg import remove, new_session
+import cv2
 frames = np.load(sys.argv[1]); seed = np.load(sys.argv[2]) > 127; out = sys.argv[3]; strict = len(sys.argv) > 4
 T, h, w, _ = frames.shape; ses = new_session("isnet-general-use")
 reach = ndimage.generate_binary_structure(2, 1); near = max(3, int(0.04 * h))
@@ -378,8 +379,23 @@ for t in range(T):
     if far_new.sum() > 0.2 * prev.sum():   # a whole new body arrived in one frame (SH09 S14: a second coffee man stepped in beside M) - only small moves are followed
         keep &= ndimage.binary_dilation(prev, reach, iterations=near)
     if keep.sum() < 0.3 * prev.sum() and not strict: keep = prev   # the cut-out missed this frame: keep the last good one
+    if t == 0 and not strict: keep = keep | seed   # the first frame is the approved keyframe: its full cut-out (phone included) is the truth
+    if t and not strict:
+        # The character's own shape carried along by the picture's motion (optical flow from the frame before). The cut-out
+        # model misses a phone held against the background or a motion-blurred hand (SH09 S3: phone and hand vanished);
+        # following last frame's shape keeps them solid without taking in background Wan redrew next to the body.
+        g0 = cv2.cvtColor(frames[t], cv2.COLOR_RGB2GRAY); g1 = cv2.cvtColor(frames[t - 1], cv2.COLOR_RGB2GRAY)
+        fl = cv2.calcOpticalFlowFarneback(g0, g1, None, 0.5, 4, 21, 4, 7, 1.5, 0)
+        gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+        wp = cv2.remap(prev.astype(np.float32), gx + fl[..., 0], gy + fl[..., 1], cv2.INTER_LINEAR) > 0.5
+        keep = keep | (wp & ndimage.binary_dilation(keep, reach, iterations=2 * near))
     masks[t] = keep * 255; prev = keep
-    soft = ndimage.binary_dilation(keep, reach, iterations=2)   # the cut-out's own soft edge (hair, blur) around what is kept
+    # the cut-out's own soft edge: a motion-blurred hand or hair is half-transparent foreground (a 30-100), attached to
+    # the body and close to it. The video's background never gets in: it is 0 there (SH09: a block of window blinds
+    # behind M's head moved with him when the "differs from the plate" test took it as part of him)
+    rim = ndimage.binary_dilation(keep, reach, iterations=max(2, int(0.025 * h))) & (a > 30)
+    rl, rn = ndimage.label(rim | keep)
+    soft = np.isin(rl, np.unique(rl[keep])[1:]) if rn else keep
     # inside what is kept the character is solid (a frame where the cut-out missed him and the last mask was kept must not
     # make him see-through); only the 1-2 px rim outside takes the cut-out's soft value
     alphas[t] = np.maximum(np.where(soft, a, 0), ndimage.binary_erosion(keep, iterations=1) * 255).astype(np.uint8)
@@ -393,7 +409,7 @@ def track_members(frames, seed, strict=False):
     characters of the keyframe (frame by frame) are kept. A running man is followed across the frame; a passer-by the
     video model invents is a new shape and stays out (SH08 S5: a fixed keyframe mask either cut the runner or let a
     whole street of background through)."""
-    py = venv("rbg", ["rembg[cpu]"])
+    py = venv("rbg", ["rembg[cpu]", "opencv-python-headless"])
     for f in ("/tmp/trk_masks.npy", "/tmp/trk_masks_a.npy"):
         if os.path.exists(f): os.remove(f)
     np.save("/tmp/trk_frames.npy", frames); np.save("/tmp/trk_seed.npy", seed)
@@ -498,24 +514,23 @@ def bg_lock(shot, key_png, video):
             plate = clean.astype(np.float32); use_base = False   # outside the characters' area it is the keyframe pixel for pixel already
             log("bg lock: clean plate behind the characters")
         else: log("bg lock: clean plate still shows a character - video used there")
-    # Anything near a character that does not look like the background IS the character (or what he holds), whether or
-    # not the cut-out model saw it. rembg misses motion-blurred hands and thin limbs; without this the plate was laid
-    # over them and they turned see-through (SH09 S3: the waving hand was half transparent).
-    near_r = max(3, int(0.08 * h))
+    # "Anything near a character that differs from the plate is the character" (8% of the height around him) took in
+    # background Wan redrew next to the body - blinds, chair legs - which moved and blurred with him (user, SH09). Now only
+    # inside the keyframe's own silhouette, barely grown: there a difference from the clean plate is the character or
+    # what he holds (SH09 S3: the phone edge the tracker lost), never a band of background.
+    own = np.array(members_mask(shot, 0.01, soft=False).resize((w, h), Image.NEAREST)) > 127
     for i, f in enumerate(frames):
         f = f.astype(np.float32)
         if trk is None: m = static
         else:
             body = trk[i] > 127
-            small = Image.fromarray(body.astype(np.uint8) * 255).resize((w // 4, h // 4), Image.BILINEAR)   # dilate at 1/4 size: a 67 px
-            near = np.array(small.filter(ImageFilter.MaxFilter(2 * max(1, near_r // 8) + 1)).resize((w, h), Image.NEAREST)) > 127   # kernel took 5 min a shot
-            near = (near | base) & reach_zone
-            diff = np.abs(f - plate).mean(2) > 28
-            moved = np.array(Image.fromarray((diff & near).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(5))) > 127
-            from scipy import ndimage as _nd   # only what is attached to the character: a hand, a cup - not a separate body
-            lab, n_ = _nd.label(moved)        # standing next to him (SH09 S3: suited clones beside M came through the near zone)
-            if n_:
-                touch = np.unique(lab[_nd.binary_dilation(body, iterations=3) & moved]); moved = np.isin(lab, touch[touch > 0])
+            moved = np.zeros_like(body)
+            if not use_base:
+                moved = np.array(Image.fromarray((own & (np.abs(f - plate).mean(2) > 28)).astype(np.uint8) * 255)
+                                 .filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))) > 127
+                from scipy import ndimage as _nd   # only pieces attached to the tracked body
+                lab, n_ = _nd.label(moved)
+                if n_: touch = np.unique(lab[_nd.binary_dilation(body, iterations=2) & moved]); moved = np.isin(lab, touch[touch > 0])
             # The matte is the cut-out's own soft edge, not a wide grown band: a 20 px band of VIDEO background around
             # every character moved and blurred with him (user, SH09: "the background moves along, see-through").
             hard = (moved | (base & use_base) | zones).astype(np.uint8) * 255

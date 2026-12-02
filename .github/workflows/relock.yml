@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q modal numpy pillow scipy imageio-ffmpeg requests
+      - run: pip install -q modal numpy pillow scipy imageio-ffmpeg requests opencv-python-headless
       - name: fetch raw shots and clean plates
         run: |
           mkdir -p vol/plates

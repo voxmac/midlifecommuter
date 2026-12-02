@@ -195,3 +195,23 @@ office lobby). The suffix now only describes what should be seen, and 'no X' phr
   the picture the whole time ... he stays where he stands" / "only these two people ...".
 - The see-through fix (pixels near a character that differ from the background stay video) let those clones in
   beside M. Now only changed regions attached to the tracked character count (a hand, a cup), not a separate body.
+
+## Background moving / blurring with the characters (user report SH09, 2026-12-02) — must never happen again
+Symptom: around a moving character the background looked see-through or smeared and moved along with him.
+Causes (all in bg_lock's matte, found with a per-pixel motion map of the locked shot — background should be black):
+1. The matte was the tracked body grown by 2.5% of the height (MaxFilter) and blurred: a ~20 px band of *video* background
+   around every character. Wan redraws that background each frame, so the band wobbled and blurred with him.
+2. "Anything within 8% of the height that differs from the plate is the character" (added for the see-through hand) took in
+   whole blocks of background Wan redrew next to the body (SH09 S9: window blinds behind M's head; S3: chair legs).
+3. The clean plate was usually refused (the cut-out model ran on it and saw furniture as "a person"), so the keyframe area
+   came from the video.
+Fix (v4):
+- Matte = the cut-out's own soft alpha (rim pixels with alpha > 30 attached to the body), solid inside, 1.5 px feather.
+  No grown band anywhere.
+- Tracker: frame 0 starts from the approved keyframe cut-out (held props included), and each frame also carries the
+  previous frame's shape along with optical flow (a phone against the background, a blurred hand stay solid).
+- "Differs from the plate" counts only inside the keyframe silhouette grown by 1% and only when attached to the body.
+- Clean plate accepted when > 60% of the characters' area changed vs the keyframe (people really painted out).
+Check before any paid render: `relock.yml` (free CPU runner) redoes bg_lock on saved raw shots (`/shots/<id>_<shot>_raw.mp4`
+on the Modal volume) and publishes raw | old | new sheets + the inputs. Look at a motion map (mean |frame diff|): nothing
+may move outside the characters' outline.
