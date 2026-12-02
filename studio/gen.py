@@ -431,7 +431,7 @@ def make_clean_plate(shot, key_png):
     if not lock_applies(shot): return None
     out = key_png.replace(".png", "_clean.png")
     import hashlib   # cached by keyframe + layout: a retake does not repaint it again (SH09: 16 x 4.3 min of Qwen per re-render)
-    tag = hashlib.md5(open(key_png, "rb").read() + json.dumps(shot_members(shot), sort_keys=True).encode()).hexdigest()[:16]
+    tag = hashlib.md5(open(key_png, "rb").read() + json.dumps(shot_members(shot), sort_keys=True).encode() + b"v2").hexdigest()[:16]
     cdir = os.environ.get("STUDIO_PLATES"); cached = f"{cdir}/{tag}.png" if cdir else None
     if cached and os.path.exists(cached):
         shutil.copy(cached, out); log("clean plate", shot["id"], "cached"); return out
@@ -439,8 +439,12 @@ def make_clean_plate(shot, key_png):
     m = members_mask(shot, 0.08, soft=False).resize(kim.size, Image.NEAREST)
     try:
         ensure("edit")
-        f, _, _ = gen_edit(key_png, "Remove all the people from the picture completely and show the background that was behind them: "
-                           "the same street, buildings, trees and light. Keep everything else exactly the same.", prefix=f"C_{shot['id']}")
+        # The place is named from the plan. The old fixed words "the same street, buildings, trees" (written for SH08's street
+        # scenes) made Qwen paint a tree-lined street into a hospital hallway, a kitchen and a hall (SH10 S1, S2, S12).
+        place = split_neg(shot["plate"])[0]
+        f, _, _ = gen_edit(key_png, "Remove all the people from the picture completely and fill the space where they stood with "
+                           f"what is behind them in this same room or place ({place}): the same walls, floor, furniture and light, "
+                           "continuing the lines and colours around them. Keep everything else exactly the same.", prefix=f"C_{shot['id']}")
         how = "qwen"
     except Exception as ex:
         log("clean plate: qwen edit failed, SDXL instead:", ex)

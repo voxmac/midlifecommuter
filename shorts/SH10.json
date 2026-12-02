@@ -4,11 +4,11 @@
  "song": "MC10",
  "pick": 2,
  "seconds": 76.0,
- "gpu": "L40S",
+ "gpu": "T4",
  "lead": "m",
  "outro_sec": 4.5,
  "qc": false,
- "keys_only": false,
+ "keys_only": true,
  "key_variants": 2,
  "thumb": {
   "text": [
@@ -81,10 +81,9 @@
     "cx": 0.55,
     "foot": 0.98
    },
-   "motion": "the man in home clothes stares longingly at the cup of water on the table, swallows hard and slowly turns his head away",
+   "motion": "the man in home clothes stands still by the table with his hands at his sides, licks his dry lips, swallows hard and slowly turns his head away with a sigh",
    "must": [
-    "kitchen",
-    "cup"
+    "kitchen"
    ],
    "avoid": [
     "Are there more than 1 people (one man)?",
@@ -465,5 +464,11 @@
    "key_image": "key_SH10_S13.png"
   }
  ],
- "note": "S4 redrawn: mh_sigh wears pyjamas, S3 at the same dinner wears the cardigan - neutral mh (cardigan), the sigh comes from the motion. Keys picked 2026-12-02 from SH10-1202-0624. | 2026-12-02 09:10 UTC: T4 took 21.5 min of Wan + ~8 min lock per shot (13 shots ~6 h, ~$4.3 with the plates) - switched to L40S after S1 (kept on the volume; plates cached): ~3 min per shot. QC off to save credit; the lock checks still remake."
+ "note": "S4 redrawn: mh_sigh wears pyjamas, S3 at the same dinner wears the cardigan - neutral mh (cardigan), the sigh comes from the motion. Keys picked 2026-12-02 from SH10-1202-0624. | 2026-12-02 09:10 UTC: T4 took 21.5 min of Wan + ~8 min lock per shot (13 shots ~6 h, ~$4.3 with the plates) - switched to L40S after S1 (kept on the volume; plates cached): ~3 min per shot. QC off to save credit; the lock checks still remake. | 1003 review: S1, S2, S12 clean plates were a tree-lined street (Qwen prompt said 'street'), shown around the characters as grey/street patches; S2 Wan made him drink the water (the motion named the cup) - the lyric says he holds off. Fix: place-named Qwen prompt (plates v2), plates made and looked at on T4 first, then S1/S2/S12 retaken on L40S.",
+ "retake": [
+  "S1",
+  "S2",
+  "S12"
+ ],
+ "make_plates": true
 }

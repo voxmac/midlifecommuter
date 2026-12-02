@@ -96,6 +96,10 @@ def produce(spec):
                     log("QC keyframe", s["id"], "ok" if r["ok"] else f"still failing: {r['problems']}")
                 qc_unload(); ensure("image")
             if spec.get("keys_only"):   # preview run: keyframes only (minutes), looked at before any Wan GPU time is spent
+                if spec.get("make_plates"):   # and the clean plates of the approved keyframes, to look at them too before the
+                    for s in [x for x in todo if x.get("key_image") and not x.get("still")]:   # paid animation (SH10: three
+                        try: make_clean_plate(s, f"{E}/keys/{s['id']}.png")                    # plates showed a street indoors)
+                        except Exception as ex: log("clean plate", s["id"], "failed:", ex)
                 report["minutes_total"] = round((time.time() - t0) / 60, 1)
                 json.dump(report, open(f"{E}/report.json", "w"), indent=1, ensure_ascii=False); log("DONE keys only"); return
             for s in [x for x in todo if not x.get("still") and not x.get("lipsync")]:
@@ -137,7 +141,10 @@ def produce(spec):
                     log("shot", s["id"], f"{sec/60:.1f} min")
                     save = os.environ.get("STUDIO_SHOTS")   # keep each finished shot at once: a run cut off by a time limit
                     if save and os.access(save, os.W_OK):   # loses nothing (SH09: 4 h of Modal T4 lost at the 4 h timeout)
-                        try: shutil.copy(shot_files[s["id"]], f"{save}/{ep}_{s['id']}.mp4")
+                        try:
+                            shutil.copy(shot_files[s["id"]], f"{save}/{ep}_{s['id']}.mp4")
+                            raw = shot_files[s["id"]][:-4] + "_raw.mp4"   # the unlocked take too: bg_lock can be redone on a CPU
+                            if os.path.exists(raw): shutil.copy(raw, f"{save}/{ep}_{s['id']}_raw.mp4")   # (SH10: 3 shots had none)
                         except Exception as ex: log("save shot failed:", ex)
                 stop_server()
                 if qc_on(spec):   # check the animated shots too (first, middle, last frame); a failing one is made once more

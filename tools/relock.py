@@ -27,7 +27,7 @@ for s in ep["shots"]:
     raw = f"vol/{ep_id}_{s['id']}_raw.mp4"; old = f"vol/{ep_id}_{s['id']}.mp4"
     if not os.path.exists(raw): print(s["id"], "no raw shot on the volume"); continue
     key = f"/tmp/rl/{s['id']}.png"; shutil.copy(f"assets/{s['key_image']}", key)
-    tag = hashlib.md5(open(key, "rb").read() + json.dumps(g["shot_members"](s), sort_keys=True).encode()).hexdigest()[:16]
+    tag = hashlib.md5(open(key, "rb").read() + json.dumps(g["shot_members"](s), sort_keys=True).encode() + b"v2").hexdigest()[:16]
     if os.path.exists(f"vol/plates/{tag}.png"): shutil.copy(f"vol/plates/{tag}.png", key.replace(".png", "_clean.png"))
     else: print(s["id"], "no cached clean plate")
     new = f"/tmp/rl/{s['id']}.mp4"; shutil.copy(raw, new)
