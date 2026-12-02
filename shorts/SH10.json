@@ -8,7 +8,7 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": true,
- "keys_only": true,
+ "keys_only": false,
  "key_variants": 2,
  "thumb": {
   "text": [
@@ -163,7 +163,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S4.png"
   },
   {
    "lines": [

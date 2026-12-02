@@ -289,7 +289,7 @@
  "captions": true,
  "props": {},
  "retake": [],
- "keys_only": true,
+ "keys_only": false,
  "key_variants": 2,
  "upload": {
   "title": "건강검진 결과지 앞에서… 그래도 아직은 괜찮다 | 직장인 가장 발라드 #shorts",
@@ -477,7 +477,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1010
+   "key_seed": 1010,
+   "key_image": "key_SH10_S4.png"
   },
   {
    "id": "S5",
