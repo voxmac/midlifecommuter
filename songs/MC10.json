@@ -1,0 +1,21 @@
+{
+ "id": "MC10",
+ "type": "song",
+ "title": "아직은 괜찮다",
+ "lang": "ko",
+ "voice": "male",
+ "style": "warm Korean acoustic ballad, gentle steel-string guitar, soft Rhodes piano, warm cello and strings in the chorus, light brushed drums, one man sings alone: a deep low husky male baritone voice in his late 40s, warm chest voice, the melody stays low in his comfortable range, quiet tender verses with a little wry humour, a warm heartfelt sing-along chorus, the same man from start to end, evening at home, bittersweet to hopeful, a short soft instrumental ending",
+ "bpm": 78,
+ "key": "C major",
+ "time": "4",
+ "duration": 68,
+ "seeds": [
+  10101,
+  10137,
+  10173,
+  10211
+ ],
+ "lyrics": "[Verse]\n일 년에 한 번 건강검진\n전날 밤부터 물도 참는다\n결과지 펼친 저녁 식탁\n빨간 글씨가 줄을 섰다\n\n[Chorus]\n괜찮다 괜찮다 나는 괜찮다\n계단 세 층에 숨이 차도\n아내는 몰래 반찬을 바꾸고\n아이는 내 손을 잡아 끈다\n\n[Bridge]\n밤새워 일하던 그 몸은\n어디에 두고 왔을까\n\n[Chorus]\n괜찮다 괜찮다 나는 괜찮다\n계단 세 층에 숨이 차도\n아내는 몰래 반찬을 바꾸고\n아이는 내 손을 잡아 끈다\n\n[Outro]\n오래오래 곁에 있어 달라는\n그 말에 운동화 끈을 맨다",
+ "gpu": "T4",
+ "note": "Song 10 (BALLAD - user rule: no two upbeat songs in a row; MC08, MC09 upbeat). 웃픈: yearly health check-up - no water since last night, the results sheet at dinner with red numbers lined up; '괜찮다' while out of breath on three flights of stairs; the wife quietly swaps the side dishes for salad, the kid drags him out by the hand; bridge: where did the body that worked all night go; warm end: 'stay with us a long time' - he ties his running shoes. Hook at 1 s: 일 년에 한 번 건강검진. Killing part: 괜찮다 괜찮다 나는 괜찮다. 16 lines full length (MC09 rule). Low C major, positive-only style words (guidance 1). No new characters needed (m/mh, wife, son, daughter) - saves cast credit. Budget 2026-12-02: Modal credit $9.28 left - song + keys on Modal T4, animation on Kaggle after the weekly reset."
+}
