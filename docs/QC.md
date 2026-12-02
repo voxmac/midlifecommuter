@@ -215,3 +215,15 @@ Fix (v4):
 Check before any paid render: `relock.yml` (free CPU runner) redoes bg_lock on saved raw shots (`/shots/<id>_<shot>_raw.mp4`
 on the Modal volume) and publishes raw | old | new sheets + the inputs. Look at a motion map (mean |frame diff|): nothing
 may move outside the characters' outline.
+
+## Ballad length and sung-word checks (MC10, 2026-12-02)
+- fit_seconds gives every line two bars: 16 lines at 78 BPM = 117 s. Ballads: lines = (seconds / bar - 6) / 2 -> ~10 lines
+  at 82 BPM for a ~75 s song. The 16-line rule is for upbeat songs at 120+ BPM.
+- User rule: sung words must always match the lyrics. Every song run now posts the line-by-line Whisper check (medium and
+  large-v3 on demucs vocals) on its review issue automatically (publish.sh -> asrcheck). Offer only takes where both models
+  hear every line; name any word that is still doubtful.
+- Words the model kept mis-singing in every take: 계단 세 층 (-> 세 점), 전날 (-> 첫날). Rewrite such words (삼 층 계단,
+  어젯밤부터) instead of repainting.
+- Repainting single lines inside a sung passage failed (0355, all 4 garbled): Whisper large-v3 segment starts were 1.5-2.5 s
+  early, so the window cut a line in half. New full takes with the corrected lyrics (8 seeds, ~$0.08 on T4) are cheaper
+  and safer than repaint passes.
