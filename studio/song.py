@@ -34,22 +34,32 @@ ext = spec.get("extend")   # keep a chosen take and redo only its tail (e.g. a l
 for i, seed in enumerate(spec.get("seeds", [11, 22, 33, 44])):
     t0 = time.time()
     if ext:
-        p = GenerationParams(task_type="repaint", src_audio=spec["_src"], repainting_start=ext["start"],
-                             repainting_end=ext["end"], chunk_mask_mode="explicit", thinking=False,
-                             caption=_pos(spec["style"] + ", " + ext.get("caption", "the last line is sung completely, then a gentle short outro that ends naturally")),
-                             lyrics=ext.get("lyrics", spec["lyrics"]),   # ext.lyrics: spelled as pronounced (싣는다 -> 신는다); captions keep spec.lyrics
-                             bpm=spec.get("bpm"), keyscale=spec.get("key", ""),
-                             timesignature=spec.get("time", "4"), vocal_language=spec.get("lang", "en"),
-                             duration=ext.get("total", ext["end"]), inference_steps=8, guidance_scale=1.0, seed=seed)
+        # one or several short windows, each repainted on top of the previous one (MC10: three mis-heard lines fixed in
+        # one run). Each window gets ONLY its own lines - with the full sheet the model loses its place (MC09).
+        wins = ext if isinstance(ext, list) else [ext]; src = spec["_src"]; ok = True
+        for k, wnd in enumerate(wins):
+            p = GenerationParams(task_type="repaint", src_audio=src, repainting_start=wnd["start"],
+                                 repainting_end=wnd["end"], chunk_mask_mode="explicit", thinking=False,
+                                 caption=_pos(spec["style"] + ", " + wnd.get("caption", "the last line is sung completely, then a gentle short outro that ends naturally")),
+                                 lyrics=wnd.get("lyrics", spec["lyrics"]),   # spelled as pronounced; captions keep spec.lyrics
+                                 bpm=spec.get("bpm"), keyscale=spec.get("key", ""),
+                                 timesignature=spec.get("time", "4"), vocal_language=spec.get("lang", "en"),
+                                 duration=wins[0].get("total", wnd["end"]), inference_steps=8, guidance_scale=1.0, seed=seed + k)
+            import torch; torch.cuda.empty_cache()
+            r = generate_music(dit, llm, params=p, config=GenerationConfig(batch_size=1, audio_format="wav"), save_dir=out)
+            if not r.success: print("FAILED", seed, r.status_message, flush=True); ok = False; break
+            src = f"{out}/_w{k}.wav"; os.replace(r.audios[0]["path"], src); a = r.audios[0]
+        if not ok: continue
+        dst = f"{out}/{spec['id']}_v{i + 1}.wav"; os.replace(src, dst)
     else:
         p = GenerationParams(task_type="text2music", thinking=True, caption=spec["style"] + ("" if spec.get("intro") else ", very short intro of one bar, the vocals start within the first two seconds"), lyrics=spec["lyrics"],
                          bpm=spec.get("bpm"), keyscale=spec.get("key", ""), timesignature=spec.get("time", "4"),
                          vocal_language=spec.get("lang", "en"), duration=spec.get("duration", 120), inference_steps=8,
                          guidance_scale=1.0, seed=seed)
-    import torch; torch.cuda.empty_cache()
-    r = generate_music(dit, llm, params=p, config=GenerationConfig(batch_size=1, audio_format="wav"), save_dir=out)
-    if not r.success: print("FAILED", seed, r.status_message, flush=True); continue
-    a = r.audios[0]; dst = f"{out}/{spec['id']}_v{i + 1}.wav"; os.replace(a["path"], dst)
+        import torch; torch.cuda.empty_cache()
+        r = generate_music(dit, llm, params=p, config=GenerationConfig(batch_size=1, audio_format="wav"), save_dir=out)
+        if not r.success: print("FAILED", seed, r.status_message, flush=True); continue
+        a = r.audios[0]; dst = f"{out}/{spec['id']}_v{i + 1}.wav"; os.replace(a["path"], dst)
     rep.append({"version": i + 1, "seed": seed, "file": os.path.basename(dst), "key": a.get("key"),
                 "seconds_to_make": round(time.time() - t0)})
     print("made", dst, round(time.time() - t0), "s", flush=True)
@@ -74,8 +84,9 @@ def produce_song(spec):
         # T4 has no bfloat16: ACE-Step falls back to float16, whose latents overflow to NaN. Use float32 instead.
         sh(f"sed -i 's/self.dtype = torch.float16/self.dtype = torch.float32/' {ACE_DIR}/acestep/core/generation/handler/init_service_orchestrator.py")
     if spec.get("extend"):
-        src = find_input(spec["extend"]["from"]); assert src, "extend: source take not in assets"
-        spec = {**spec, "_src": "/tmp/extend_src.wav"}; sh(f'ffmpeg -loglevel error -y -i "{src}" -ar 48000 -ac 2 -t {spec["extend"].get("total", spec["extend"]["end"])} /tmp/extend_src.wav')
+        e0 = spec["extend"][0] if isinstance(spec["extend"], list) else spec["extend"]
+        src = find_input(e0["from"]); assert src, "extend: source take not in assets"
+        spec = {**spec, "_src": "/tmp/extend_src.wav"}; sh(f'ffmpeg -loglevel error -y -i "{src}" -ar 48000 -ac 2 -t {e0.get("total", e0["end"])} /tmp/extend_src.wav')
     else:
         need = fit_seconds(spec)
         if spec.get("duration", 120) < need:   # a short duration cuts the last lines off: give every lyric line room
