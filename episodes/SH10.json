@@ -351,7 +351,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S1.png"
   },
   {
    "id": "S2",
@@ -381,7 +382,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S2.png"
   },
   {
    "id": "S3",
@@ -428,7 +430,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1010
+   "key_seed": 1010,
+   "key_image": "key_SH10_S3.png"
   },
   {
    "id": "S4",
@@ -457,7 +460,7 @@
     },
     {
      "char": "mh",
-     "expr": "sigh",
+     "expr": null,
      "flip": true,
      "place": {
       "h": 0.58,
@@ -530,7 +533,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S5.png"
   },
   {
    "id": "S6",
@@ -575,7 +579,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S6.png"
   },
   {
    "id": "S7",
@@ -604,7 +609,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S7.png"
   },
   {
    "id": "S8",
@@ -635,7 +641,8 @@
     "Are there more than 1 people (one woman)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1080
+   "key_seed": 1080,
+   "key_image": "key_SH10_S8.png"
   },
   {
    "id": "S9",
@@ -666,7 +673,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1080
+   "key_seed": 1080,
+   "key_image": "key_SH10_S9.png"
   },
   {
    "id": "S10",
@@ -722,7 +730,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S10.png"
   },
   {
    "id": "S11",
@@ -789,7 +798,8 @@
    "avoid": [
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S11.png"
   },
   {
    "id": "S12",
@@ -819,7 +829,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S12.png"
   },
   {
    "id": "S13",
@@ -848,7 +859,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S13.png"
   }
  ]
 }

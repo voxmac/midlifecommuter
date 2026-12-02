@@ -65,7 +65,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S1.png"
   },
   {
    "lines": [
@@ -88,7 +89,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S2.png"
   },
   {
    "lines": [
@@ -125,7 +127,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S3.png"
   },
   {
    "lines": [
@@ -145,7 +148,6 @@
     },
     {
      "char": "mh",
-     "expr": "sigh",
      "place": {
       "h": 0.58,
       "cx": 0.58,
@@ -205,7 +207,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S5.png"
   },
   {
    "lines": [
@@ -240,7 +243,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S6.png"
   },
   {
    "lines": [
@@ -262,7 +266,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S7.png"
   },
   {
    "lines": [
@@ -287,7 +292,8 @@
    "avoid": [
     "Are there more than 1 people (one woman)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S8.png"
   },
   {
    "lines": [
@@ -311,7 +317,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S9.png"
   },
   {
    "lines": [
@@ -356,7 +363,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S10.png"
   },
   {
    "lines": [
@@ -407,7 +415,8 @@
    "avoid": [
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S11.png"
   },
   {
    "lines": [
@@ -430,7 +439,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S12.png"
   },
   {
    "lines": "outro",
@@ -450,7 +460,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH10_S13.png"
   }
- ]
+ ],
+ "note": "S4 redrawn: mh_sigh wears pyjamas, S3 at the same dinner wears the cardigan - neutral mh (cardigan), the sigh comes from the motion. Keys picked 2026-12-02 from SH10-1202-0624."
 }
