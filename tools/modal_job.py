@@ -33,7 +33,9 @@ app = modal.App("midlife-commuter", image=image)
 vol = modal.Volume.from_name("midlife-commuter-cache", create_if_missing=True)
 
 
-@app.function(gpu=GPU, volumes={"/cache": vol}, timeout=10 * 3600, memory=65536)
+# cpu=8: bg_lock tracks the characters on the CPU (cut-out model + optical flow on every frame). With the default
+# 0.125-core share it took 7.5 min a shot while the L40S waited (SH10: 2 min of Wan, 7.5 of tracking)
+@app.function(gpu=GPU, volumes={"/cache": vol}, timeout=10 * 3600, memory=65536, cpu=8.0)
 def run(spec, source, files):
     import shutil
     t0 = time.time()
