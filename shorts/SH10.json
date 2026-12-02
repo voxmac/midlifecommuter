@@ -4,10 +4,10 @@
  "song": "MC10",
  "pick": 2,
  "seconds": 76.0,
- "gpu": "T4",
+ "gpu": "L40S",
  "lead": "m",
  "outro_sec": 4.5,
- "qc": true,
+ "qc": false,
  "keys_only": false,
  "key_variants": 2,
  "thumb": {
@@ -465,5 +465,5 @@
    "key_image": "key_SH10_S13.png"
   }
  ],
- "note": "S4 redrawn: mh_sigh wears pyjamas, S3 at the same dinner wears the cardigan - neutral mh (cardigan), the sigh comes from the motion. Keys picked 2026-12-02 from SH10-1202-0624."
+ "note": "S4 redrawn: mh_sigh wears pyjamas, S3 at the same dinner wears the cardigan - neutral mh (cardigan), the sigh comes from the motion. Keys picked 2026-12-02 from SH10-1202-0624. | 2026-12-02 09:10 UTC: T4 took 21.5 min of Wan + ~8 min lock per shot (13 shots ~6 h, ~$4.3 with the plates) - switched to L40S after S1 (kept on the volume; plates cached): ~3 min per shot. QC off to save credit; the lock checks still remake."
 }

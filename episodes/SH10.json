@@ -278,7 +278,7 @@
   ],
   "until": 4.5
  },
- "qc": true,
+ "qc": false,
  "budget_min": 220,
  "wan_min": 8,
  "hook": [],
@@ -306,7 +306,7 @@
   ],
   "made_for_kids": false
  },
- "gpu": "T4",
+ "gpu": "L40S",
  "shots": [
   {
    "id": "S1",
