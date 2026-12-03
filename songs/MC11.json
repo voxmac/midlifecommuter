@@ -17,8 +17,12 @@
  ],
  "gpu": "T4",
  "lyrics": "[Verse]\n토요일엔 늦잠 자야지\n금요일 밤 굳게 한 다짐\n일곱 시에 배 위로 점프\n아빠 일어나 놀이터 가자\n\n[Chorus]\n주말 아빠는 바빠 바빠\n마트 카트 밀고 달린다\n놀이터 그네 백 번 밀고\n소파는 그저 꿈일 뿐\n\n[Bridge]\n월요일이 기다려지네\n회사가 차라리 쉬는 곳\n\n[Chorus]\n주말 아빠는 바빠 바빠\n마트 카트 밀고 달린다\n놀이터 그네 백 번 밀고\n소파는 그저 꿈일 뿐\n\n[Outro]\n잠든 얼굴 이불 덮으며\n그래도 이 맛에 산다",
- "note": "Song 11 (UPBEAT, after the MC10 ballad). 웃픈: Friday-night vow to sleep in; 7 am the kids jump on his belly - 'Dad, playground!'; chorus: weekend dad is busy busy, pushing the mart cart at a run, pushing the swing a hundred times, the sofa is only a dream; bridge: he starts looking forward to Monday - the office is the place to rest; warm end: tucking the sleeping faces in, 'this is what I live for'. Hook at 1 s: 토요일엔 늦잠 자야지. Killing part: 주말 아빠는 바빠 바빠. 16 lines at 120 BPM (~76 s). Low baritone like MC09. Budget 2026-12-03: Modal ~$2 left - song and keyframes/plates on Modal T4, animation on Kaggle after the Saturday reset. | User picked v3 (2026-12-03 16:51 KST) but line 1 is sung '토요일에는 늦자야지' - fix only that line, keep v3's sound. First: prep (free CPU) for the separated vocals to find the exact edges of line 1. | Separated vocals: line 1 at 0.4-3.3 s, line 2 from 4.2 s. Repaint 0.0-3.95 (inside the gap) with only line 1, spelled as pronounced (늦짬). | 2nd try: window 0.0-8.1 (lines 1-2, gap before line 3 at 7.8-8.35 s), both lines as lyrics, no Korean in the caption. | 3rd try: window 0.0-3.95 with the FULL lyric sheet (its first line is the window's line).",
- "extend": {
+ "note": "Song 11 (UPBEAT, after the MC10 ballad). 웃픈: Friday-night vow to sleep in; 7 am the kids jump on his belly - 'Dad, playground!'; chorus: weekend dad is busy busy, pushing the mart cart at a run, pushing the swing a hundred times, the sofa is only a dream; bridge: he starts looking forward to Monday - the office is the place to rest; warm end: tucking the sleeping faces in, 'this is what I live for'. Hook at 1 s: 토요일엔 늦잠 자야지. Killing part: 주말 아빠는 바빠 바빠. 16 lines at 120 BPM (~76 s). Low baritone like MC09. Budget 2026-12-03: Modal ~$2 left - song and keyframes/plates on Modal T4, animation on Kaggle after the Saturday reset. | User picked v3 (2026-12-03 16:51 KST) but line 1 is sung '토요일에는 늦자야지' - fix only that line, keep v3's sound. First: prep (free CPU) for the separated vocals to find the exact edges of line 1. | Separated vocals: line 1 at 0.4-3.3 s, line 2 from 4.2 s. Repaint 0.0-3.95 (inside the gap) with only line 1, spelled as pronounced (늦짬). | 2nd try: window 0.0-8.1 (lines 1-2, gap before line 3 at 7.8-8.35 s), both lines as lyrics, no Korean in the caption. | 3rd try: window 0.0-3.95 with the FULL lyric sheet (its first line is the window's line). | 0844 v1 (seed 11501): line 1 now heard '토요일엔 늦잠 자야지' by both models; audio after 4 s identical to v3 (correlation 1.0). assets/MC11_v1.mp3 = this fixed v3. Lesson: a repaint window at the very start needs the FULL lyric sheet; partial lyrics garbled it (0759, 0817).",
+ "repaint_failed": [
+  "0759: window 0.0-3.95 with only line 1 (spelled 늦짬) and the line text in the caption - all 4 garbled ('아 아 아', English).",
+  "0817: window 0.0-8.1 with lines 1-2 only, plain caption - all 4 garbled. Partial lyrics at the very start do not align."
+ ],
+ "repaint_done": {
   "from": "MC11_v3.mp3",
   "start": 0.0,
   "end": 3.95,
@@ -26,8 +30,5 @@
   "lyrics": "[Verse]\n토요일엔 늦잠 자야지\n금요일 밤 굳게 한 다짐\n일곱 시에 배 위로 점프\n아빠 일어나 놀이터 가자\n\n[Chorus]\n주말 아빠는 바빠 바빠\n마트 카트 밀고 달린다\n놀이터 그네 백 번 밀고\n소파는 그저 꿈일 뿐\n\n[Bridge]\n월요일이 기다려지네\n회사가 차라리 쉬는 곳\n\n[Chorus]\n주말 아빠는 바빠 바빠\n마트 카트 밀고 달린다\n놀이터 그네 백 번 밀고\n소파는 그저 꿈일 뿐\n\n[Outro]\n잠든 얼굴 이불 덮으며\n그래도 이 맛에 산다",
   "caption": "the same deep low male baritone man sings the opening line clearly, the same band groove continues"
  },
- "repaint_failed": [
-  "0759: window 0.0-3.95 with only line 1 (spelled 늦짬) and the line text in the caption - all 4 garbled ('아 아 아', English).",
-  "0817: window 0.0-8.1 with lines 1-2 only, plain caption - all 4 garbled. Partial lyrics at the very start do not align."
- ]
+ "pick": 1
 }
