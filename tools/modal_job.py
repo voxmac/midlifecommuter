@@ -28,14 +28,15 @@ image = (modal.Image.debian_slim(python_version="3.11")
              "grep -viE '^(torch|torchvision|torchaudio)([<>=!~ ;]|$)' $r > /tmp/r.txt; pip install -q -c /tmp/c.txt -r /tmp/r.txt; done",
              "pip install -q -c /tmp/c.txt gguf"))
 GPU = os.environ.get("MODAL_GPU", "T4")   # Modal fixes the GPU at decoration time: the workflow sets it from the spec
-image = image.env({"MODAL_GPU": GPU})     # so the container re-imports this file with the same GPU
+CPU = float(os.environ.get("MODAL_CPU", "2"))   # 8 for animation runs (bg_lock tracking), 2 otherwise (each core costs)
+image = image.env({"MODAL_GPU": GPU, "MODAL_CPU": str(CPU)})     # so the container re-imports this file with the same GPU
 app = modal.App("midlife-commuter", image=image)
 vol = modal.Volume.from_name("midlife-commuter-cache", create_if_missing=True)
 
 
 # cpu=8: bg_lock tracks the characters on the CPU (cut-out model + optical flow on every frame). With the default
 # 0.125-core share it took 7.5 min a shot while the L40S waited (SH10: 2 min of Wan, 7.5 of tracking)
-@app.function(gpu=GPU, volumes={"/cache": vol}, timeout=10 * 3600, memory=65536, cpu=8.0)
+@app.function(gpu=GPU, volumes={"/cache": vol}, timeout=10 * 3600, memory=65536, cpu=CPU)
 def run(spec, source, files):
     import shutil
     t0 = time.time()

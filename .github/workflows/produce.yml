@@ -83,6 +83,8 @@ jobs:
             [ -f songs/$e.json ] && grep -q '"pick"' songs/$e.json && continue      # prepped above, no GPU
             O=out/$e; mkdir -p $O
             export MODAL_GPU=$(python -c "import json;print(json.load(open('$f')).get('gpu','T4'))")
+            # 8 CPU cores only where bg_lock tracks characters (an animation run); songs and keyframe runs do not need them
+            export MODAL_CPU=$(python -c "import json;d=json.load(open('$f'));print(8.0 if d.get('shots') and not d.get('keys_only') else 2.0)")
             PI=$(gh issue create --title "Running: $e" --body "Live log every 5 minutes. Closed when the job ends." | grep -oE '[0-9]+$')
             ( modal run tools/modal_job.py --spec $f --out $O > $O/console.log 2>&1 || true ) &
             MP=$!
