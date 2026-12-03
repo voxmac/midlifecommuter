@@ -1,0 +1,21 @@
+{
+ "type": "song",
+ "lang": "ko",
+ "voice": "male",
+ "time": "4",
+ "id": "MC11",
+ "title": "주말 아빠는 바빠",
+ "style": "bright Korean city pop funk, punchy drums, slap bass, bright brass stabs, handclaps, sparkling electric piano and funky rhythm guitar, one man sings alone: a deep low male baritone voice in his late 40s, relaxed laid-back crooner delivery, warm chest voice, the melody stays low in his comfortable range, playful half-spoken self-mocking verses, a smooth low sing-along chorus, the same man from start to end, the bright mood comes from the band, a short bright instrumental ending",
+ "bpm": 120,
+ "key": "C major",
+ "duration": 76,
+ "seeds": [
+  11101,
+  11137,
+  11173,
+  11211
+ ],
+ "gpu": "T4",
+ "lyrics": "[Verse]\n토요일엔 늦잠 자야지\n금요일 밤 굳게 한 다짐\n일곱 시에 배 위로 점프\n아빠 일어나 놀이터 가자\n\n[Chorus]\n주말 아빠는 바빠 바빠\n마트 카트 밀고 달린다\n놀이터 그네 백 번 밀고\n소파는 그저 꿈일 뿐\n\n[Bridge]\n월요일이 기다려지네\n회사가 차라리 쉬는 곳\n\n[Chorus]\n주말 아빠는 바빠 바빠\n마트 카트 밀고 달린다\n놀이터 그네 백 번 밀고\n소파는 그저 꿈일 뿐\n\n[Outro]\n잠든 얼굴 이불 덮으며\n그래도 이 맛에 산다",
+ "note": "Song 11 (UPBEAT, after the MC10 ballad). 웃픈: Friday-night vow to sleep in; 7 am the kids jump on his belly - 'Dad, playground!'; chorus: weekend dad is busy busy, pushing the mart cart at a run, pushing the swing a hundred times, the sofa is only a dream; bridge: he starts looking forward to Monday - the office is the place to rest; warm end: tucking the sleeping faces in, 'this is what I live for'. Hook at 1 s: 토요일엔 늦잠 자야지. Killing part: 주말 아빠는 바빠 바빠. 16 lines at 120 BPM (~76 s). Low baritone like MC09. Budget 2026-12-03: Modal ~$2 left - song and keyframes/plates on Modal T4, animation on Kaggle after the Saturday reset."
+}
