@@ -30,7 +30,7 @@
   ],
   "made_for_kids": false
  },
- "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe.",
+ "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left).",
  "scenes": [
   {
    "lines": [
@@ -52,7 +52,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S1.png"
   },
   {
    "lines": [
@@ -74,7 +75,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S2.png"
   },
   {
    "lines": [
@@ -120,7 +122,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S3.png"
   },
   {
    "lines": [
@@ -165,7 +168,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S4.png"
   },
   {
    "lines": [
@@ -211,7 +215,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S5.png"
   },
   {
    "lines": [
@@ -238,7 +243,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S6.png"
   },
   {
    "lines": [
@@ -275,7 +281,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S7.png"
   },
   {
    "lines": [
@@ -298,7 +305,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S8.png"
   },
   {
    "lines": [
@@ -320,7 +328,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S9.png"
   },
   {
    "lines": [
@@ -355,7 +364,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S10.png"
   },
   {
    "lines": [
@@ -364,7 +374,7 @@
    "_id": "S11",
    "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
    "key_seed": 1105,
-   "key_image": "key_SH10_S8.png",
+   "key_image": "key_SH11_S5.png",
    "cast": [
     {
      "char": "son",
@@ -411,7 +421,7 @@
    "_id": "S12",
    "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
    "key_seed": 1106,
-   "key_image": "key_SH10_S8.png",
+   "key_image": "key_SH11_S6.png",
    "char": "mh",
    "expr": "walk",
    "place": {
@@ -439,7 +449,7 @@
    "_id": "S13",
    "plate": "a sunny Korean apartment playground seen at eye level, a red swing set, a yellow slide, sand, green trees, no vehicles, no signs with letters",
    "key_seed": 1107,
-   "key_image": "key_SH10_S8.png",
+   "key_image": "key_SH11_S7.png",
    "cast": [
     {
      "char": "mh",
@@ -477,7 +487,7 @@
    "_id": "S14",
    "plate": "a cozy Korean apartment living room on a sunny afternoon seen at eye level, an empty soft grey sofa with fluffy cushions and a blanket, warm light, toys scattered on the floor, no signs with letters",
    "key_seed": 1108,
-   "key_image": "key_SH10_S8.png",
+   "key_image": "key_SH11_S8.png",
    "char": "mh",
    "expr": "lookup",
    "place": {
@@ -528,7 +538,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S15.png"
   },
   {
    "lines": [
@@ -564,13 +575,14 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH11_S16.png"
   },
   {
    "lines": "outro",
    "_id": "S17",
    "plate": "a cozy Korean apartment living room late at night seen at eye level, a soft grey sofa, a dim warm lamp, toys tidied in a basket, no signs with letters",
-   "key_image": "key_SH10_S8.png",
+   "key_image": "key_SH11_S16.png",
    "cast": [
     {
      "char": "wife",
@@ -601,5 +613,6 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ]
   }
- ]
+ ],
+ "make_plates": true
 }
