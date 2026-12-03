@@ -250,3 +250,10 @@ may move outside the characters' outline.
   naming them. Again: name in the motion only what the character really does.
 - relock.yml can now write relocked shots back to the volume (put=yes), so a compositing fix needs no GPU re-render;
   relock.py clears a stale plate per episode (a SH09 plate was once laid under SH10 S9 in a local test).
+
+## Fixing one mis-sung line of a picked take (MC11, 2026-12-03)
+- User picks a take for its sound; fix only the wrong words, keep the rest bit-identical (check: correlation 1.0 outside
+  the window).
+- Window edges from the separated vocals' energy (prep -> vocals.wav), never from Whisper segment starts.
+- A window at the very start of the song needs the FULL lyric sheet: with only the line (0759) or two lines (0817) all 8
+  takes were garbled ('아 아 아', English). With the full sheet (0844) 3 of 4 takes sang the line right.
