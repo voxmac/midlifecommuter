@@ -1,0 +1,1142 @@
+{
+ "id": "SH11",
+ "slug": "주말아빠는바빠",
+ "format": "mv",
+ "aspect": "9:16",
+ "lead": "m",
+ "song": {
+  "file": "MC11_v1",
+  "at": 1.0,
+  "skip": 0.0,
+  "sfx_vol": 0.0
+ },
+ "lyrics_tl": [
+  [
+   [
+    "토요일엔",
+    1.0,
+    2.67
+   ],
+   [
+    "늦잠",
+    2.67,
+    3.5
+   ],
+   [
+    "자야지",
+    3.5,
+    4.75
+   ]
+  ],
+  [
+   [
+    "금요일",
+    5.15,
+    6.37
+   ],
+   [
+    "밤",
+    6.37,
+    6.77
+   ],
+   [
+    "굳게",
+    6.77,
+    7.58
+   ],
+   [
+    "한",
+    7.58,
+    7.99
+   ],
+   [
+    "다짐",
+    7.99,
+    8.8
+   ]
+  ],
+  [
+   [
+    "일곱",
+    9.35,
+    10.13
+   ],
+   [
+    "시에",
+    10.13,
+    10.91
+   ],
+   [
+    "배",
+    10.91,
+    11.29
+   ],
+   [
+    "위로",
+    11.29,
+    12.07
+   ],
+   [
+    "점프",
+    12.07,
+    12.85
+   ]
+  ],
+  [
+   [
+    "아빠",
+    13.2,
+    13.86
+   ],
+   [
+    "일어나",
+    13.86,
+    14.85
+   ],
+   [
+    "놀이터",
+    14.85,
+    15.84
+   ],
+   [
+    "가자",
+    15.84,
+    16.5
+   ]
+  ],
+  [
+   [
+    "주말",
+    17.15,
+    18.04
+   ],
+   [
+    "아빠는",
+    18.04,
+    19.37
+   ],
+   [
+    "바빠",
+    19.37,
+    20.26
+   ],
+   [
+    "바빠",
+    20.26,
+    21.15
+   ]
+  ],
+  [
+   [
+    "마트",
+    21.5,
+    22.24
+   ],
+   [
+    "카트",
+    22.24,
+    22.99
+   ],
+   [
+    "밀고",
+    22.99,
+    23.73
+   ],
+   [
+    "달린다",
+    23.73,
+    24.85
+   ]
+  ],
+  [
+   [
+    "놀이터",
+    25.5,
+    26.75
+   ],
+   [
+    "그네",
+    26.75,
+    27.58
+   ],
+   [
+    "백",
+    27.58,
+    28.0
+   ],
+   [
+    "번",
+    28.0,
+    28.42
+   ],
+   [
+    "밀고",
+    28.42,
+    29.25
+   ]
+  ],
+  [
+   [
+    "소파는",
+    29.5,
+    30.91
+   ],
+   [
+    "그저",
+    30.91,
+    31.84
+   ],
+   [
+    "꿈일",
+    31.84,
+    32.78
+   ],
+   [
+    "뿐",
+    32.78,
+    33.25
+   ]
+  ],
+  [
+   [
+    "월요일이",
+    34.2,
+    35.64
+   ],
+   [
+    "기다려지네",
+    35.64,
+    37.45
+   ]
+  ],
+  [
+   [
+    "회사가",
+    37.6,
+    38.85
+   ],
+   [
+    "차라리",
+    38.85,
+    40.1
+   ],
+   [
+    "쉬는",
+    40.1,
+    40.93
+   ],
+   [
+    "곳",
+    40.93,
+    41.35
+   ]
+  ],
+  [
+   [
+    "주말",
+    41.6,
+    42.43
+   ],
+   [
+    "아빠는",
+    42.43,
+    43.68
+   ],
+   [
+    "바빠",
+    43.68,
+    44.52
+   ],
+   [
+    "바빠",
+    44.52,
+    45.35
+   ]
+  ],
+  [
+   [
+    "마트",
+    45.65,
+    46.42
+   ],
+   [
+    "카트",
+    46.42,
+    47.18
+   ],
+   [
+    "밀고",
+    47.18,
+    47.95
+   ],
+   [
+    "달린다",
+    47.95,
+    49.1
+   ]
+  ],
+  [
+   [
+    "놀이터",
+    49.65,
+    50.9
+   ],
+   [
+    "그네",
+    50.9,
+    51.73
+   ],
+   [
+    "백",
+    51.73,
+    52.15
+   ],
+   [
+    "번",
+    52.15,
+    52.57
+   ],
+   [
+    "밀고",
+    52.57,
+    53.4
+   ]
+  ],
+  [
+   [
+    "소파는",
+    53.6,
+    55.01
+   ],
+   [
+    "그저",
+    55.01,
+    55.94
+   ],
+   [
+    "꿈일",
+    55.94,
+    56.88
+   ],
+   [
+    "뿐",
+    56.88,
+    57.35
+   ]
+  ],
+  [
+   [
+    "잠든",
+    57.75,
+    58.87
+   ],
+   [
+    "얼굴",
+    58.87,
+    59.99
+   ],
+   [
+    "이불",
+    59.99,
+    61.12
+   ],
+   [
+    "덮으며",
+    61.12,
+    62.8
+   ]
+  ],
+  [
+   [
+    "그래도",
+    64.05,
+    66.22
+   ],
+   [
+    "이",
+    66.22,
+    66.95
+   ],
+   [
+    "맛에",
+    66.95,
+    68.4
+   ],
+   [
+    "산다",
+    68.4,
+    69.85
+   ]
+  ]
+ ],
+ "font": "Jua-Regular",
+ "font_url": "https://github.com/google/fonts/raw/main/ofl/jua/Jua-Regular.ttf",
+ "thumb": {
+  "layout": "band",
+  "font": "pen",
+  "colors": "night",
+  "shot": "S10",
+  "text": [
+   "주말 아빠는",
+   "바빠"
+  ]
+ },
+ "brand": "MIDLIFE COMMUTER",
+ "cap_y": 0.83,
+ "cap_size": 60,
+ "cap_line": true,
+ "top_label": null,
+ "title_card": {
+  "font": "pen",
+  "colors": "night",
+  "text": [
+   "주말 아빠는",
+   "바빠"
+  ],
+  "until": 4.5
+ },
+ "qc": false,
+ "budget_min": 220,
+ "wan_min": 8,
+ "hook": [],
+ "end_tag": "",
+ "loop_drop": false,
+ "chirps": false,
+ "tracker": false,
+ "captions": true,
+ "props": {},
+ "retake": [],
+ "keys_only": true,
+ "make_plates": false,
+ "key_variants": 1,
+ "upload": {
+  "title": "토요일엔 늦잠 자야지… 했는데 아침 7시 | 주말 아빠 공감송 #shorts",
+  "description": "금요일 밤, 토요일엔 늦잠 자야지 굳게 다짐했습니다.\n일곱 시에 배 위로 점프, 아빠 일어나 놀이터 가자!\n주말 아빠는 바빠 바빠, 마트 카트 밀고 달리고 그네는 백 번.\n소파는 그저 꿈일 뿐… 월요일이 기다려집니다.\n\n잠든 얼굴에 이불 덮어 주며, 그래도 이 맛에 삽니다.\n\n🎵 주말 아빠는 바빠 - MIDLIFE COMMUTER\n💬 여러분의 주말은 쉬는 날인가요, 출근보다 바쁜 날인가요?\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#주말아빠 #육아 #아빠공감 #직장인공감 #웃픈현실 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "주말 아빠",
+   "육아",
+   "아빠 공감",
+   "직장인 공감",
+   "웃픈 현실",
+   "시티팝",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "gpu": "T4",
+ "shots": [
+  {
+   "id": "S1",
+   "slot": [
+    0.0,
+    5.0
+   ],
+   "plate": "a cozy Korean apartment living room on a Friday night seen at eye level, a soft grey sofa with cushions, warm lamp light, a low wooden table, a potted plant, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes stretches his arms with a big satisfied smile and nods to himself",
+   "frames": 85,
+   "char": "mh",
+   "expr": "smile",
+   "place": {
+    "h": 0.58,
+    "cx": 0.5,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S2",
+   "slot": [
+    5.0,
+    9.2
+   ],
+   "plate": "a cozy Korean apartment room at night seen at eye level, soft blue moonlight from a window, a wooden nightstand with a small lamp, a wooden floor, no bed, no bunk bed, no mattress, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man sleeps peacefully with a happy smile, his chest slowly rises and falls",
+   "frames": 73,
+   "char": "mh",
+   "expr": "bed",
+   "place": {
+    "h": 0.36,
+    "cx": 0.5,
+    "foot": 0.9,
+    "shadow": 0.45
+   },
+   "must": [
+    "night"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S3",
+   "slot": [
+    9.2,
+    13.05
+   ],
+   "plate": "a cozy Korean apartment room in the early morning seen at eye level, bright morning sunlight from a window, a wooden nightstand with a small lamp, a wooden floor, no bed, no bunk bed, no mattress, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy and the little girl bounce up and down excitedly and cheer, the sleeping man scrunches his face",
+   "frames": 69,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "flip": false,
+     "place": {
+      "h": 0.28,
+      "cx": 0.22,
+      "foot": 0.78,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "bed",
+     "flip": false,
+     "place": {
+      "h": 0.36,
+      "cx": 0.5,
+      "foot": 0.9,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.27,
+      "cx": 0.78,
+      "foot": 0.78,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "morning"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1102
+  },
+  {
+   "id": "S4",
+   "slot": [
+    13.05,
+    17.0
+   ],
+   "plate": "a cozy Korean apartment living room on a sunny Saturday morning seen at eye level, a soft grey sofa with cushions, toys on the floor, bright window light, a potted plant, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy and the little girl jump and wave their arms, the sleepy man in pyjamas yawns and rubs his eyes",
+   "frames": 69,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "flip": false,
+     "place": {
+      "h": 0.34,
+      "cx": 0.18,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "sigh",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.55,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.32,
+      "cx": 0.86,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S5",
+   "slot": [
+    17.0,
+    21.35
+   ],
+   "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy and the little girl cheer and point at the shelves, the man in home clothes looks around wide-eyed",
+   "frames": 77,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "flip": false,
+     "place": {
+      "h": 0.34,
+      "cx": 0.16,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "surprised",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.52,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.32,
+      "cx": 0.86,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "supermarket"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1105
+  },
+  {
+   "id": "S6",
+   "slot": [
+    21.35,
+    25.35
+   ],
+   "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "pan_left",
+    "amount": 0.08
+   },
+   "motion": "the man in home clothes walks briskly on the spot, he stays in the same place in the picture, his arms pump fast",
+   "frames": 69,
+   "char": "mh",
+   "expr": "walk",
+   "place": {
+    "h": 0.56,
+    "cx": 0.5,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "supermarket"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1106
+  },
+  {
+   "id": "S7",
+   "slot": [
+    25.35,
+    29.35
+   ],
+   "plate": "a sunny Korean apartment playground seen at eye level, a red swing set, a yellow slide, sand, green trees, no vehicles, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes stretches his tired arms and rolls his shoulders, the little girl cheers and bounces for more",
+   "frames": 69,
+   "cast": [
+    {
+     "char": "mh",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.3,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.32,
+      "cx": 0.74,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "playground",
+    "swing"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1107
+  },
+  {
+   "id": "S8",
+   "slot": [
+    29.35,
+    34.05
+   ],
+   "plate": "a cozy Korean apartment living room on a sunny afternoon seen at eye level, an empty soft grey sofa with fluffy cushions and a blanket, warm light, toys scattered on the floor, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes gazes longingly to the side with a dreamy face and lets out a tiny sigh",
+   "frames": 81,
+   "char": "mh",
+   "expr": "lookup",
+   "place": {
+    "h": 0.56,
+    "cx": 0.62,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1108
+  },
+  {
+   "id": "S9",
+   "slot": [
+    34.05,
+    37.45
+   ],
+   "plate": "a cozy Korean apartment living room on a Sunday evening seen at eye level, a soft grey sofa, warm lamp light, a window with a purple dusk sky, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes smiles dreamily and sways from side to side as if humming",
+   "frames": 61,
+   "char": "mh",
+   "expr": "smile",
+   "place": {
+    "h": 0.56,
+    "cx": 0.5,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S10",
+   "slot": [
+    37.45,
+    41.45
+   ],
+   "plate": "a calm bright Korean office on a Monday morning seen at eye level, rows of desks with computers, potted plants, sunlight from windows, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in a suit closes his eyes blissfully and lets out a long relaxed breath, the young coworker beside him tilts his head puzzled",
+   "frames": 69,
+   "cast": [
+    {
+     "char": "junior",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.2,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "coffee",
+     "flip": true,
+     "place": {
+      "h": 0.58,
+      "cx": 0.62,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "office"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S11",
+   "slot": [
+    41.45,
+    45.5
+   ],
+   "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy and the little girl jump and clap, the man in home clothes laughs helplessly and shakes his head",
+   "frames": 69,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "flip": false,
+     "place": {
+      "h": 0.34,
+      "cx": 0.16,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "surprised",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.52,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.32,
+      "cx": 0.86,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "supermarket"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1105,
+   "key_image": "key_SH10_S8.png"
+  },
+  {
+   "id": "S12",
+   "slot": [
+    45.5,
+    49.5
+   ],
+   "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.08
+   },
+   "motion": "the man in home clothes jogs quickly on the spot, he stays in the same place in the picture, puffing his cheeks",
+   "frames": 69,
+   "char": "mh",
+   "expr": "walk",
+   "place": {
+    "h": 0.56,
+    "cx": 0.5,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "supermarket"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1106,
+   "key_image": "key_SH10_S8.png"
+  },
+  {
+   "id": "S13",
+   "slot": [
+    49.5,
+    53.45
+   ],
+   "plate": "a sunny Korean apartment playground seen at eye level, a red swing set, a yellow slide, sand, green trees, no vehicles, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes wipes his forehead and laughs tiredly, the little girl claps her hands and cheers",
+   "frames": 69,
+   "cast": [
+    {
+     "char": "mh",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.3,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.32,
+      "cx": 0.74,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "playground",
+    "swing"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1107,
+   "key_image": "key_SH10_S8.png"
+  },
+  {
+   "id": "S14",
+   "slot": [
+    53.45,
+    57.6
+   ],
+   "plate": "a cozy Korean apartment living room on a sunny afternoon seen at eye level, an empty soft grey sofa with fluffy cushions and a blanket, warm light, toys scattered on the floor, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes looks to the side with a longing face, his shoulders droop and he smiles weakly",
+   "frames": 73,
+   "char": "mh",
+   "expr": "lookup",
+   "place": {
+    "h": 0.56,
+    "cx": 0.62,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1108,
+   "key_image": "key_SH10_S8.png"
+  },
+  {
+   "id": "S15",
+   "slot": [
+    57.6,
+    63.9
+   ],
+   "plate": "a cozy Korean child's room at night seen at eye level, a soft night lamp with warm light, star stickers on the wall, stuffed toys on a shelf, no bed, no bunk bed, no mattress, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the little girl sleeps peacefully, the man in home clothes looks down at her with a soft tender smile",
+   "frames": 105,
+   "cast": [
+    {
+     "char": "daughter",
+     "expr": "bed",
+     "flip": false,
+     "place": {
+      "h": 0.24,
+      "cx": 0.46,
+      "foot": 0.9,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.48,
+      "cx": 0.76,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "night"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S16",
+   "slot": [
+    63.9,
+    70.15
+   ],
+   "plate": "a cozy Korean apartment living room late at night seen at eye level, a soft grey sofa, a dim warm lamp, toys tidied in a basket, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes and his wife smile tiredly at each other and nod, she laughs softly",
+   "frames": 105,
+   "cast": [
+    {
+     "char": "wife",
+     "expr": "laugh",
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.25,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.56,
+      "cx": 0.62,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S17",
+   "slot": [
+    70.15,
+    74.35
+   ],
+   "plate": "a cozy Korean apartment living room late at night seen at eye level, a soft grey sofa, a dim warm lamp, toys tidied in a basket, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in home clothes stretches with a contented smile, his wife pats his shoulder",
+   "frames": 73,
+   "cast": [
+    {
+     "char": "wife",
+     "expr": "laugh",
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.25,
+      "foot": 0.95,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.56,
+      "cx": 0.62,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "living room"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_image": "key_SH10_S8.png"
+  }
+ ]
+}
