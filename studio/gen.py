@@ -443,6 +443,7 @@ def make_clean_plate(shot, key_png):
     cdir = os.environ.get("STUDIO_PLATES"); cached = f"{cdir}/{tag}.png" if cdir else None
     if cached and os.path.exists(cached):
         shutil.copy(cached, out); log("clean plate", shot["id"], "cached"); return out
+    if shot.get("plate_image") and os.path.exists(out): return out   # approved plate copied in with the keyframe
     kim = Image.open(key_png).convert("RGB")
     m = members_mask(shot, 0.08, soft=False).resize(kim.size, Image.NEAREST)
     try:

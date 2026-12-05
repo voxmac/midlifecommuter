@@ -4,7 +4,7 @@ Plan: {"id", "song": "MC01", "pick": 1, "scenes": [{"lines": [0, 1] | "intro" | 
 Every scene is a still keyframe (plate + M cutout + light harmonising pass) with a slow camera move; captions are the
 song's words, timed letter by letter from the Whisper alignment, coloured in karaoke style."""
 import json, os, re, sys, difflib
-PASS_KEYS = ("must", "avoid", "avoid_key", "props", "key_seed", "still", "key_image",
+PASS_KEYS = ("must", "avoid", "avoid_key", "props", "key_seed", "still", "key_image", "plate_image",
              "bg_lock", "lock_grow", "lock_reach", "move_zones", "freeze_zones", "track", "video_seed")
 SCENE_KEYS = set(PASS_KEYS) | {"_id", "_n", "lines", "end", "vend", "plate", "motion", "expr", "place", "camera", "cast", "char",
                                "flip", "extras", "dressed_for_work", "flashback"}

@@ -74,6 +74,8 @@ def produce(spec):
                 key = f"{E}/keys/{s['id']}.png"
                 if s.get("key_image"):   # a keyframe already looked at and approved (keys-only preview run): used as is
                     shutil.copy(asset(s["key_image"]), key); report["shots"][s["id"]] = {"key_image": s["key_image"]}
+                    cp = s.get("plate_image") and asset(s["plate_image"])   # an approved clean plate (looked at before animating)
+                    if cp: shutil.copy(cp, key.replace(".png", "_clean.png")); log("clean plate", s["id"], "approved", s["plate_image"])
                     log("keyframe", s["id"], "approved", s["key_image"]); continue
                 seed = make_keyframe(s, key, s.get("key_seed"))
                 report["shots"][s["id"]] = {"key_seed": seed}
