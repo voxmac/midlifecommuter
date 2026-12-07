@@ -8,7 +8,7 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": false,
- "keys_only": true,
+ "keys_only": false,
  "key_variants": 1,
  "thumb": {
   "text": [
@@ -30,7 +30,7 @@
   ],
   "made_for_kids": false
  },
- "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left).",
+ "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left). | Plates from Kaggle SH11-1206-2222 (queued ~45 h) looked at 2026-12-07: people removed, rooms continued (S3/S15 keep an empty bed where the bed cut-out was - fine). Animation on Kaggle T4.",
  "scenes": [
   {
    "lines": [
@@ -53,7 +53,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S1.png"
+   "key_image": "key_SH11_S1.png",
+   "plate_image": "plate_SH11_S1.png"
   },
   {
    "lines": [
@@ -76,7 +77,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S2.png"
+   "key_image": "key_SH11_S2.png",
+   "plate_image": "plate_SH11_S2.png"
   },
   {
    "lines": [
@@ -123,7 +125,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S3.png"
+   "key_image": "key_SH11_S3.png",
+   "plate_image": "plate_SH11_S3.png"
   },
   {
    "lines": [
@@ -169,7 +172,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S4.png"
+   "key_image": "key_SH11_S4.png",
+   "plate_image": "plate_SH11_S4.png"
   },
   {
    "lines": [
@@ -216,7 +220,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S5.png"
+   "key_image": "key_SH11_S5.png",
+   "plate_image": "plate_SH11_S5.png"
   },
   {
    "lines": [
@@ -244,7 +249,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S6.png"
+   "key_image": "key_SH11_S6.png",
+   "plate_image": "plate_SH11_S6.png"
   },
   {
    "lines": [
@@ -282,7 +288,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S7.png"
+   "key_image": "key_SH11_S7.png",
+   "plate_image": "plate_SH11_S7.png"
   },
   {
    "lines": [
@@ -306,7 +313,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S8.png"
+   "key_image": "key_SH11_S8.png",
+   "plate_image": "plate_SH11_S8.png"
   },
   {
    "lines": [
@@ -329,7 +337,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S9.png"
+   "key_image": "key_SH11_S9.png",
+   "plate_image": "plate_SH11_S9.png"
   },
   {
    "lines": [
@@ -365,7 +374,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S10.png"
+   "key_image": "key_SH11_S10.png",
+   "plate_image": "plate_SH11_S10.png"
   },
   {
    "lines": [
@@ -412,7 +422,8 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "plate_image": "plate_SH11_S11.png"
   },
   {
    "lines": [
@@ -440,7 +451,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "plate_image": "plate_SH11_S12.png"
   },
   {
    "lines": [
@@ -478,7 +490,8 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "plate_image": "plate_SH11_S13.png"
   },
   {
    "lines": [
@@ -502,7 +515,8 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "plate_image": "plate_SH11_S14.png"
   },
   {
    "lines": [
@@ -539,7 +553,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S15.png"
+   "key_image": "key_SH11_S15.png",
+   "plate_image": "plate_SH11_S15.png"
   },
   {
    "lines": [
@@ -576,7 +591,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S16.png"
+   "key_image": "key_SH11_S16.png",
+   "plate_image": "plate_SH11_S16.png"
   },
   {
    "lines": "outro",
@@ -611,8 +627,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "plate_image": "plate_SH11_S17.png"
   }
  ],
- "make_plates": true
+ "make_plates": false
 }

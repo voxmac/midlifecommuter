@@ -406,8 +406,8 @@
  "captions": true,
  "props": {},
  "retake": [],
- "keys_only": true,
- "make_plates": true,
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 1,
  "upload": {
   "title": "토요일엔 늦잠 자야지… 했는데 아침 7시 | 주말 아빠 공감송 #shorts",
@@ -453,7 +453,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S1.png"
+   "key_image": "key_SH11_S1.png",
+   "plate_image": "plate_SH11_S1.png"
   },
   {
    "id": "S2",
@@ -483,7 +484,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S2.png"
+   "key_image": "key_SH11_S2.png",
+   "plate_image": "plate_SH11_S2.png"
   },
   {
    "id": "S3",
@@ -541,7 +543,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1102,
-   "key_image": "key_SH11_S3.png"
+   "key_image": "key_SH11_S3.png",
+   "plate_image": "plate_SH11_S3.png"
   },
   {
    "id": "S4",
@@ -598,7 +601,8 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S4.png"
+   "key_image": "key_SH11_S4.png",
+   "plate_image": "plate_SH11_S4.png"
   },
   {
    "id": "S5",
@@ -656,7 +660,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1105,
-   "key_image": "key_SH11_S5.png"
+   "key_image": "key_SH11_S5.png",
+   "plate_image": "plate_SH11_S5.png"
   },
   {
    "id": "S6",
@@ -687,7 +692,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1106,
-   "key_image": "key_SH11_S6.png"
+   "key_image": "key_SH11_S6.png",
+   "plate_image": "plate_SH11_S6.png"
   },
   {
    "id": "S7",
@@ -735,7 +741,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1107,
-   "key_image": "key_SH11_S7.png"
+   "key_image": "key_SH11_S7.png",
+   "plate_image": "plate_SH11_S7.png"
   },
   {
    "id": "S8",
@@ -766,7 +773,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1108,
-   "key_image": "key_SH11_S8.png"
+   "key_image": "key_SH11_S8.png",
+   "plate_image": "plate_SH11_S8.png"
   },
   {
    "id": "S9",
@@ -796,7 +804,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S9.png"
+   "key_image": "key_SH11_S9.png",
+   "plate_image": "plate_SH11_S9.png"
   },
   {
    "id": "S10",
@@ -842,7 +851,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S10.png"
+   "key_image": "key_SH11_S10.png",
+   "plate_image": "plate_SH11_S10.png"
   },
   {
    "id": "S11",
@@ -900,7 +910,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1105,
-   "key_image": "key_SH11_S5.png"
+   "key_image": "key_SH11_S5.png",
+   "plate_image": "plate_SH11_S11.png"
   },
   {
    "id": "S12",
@@ -931,7 +942,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1106,
-   "key_image": "key_SH11_S6.png"
+   "key_image": "key_SH11_S6.png",
+   "plate_image": "plate_SH11_S12.png"
   },
   {
    "id": "S13",
@@ -979,7 +991,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1107,
-   "key_image": "key_SH11_S7.png"
+   "key_image": "key_SH11_S7.png",
+   "plate_image": "plate_SH11_S13.png"
   },
   {
    "id": "S14",
@@ -1010,7 +1023,8 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1108,
-   "key_image": "key_SH11_S8.png"
+   "key_image": "key_SH11_S8.png",
+   "plate_image": "plate_SH11_S14.png"
   },
   {
    "id": "S15",
@@ -1056,7 +1070,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S15.png"
+   "key_image": "key_SH11_S15.png",
+   "plate_image": "plate_SH11_S15.png"
   },
   {
    "id": "S16",
@@ -1102,7 +1117,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S16.png"
+   "key_image": "key_SH11_S16.png",
+   "plate_image": "plate_SH11_S16.png"
   },
   {
    "id": "S17",
@@ -1148,7 +1164,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S16.png"
+   "key_image": "key_SH11_S16.png",
+   "plate_image": "plate_SH11_S17.png"
   }
  ]
 }
