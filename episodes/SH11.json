@@ -405,7 +405,10 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S2",
+  "S7"
+ ],
  "keys_only": false,
  "make_plates": false,
  "key_variants": 1,
@@ -467,7 +470,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man sleeps peacefully with a happy smile, his chest slowly rises and falls",
+   "motion": "the man stays lying asleep in the same place the whole time with his head on the pillow, only his chest slowly rises and falls and he smiles in his sleep",
    "frames": 73,
    "char": "mh",
    "expr": "bed",
@@ -706,7 +709,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in home clothes stretches his tired arms and rolls his shoulders, the little girl cheers and bounces for more",
+   "motion": "the man in home clothes rolls his tired shoulders and smiles, the little girl stands in place, claps her hands and smiles up at him",
    "frames": 69,
    "cast": [
     {

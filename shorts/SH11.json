@@ -30,7 +30,7 @@
   ],
   "made_for_kids": false
  },
- "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left). | Plates from Kaggle SH11-1206-2222 (queued ~45 h) looked at 2026-12-07: people removed, rooms continued (S3/S15 keep an empty bed where the bed cut-out was - fine). Animation on Kaggle T4.",
+ "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left). | Plates from Kaggle SH11-1206-2222 (queued ~45 h) looked at 2026-12-07: people removed, rooms continued (S3/S15 keep an empty bed where the bed cut-out was - fine). Animation on Kaggle T4. | SH11-1208-0038 review: S2 he got out of bed and walked off (Wan); S7 the girl bounced so fast she blurred and went half see-through, red flecks floated. Retake S2 (stays lying, 'the whole time') and S7 (claps in place, no bouncing) on Kaggle.",
  "scenes": [
   {
    "lines": [
@@ -69,7 +69,7 @@
     "cx": 0.5,
     "foot": 0.9
    },
-   "motion": "the man sleeps peacefully with a happy smile, his chest slowly rises and falls",
+   "motion": "the man stays lying asleep in the same place the whole time with his head on the pillow, only his chest slowly rises and falls and he smiles in his sleep",
    "must": [
     "night"
    ],
@@ -279,7 +279,7 @@
      "flip": true
     }
    ],
-   "motion": "the man in home clothes stretches his tired arms and rolls his shoulders, the little girl cheers and bounces for more",
+   "motion": "the man in home clothes rolls his tired shoulders and smiles, the little girl stands in place, claps her hands and smiles up at him",
    "must": [
     "playground",
     "swing"
@@ -631,5 +631,9 @@
    "plate_image": "plate_SH11_S17.png"
   }
  ],
- "make_plates": false
+ "make_plates": false,
+ "retake": [
+  "S2",
+  "S7"
+ ]
 }
