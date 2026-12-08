@@ -405,9 +405,17 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
- "keys_only": true,
- "make_plates": true,
+ "retake": [
+  "S7",
+  "S10",
+  "S11",
+  "S12",
+  "S13",
+  "S14",
+  "S17"
+ ],
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 1,
  "upload": {
   "title": "토요일엔 늦잠 자야지… 했는데 아침 7시 | 주말 아빠 공감송 #shorts",
@@ -706,7 +714,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in home clothes rolls his tired shoulders and shakes out his arms, the little girl stands in place beside him, claps her hands and smiles up at him",
+   "motion": "the man in home clothes rolls his tired shoulders and shakes out his arms, the little girl stands in place beside him, claps her hands and smiles up at him, the playground equipment in the background stays completely still",
    "frames": 69,
    "cast": [
     {
@@ -739,7 +747,23 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1117
+   "key_seed": 1117,
+   "key_image": "key_SH11_S7.png",
+   "plate_image": "plate_SH11_S7.png",
+   "freeze_zones": [
+    [
+     0.73,
+     0.28,
+     1.0,
+     0.6
+    ],
+    [
+     0.0,
+     0.18,
+     0.14,
+     0.62
+    ]
+   ]
   },
   {
    "id": "S8",
@@ -837,7 +861,9 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1120
+   "key_seed": 1120,
+   "key_image": "key_SH11_S10.png",
+   "plate_image": "plate_SH11_S10.png"
   },
   {
    "id": "S11",
@@ -884,7 +910,9 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1121
+   "key_seed": 1121,
+   "key_image": "key_SH11_S11.png",
+   "plate_image": "plate_SH11_S11.png"
   },
   {
    "id": "S12",
@@ -914,7 +942,9 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1122
+   "key_seed": 1122,
+   "key_image": "key_SH11_S12.png",
+   "plate_image": "plate_SH11_S12.png"
   },
   {
    "id": "S13",
@@ -927,7 +957,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the boy jumps and points for more, the man in the navy hoodie and cap rubs the back of his neck and laughs wearily",
+   "motion": "the boy jumps and points for more, the man in the navy hoodie and cap rubs the back of his neck and laughs wearily, the playground equipment in the background stays completely still",
    "frames": 69,
    "cast": [
     {
@@ -960,7 +990,17 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1123
+   "key_seed": 1123,
+   "key_image": "key_SH11_S13.png",
+   "plate_image": "plate_SH11_S13.png",
+   "freeze_zones": [
+    [
+     0.88,
+     0.28,
+     1.0,
+     0.6
+    ]
+   ]
   },
   {
    "id": "S14",
@@ -1018,7 +1058,9 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1124
+   "key_seed": 1124,
+   "key_image": "key_SH11_S14.png",
+   "plate_image": "plate_SH11_S14.png"
   },
   {
    "id": "S15",
@@ -1158,7 +1200,9 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1127
+   "key_seed": 1127,
+   "key_image": "key_SH11_S17.png",
+   "plate_image": "plate_SH11_S17.png"
   }
  ]
 }
