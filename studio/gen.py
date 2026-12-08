@@ -766,6 +766,19 @@ EDITS["coffee"] = "Make the {n} hold a very large takeaway coffee cup with a lid
 EDITS["kimbap"] = "Make the {n} hold a small triangle rice ball wrapped in seaweed in his right hand and look at it with a resigned but funny smile, the briefcase in his left hand. Same clothes."
 EDITS["piggy"] = "Make the {n} hold a small pink piggy bank up in both hands at chest height with a determined serious face, tightly pressed lips. Same clothes."
 EDITS_MH["surprised"] = EDITS["surprised"]   # MC08: wakes up, sees the clock
+# MC11 weekend dad: fresh looks for the second chorus (user 2026-12-08: a reused place must not repeat the same clothes,
+# items and actions - every scene new). One weekend outfit, described the same way in every edit.
+WEEKEND = ("a navy zip-up hoodie over a white t-shirt, a grey baseball cap worn forward, grey jogger pants and white sneakers, "
+           "same face and glasses")
+EDITS_MH["weekend"] = "Change the {n}'s clothes to " + WEEKEND + ". Standing relaxed, both hands empty, cheerful small smile, full body from head to shoes."
+EDITS_MH["weekend_tired"] = ("Change the {n}'s clothes to " + WEEKEND + ". Make him exhausted: shoulders drooping, one hand rubbing the back of "
+                             "his neck, eyes half closed, a tired crooked smile, full body from head to shoes.")
+EDITS_MH["weekend_bags"] = ("Change the {n}'s clothes to " + WEEKEND + ". He carries four bulging paper shopping bags full of groceries, two in "
+                            "each hand, arms pulled down by the weight, puffed cheeks, full body from head to shoes.")
+EDITS_MH["apron"] = ("Put a plain mustard-yellow kitchen apron with no letters over the {n}'s clothes and yellow rubber gloves on both hands, "
+                     "holding a feather duster in his right hand, a resigned funny smile, standing, full body from head to shoes.")
+EDITS["stretch"] = ("Make the {n} stretch both arms high above his head with fingers interlaced, eyes closed, a blissful relieved smile, "
+                    "standing, no briefcase, empty hands. Same clothes.")
 EDITS_BY_CHAR = {"mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID}
 KEEP = " Keep exactly the same character design, colours, proportions and glossy 3D animated style. Plain light grey background."
 

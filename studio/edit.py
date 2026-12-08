@@ -598,8 +598,29 @@ def thumbnail_vertical(spec, tl, body, out_jpg, font_path, ff, ch_color=None, ke
     im.convert("RGB").save(out_jpg, quality=92)
     return out_jpg
 
+# Channel tone: share of energy per band (dB) of the songs the user found clean (MC08 v2, MC09 v2). Each new song is
+# equalised toward it (MC11 v3 sounded muffled: +1.5 dB boxy 0.8-2.5 kHz, -1.5 dB presence, -3 dB air).
+TONE_BANDS = [(20, 120, 70), (120, 300, 190), (300, 800, 490), (800, 2500, 1400), (2500, 6000, 3900), (6000, 12000, 8500), (12000, 20000, 15000)]
+TONE_TARGET = [-3.6, -5.7, -7.3, -12.2, -16.3, -16.5, -24.7]
+
+def tone_match(wav, ff, max_db=4.0):
+    import numpy as np
+    r = subprocess.run([ff, "-v", "error", "-i", wav, "-f", "f32le", "-ac", "1", "-ar", "44100", "-"], capture_output=True).stdout
+    x = np.frombuffer(r, np.float32)
+    if len(x) < 44100 * 5: return ""
+    S = np.abs(np.fft.rfft(x * np.hanning(len(x)))) ** 2; f = np.fft.rfftfreq(len(x), 1 / 44100); tot = S.sum()
+    cur = [10 * np.log10(S[(f >= a) & (f < b)].sum() / tot + 1e-12) for a, b, _ in TONE_BANDS]
+    eq = []
+    for (a, b, c), t, v in zip(TONE_BANDS, TONE_TARGET, cur):
+        g = float(np.clip(0.8 * (t - v), -max_db, max_db))
+        if abs(g) >= 0.5: eq.append(f"equalizer=f={c}:t=o:w=1.3:g={g:.1f}")
+    log_ = ",".join(eq)
+    print("tone match:", " ".join(f"{c}Hz {0.8*(t-v):+.1f}" for (a, b, c), t, v in zip(TONE_BANDS, TONE_TARGET, cur)), flush=True)
+    return log_
+
 def finalize(video, wav, out_mp4, ff):
-    subprocess.run([ff, "-y", "-loglevel", "error", "-i", video, "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+    eq = tone_match(wav, ff)
+    subprocess.run([ff, "-y", "-loglevel", "error", "-i", video, "-i", wav, "-af", (eq + "," if eq else "") + "loudnorm=I=-14:TP=-1.5:LRA=11",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out_mp4],
                    check=True)
 

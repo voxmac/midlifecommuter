@@ -1,0 +1,34 @@
+{
+ "id": "CAST18",
+ "type": "cast",
+ "gpu": "T4",
+ "engine": "qwen_edit",
+ "chars": [
+  "mh",
+  "m"
+ ],
+ "pairs": [
+  [
+   "mh",
+   "weekend"
+  ],
+  [
+   "mh",
+   "weekend_tired"
+  ],
+  [
+   "mh",
+   "weekend_bags"
+  ],
+  [
+   "mh",
+   "apron"
+  ],
+  [
+   "m",
+   "stretch"
+  ]
+ ],
+ "per_item": 2,
+ "note": "MC11 / SH11 second chorus + Monday: M's weekend look (navy hoodie, grey cap, joggers) - relaxed, tired, carrying grocery bags; house-chore apron with gloves and feather duster; suit M stretching blissfully on Monday (replaces the big coffee already used in SH09)."
+}
