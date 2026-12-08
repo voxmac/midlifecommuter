@@ -8,7 +8,7 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": false,
- "keys_only": false,
+ "keys_only": true,
  "key_variants": 1,
  "thumb": {
   "text": [
@@ -30,7 +30,7 @@
   ],
   "made_for_kids": false
  },
- "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left). | Plates from Kaggle SH11-1206-2222 (queued ~45 h) looked at 2026-12-07: people removed, rooms continued (S3/S15 keep an empty bed where the bed cut-out was - fine). Animation on Kaggle T4. | SH11-1208-0038 review: S2 he got out of bed and walked off (Wan); S7 the girl bounced so fast she blurred and went half see-through, red flecks floated. Retake S2 (stays lying, 'the whole time') and S7 (claps in place, no bouncing) on Kaggle.",
+ "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left). | Plates from Kaggle SH11-1206-2222 (queued ~45 h) looked at 2026-12-07: people removed, rooms continued (S3/S15 keep an empty bed where the bed cut-out was - fine). Animation on Kaggle T4. | SH11-1208-0038 review: S2 he got out of bed and walked off (Wan); S7 the girl bounced so fast she blurred and went half see-through, red flecks floated. Retake S2 (stays lying, 'the whole time') and S7 (claps in place, no bouncing) on Kaggle. | 2026-12-08 user: reused scenes must be fresh (no same clothes/items/actions), swings popped in and out, sound muffled. S7, S10-S14, S17 redesigned with CAST18 looks (weekend hoodie+cap, apron) - no second chorus reuse, no coffee; swing sets far in the background (to be frozen after keys). Keys + plates in one Kaggle round.",
  "scenes": [
   {
    "lines": [
@@ -257,14 +257,22 @@
     6
    ],
    "_id": "S7",
-   "plate": "a sunny Korean apartment playground seen at eye level, a red swing set, a yellow slide, sand, green trees, no vehicles, no signs with letters",
-   "key_seed": 1107,
+   "plate": "a sunny Korean apartment playground seen at eye level, a small red swing set far away on the left side in the background, a big yellow slide on the right, sand, green trees, no vehicles, no signs with letters",
+   "motion": "the man in home clothes rolls his tired shoulders and shakes out his arms, the little girl stands in place beside him, claps her hands and smiles up at him",
+   "must": [
+    "playground"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1117,
    "cast": [
     {
      "char": "mh",
      "place": {
       "h": 0.56,
-      "cx": 0.3,
+      "cx": 0.62,
       "foot": 0.97
      }
     },
@@ -273,23 +281,12 @@
      "expr": "cheer",
      "place": {
       "h": 0.32,
-      "cx": 0.74,
+      "cx": 0.84,
       "foot": 0.95
      },
      "flip": true
     }
-   ],
-   "motion": "the man in home clothes rolls his tired shoulders and smiles, the little girl stands in place, claps her hands and smiles up at him",
-   "must": [
-    "playground",
-    "swing"
-   ],
-   "avoid": [
-    "Are there more than 2 people?",
-    "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH11_S7.png",
-   "plate_image": "plate_SH11_S7.png"
+   ]
   },
   {
    "lines": [
@@ -345,178 +342,175 @@
     9
    ],
    "_id": "S10",
-   "plate": "a calm bright Korean office on a Monday morning seen at eye level, rows of desks with computers, potted plants, sunlight from windows, no signs with letters",
-   "cast": [
-    {
-     "char": "junior",
-     "place": {
-      "h": 0.5,
-      "cx": 0.2,
-      "foot": 0.95
-     }
-    },
-    {
-     "char": "m",
-     "expr": "coffee",
-     "place": {
-      "h": 0.58,
-      "cx": 0.62,
-      "foot": 0.98
-     },
-     "flip": true
-    }
-   ],
-   "motion": "the man in a suit closes his eyes blissfully and lets out a long relaxed breath, the young coworker beside him tilts his head puzzled",
+   "plate": "a calm bright Korean office on a Monday morning seen at eye level, a tidy desk with a computer and a small green succulent, sunlight from tall windows, potted plants, no signs with letters",
+   "motion": "the man in a suit tilts his face up into the morning sunlight, closes his eyes with a blissful smile and breathes out slowly",
    "must": [
     "office"
    ],
    "avoid": [
-    "Are there more than 2 people?",
+    "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "key_SH11_S10.png",
-   "plate_image": "plate_SH11_S10.png"
+   "key_seed": 1120,
+   "cast": [
+    {
+     "char": "m",
+     "expr": "lookup",
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.98
+     }
+    }
+   ]
   },
   {
    "lines": [
     10
    ],
    "_id": "S11",
-   "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
-   "key_seed": 1105,
-   "key_image": "key_SH11_S5.png",
+   "plate": "a cozy Korean apartment living room on a Sunday morning seen at eye level, a white clothes drying rack full of colourful small laundry, a laundry basket on the floor, bright window light, a soft grey sofa in the back, no signs with letters",
+   "motion": "the man in the yellow apron dusts quickly from side to side with the feather duster, the boy beside him jumps and cheers",
+   "must": [
+    "living room",
+    "laundry"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "key_seed": 1121,
    "cast": [
+    {
+     "char": "mh",
+     "expr": "apron",
+     "place": {
+      "h": 0.56,
+      "cx": 0.42,
+      "foot": 0.97
+     }
+    },
     {
      "char": "son",
      "expr": "cheer",
      "place": {
       "h": 0.34,
-      "cx": 0.16,
-      "foot": 0.95
-     }
-    },
-    {
-     "char": "mh",
-     "expr": "surprised",
-     "place": {
-      "h": 0.56,
-      "cx": 0.52,
-      "foot": 0.97
-     }
-    },
-    {
-     "char": "daughter",
-     "expr": "cheer",
-     "place": {
-      "h": 0.32,
-      "cx": 0.86,
+      "cx": 0.82,
       "foot": 0.95
      },
      "flip": true
     }
-   ],
-   "motion": "the boy and the little girl jump and clap, the man in home clothes laughs helplessly and shakes his head",
-   "must": [
-    "supermarket"
-   ],
-   "avoid": [
-    "Are there more than 3 people?",
-    "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "plate_image": "plate_SH11_S11.png"
+   ]
   },
   {
    "lines": [
     11
    ],
    "_id": "S12",
-   "plate": "a bright Korean supermarket aisle seen at eye level, open shelves full of colourful boxes and snacks, a red shopping cart full of groceries standing in the aisle, clean floor, no glass, no refrigerator, no signs with letters",
-   "key_seed": 1106,
-   "key_image": "key_SH11_S6.png",
-   "char": "mh",
-   "expr": "walk",
-   "place": {
-    "h": 0.56,
-    "cx": 0.5,
-    "foot": 0.97
-   },
-   "camera": {
-    "move": "pan_right",
-    "amount": 0.08
-   },
-   "motion": "the man in home clothes jogs quickly on the spot, he stays in the same place in the picture, puffing his cheeks",
+   "plate": "an outdoor parking lot on a sunny Saturday afternoon seen at eye level, a white family car with its trunk open in the background, trees, a blue sky, no signs with letters, no license plate letters",
+   "motion": "the man in the navy hoodie and cap walks heavily on the spot with the heavy grocery bags, he stays in the same place in the picture, puffing his cheeks",
    "must": [
-    "supermarket"
+    "parking lot"
    ],
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "plate_image": "plate_SH11_S12.png"
+   "key_seed": 1122,
+   "char": "mh",
+   "expr": "weekend_bags",
+   "place": {
+    "h": 0.58,
+    "cx": 0.5,
+    "foot": 0.98
+   },
+   "camera": {
+    "move": "pan_right",
+    "amount": 0.08
+   }
   },
   {
    "lines": [
     12
    ],
    "_id": "S13",
-   "plate": "a sunny Korean apartment playground seen at eye level, a red swing set, a yellow slide, sand, green trees, no vehicles, no signs with letters",
-   "key_seed": 1107,
-   "key_image": "key_SH11_S7.png",
-   "cast": [
-    {
-     "char": "mh",
-     "place": {
-      "h": 0.56,
-      "cx": 0.3,
-      "foot": 0.97
-     }
-    },
-    {
-     "char": "daughter",
-     "expr": "cheer",
-     "place": {
-      "h": 0.32,
-      "cx": 0.74,
-      "foot": 0.95
-     },
-     "flip": true
-    }
-   ],
-   "motion": "the man in home clothes wipes his forehead and laughs tiredly, the little girl claps her hands and cheers",
+   "plate": "a Korean apartment playground at golden sunset seen at eye level, a small blue swing set far away on the right side in the background, a sandbox, a climbing dome on the left, orange evening sky, no vehicles, no signs with letters",
+   "motion": "the boy jumps and points for more, the man in the navy hoodie and cap rubs the back of his neck and laughs wearily",
    "must": [
-    "playground",
-    "swing"
+    "playground"
    ],
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "plate_image": "plate_SH11_S13.png"
+   "key_seed": 1123,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "place": {
+      "h": 0.34,
+      "cx": 0.2,
+      "foot": 0.95
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "weekend_tired",
+     "place": {
+      "h": 0.56,
+      "cx": 0.48,
+      "foot": 0.97
+     }
+    }
+   ]
   },
   {
    "lines": [
     13
    ],
    "_id": "S14",
-   "plate": "a cozy Korean apartment living room on a sunny afternoon seen at eye level, an empty soft grey sofa with fluffy cushions and a blanket, warm light, toys scattered on the floor, no signs with letters",
-   "key_seed": 1108,
-   "key_image": "key_SH11_S8.png",
-   "char": "mh",
-   "expr": "lookup",
-   "place": {
-    "h": 0.56,
-    "cx": 0.62,
-    "foot": 0.97
-   },
-   "motion": "the man in home clothes looks to the side with a longing face, his shoulders droop and he smiles weakly",
+   "plate": "a cozy Korean apartment living room on a Sunday afternoon seen at eye level, a big soft grey sofa covered with fluffy cushions and a blanket, a bowl of snacks on the low table, warm light, no signs with letters",
+   "motion": "the woman and the little girl laugh happily in front of the sofa, the man in the yellow apron sighs and slowly lowers the feather duster",
    "must": [
-    "living room"
+    "living room",
+    "sofa"
    ],
    "avoid": [
-    "Are there more than 1 people (one man)?",
+    "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "plate_image": "plate_SH11_S14.png"
+   "key_seed": 1124,
+   "cast": [
+    {
+     "char": "wife",
+     "expr": "laugh",
+     "place": {
+      "h": 0.5,
+      "cx": 0.22,
+      "foot": 0.93
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "place": {
+      "h": 0.3,
+      "cx": 0.45,
+      "foot": 0.93
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "apron",
+     "place": {
+      "h": 0.56,
+      "cx": 0.78,
+      "foot": 0.98
+     },
+     "flip": true
+    }
+   ]
   },
   {
    "lines": [
@@ -597,43 +591,37 @@
   {
    "lines": "outro",
    "_id": "S17",
-   "plate": "a cozy Korean apartment living room late at night seen at eye level, a soft grey sofa, a dim warm lamp, toys tidied in a basket, no signs with letters",
-   "key_image": "key_SH11_S16.png",
-   "cast": [
-    {
-     "char": "wife",
-     "expr": "laugh",
-     "place": {
-      "h": 0.5,
-      "cx": 0.25,
-      "foot": 0.95
-     }
-    },
-    {
-     "char": "mh",
-     "expr": "smile",
-     "place": {
-      "h": 0.56,
-      "cx": 0.62,
-      "foot": 0.97
-     },
-     "flip": true
-    }
-   ],
-   "motion": "the man in home clothes stretches with a contented smile, his wife pats his shoulder",
+   "plate": "a Korean apartment balcony at night seen at eye level, a railing with potted plants, warm string lights, city lights and a full moon in the distance, no signs with letters",
+   "motion": "the man in the navy hoodie and the woman smile at each other and look out at the city lights, a gentle night breeze moves their hair",
    "must": [
-    "living room"
+    "balcony"
    ],
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "plate_image": "plate_SH11_S17.png"
+   "key_seed": 1127,
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.5,
+      "cx": 0.3,
+      "foot": 0.95
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "weekend",
+     "place": {
+      "h": 0.56,
+      "cx": 0.64,
+      "foot": 0.97
+     },
+     "flip": true
+    }
+   ]
   }
  ],
- "make_plates": false,
- "retake": [
-  "S2",
-  "S7"
- ]
+ "make_plates": true
 }
