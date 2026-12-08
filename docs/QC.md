@@ -257,3 +257,13 @@ may move outside the characters' outline.
 - Window edges from the separated vocals' energy (prep -> vocals.wav), never from Whisper segment starts.
 - A window at the very start of the song needs the FULL lyric sheet: with only the line (0759) or two lines (0817) all 8
   takes were garbled ('아 아 아', English). With the full sheet (0844) 3 of 4 takes sang the line right.
+
+## User rules 2026-12-08 (SH11 review)
+- Sound: MC11 sounded muffled next to earlier songs. Measured: +1.5 dB boxy 0.8-2.5 kHz, -1.5 dB presence, -3 dB air vs
+  MC08/MC09. edit.finalize now tone-matches every song to the channel's clean mixes (TONE_TARGET, +/-4 dB per band) before
+  loudnorm.
+- Never repeat: a reused place in a second chorus must get new clothes, items, actions and composition; never bring back
+  an item that defined an earlier Short (SH09's big coffee showed up again in SH11). Make new cast looks (CAST18 weekend
+  outfit, apron) instead of re-animating the same keyframe.
+- Swings: Wan swings the chains/seats; bg_lock keeps the plate, so seat pieces near the characters popped in and out
+  ("겹치거나 사라지는", red flecks). Keep the swing set away from the characters and freeze it (freeze_zones).
