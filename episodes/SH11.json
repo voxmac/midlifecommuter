@@ -406,16 +406,10 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S7",
-  "S10",
-  "S11",
-  "S12",
-  "S13",
-  "S14",
-  "S17"
+  "S12"
  ],
- "keys_only": false,
- "make_plates": false,
+ "keys_only": true,
+ "make_plates": true,
  "key_variants": 1,
  "upload": {
   "title": "토요일엔 늦잠 자야지… 했는데 아침 7시 | 주말 아빠 공감송 #shorts",
@@ -920,21 +914,26 @@
     45.5,
     49.5
    ],
-   "plate": "an outdoor parking lot on a sunny Saturday afternoon seen at eye level, a white family car with its trunk open in the background, trees, a blue sky, no signs with letters, no license plate letters, in present-day South Korea",
+   "plate": "an outdoor parking lot on a sunny Saturday afternoon seen at eye level, a white family car with its trunk open in the background, four bulging brown paper shopping bags full of vegetables on the ground beside the car, trees, a blue sky, no signs with letters, no license plate letters, in present-day South Korea",
    "camera": {
     "move": "pan_right",
     "amount": 0.08
    },
-   "motion": "the man in the navy hoodie and cap walks heavily on the spot with the heavy grocery bags, he stays in the same place in the picture, puffing his cheeks",
+   "motion": "the man in the navy hoodie and cap walks briskly on the spot, he stays in the same place in the picture, wipes his forehead with his sleeve and puffs out his cheeks",
    "frames": 69,
-   "char": "mh",
-   "expr": "weekend_bags",
-   "place": {
-    "h": 0.58,
-    "cx": 0.5,
-    "foot": 0.98,
-    "shadow": 0.45
-   },
+   "cast": [
+    {
+     "char": "mh",
+     "expr": "weekend",
+     "flip": false,
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
    "must": [
     "parking lot"
    ],
@@ -942,9 +941,7 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1122,
-   "key_image": "key_SH11_S12.png",
-   "plate_image": "plate_SH11_S12.png"
+   "key_seed": 1122
   },
   {
    "id": "S13",

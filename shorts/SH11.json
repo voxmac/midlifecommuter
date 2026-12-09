@@ -8,7 +8,7 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": false,
- "keys_only": false,
+ "keys_only": true,
  "key_variants": 1,
  "thumb": {
   "text": [
@@ -30,7 +30,7 @@
   ],
   "made_for_kids": false
  },
- "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left). | Plates from Kaggle SH11-1206-2222 (queued ~45 h) looked at 2026-12-07: people removed, rooms continued (S3/S15 keep an empty bed where the bed cut-out was - fine). Animation on Kaggle T4. | SH11-1208-0038 review: S2 he got out of bed and walked off (Wan); S7 the girl bounced so fast she blurred and went half see-through, red flecks floated. Retake S2 (stays lying, 'the whole time') and S7 (claps in place, no bouncing) on Kaggle. | 2026-12-08 user: reused scenes must be fresh (no same clothes/items/actions), swings popped in and out, sound muffled. S7, S10-S14, S17 redesigned with CAST18 looks (weekend hoodie+cap, apron) - no second chorus reuse, no coffee; swing sets far in the background (to be frozen after keys). Keys + plates in one Kaggle round. | Keys/plates SH11-1208-1920 picked 2026-12-09 (S10 main has no wall clock; S13 v1 keeps the swings at the far edge); freeze_zones on the swing sets (S7 right + left frames, S13 right) kept clear of the characters.",
+ "note": "S11-S14 (chorus 2) reuse the keyframes of S5-S8 with new motions - key_image set to a placeholder for the keys run, replaced after picking. S17 outro reuses S16's keyframe. | Keys picked 2026-12-03 from SH11-1203-0954 (T4, ~60 min). Next: plates (keys_only + make_plates) and animation on Kaggle after the Saturday reset (Modal credit ~$1 left). | Plates from Kaggle SH11-1206-2222 (queued ~45 h) looked at 2026-12-07: people removed, rooms continued (S3/S15 keep an empty bed where the bed cut-out was - fine). Animation on Kaggle T4. | SH11-1208-0038 review: S2 he got out of bed and walked off (Wan); S7 the girl bounced so fast she blurred and went half see-through, red flecks floated. Retake S2 (stays lying, 'the whole time') and S7 (claps in place, no bouncing) on Kaggle. | 2026-12-08 user: reused scenes must be fresh (no same clothes/items/actions), swings popped in and out, sound muffled. S7, S10-S14, S17 redesigned with CAST18 looks (weekend hoodie+cap, apron) - no second chorus reuse, no coffee; swing sets far in the background (to be frozen after keys). Keys + plates in one Kaggle round. | Keys/plates SH11-1208-1920 picked 2026-12-09 (S10 main has no wall clock; S13 v1 keeps the swings at the far edge); freeze_zones on the swing sets (S7 right + left frames, S13 right) kept clear of the characters. | 2026-12-09 user: S12 man looked like a different (fat) man - the weekend_bags edit made him chubby in both takes; S12 redrawn with the slim weekend look, bags in the scene. bg_lock v6 (SAM 2) relocks every shot on CPU.",
  "scenes": [
   {
    "lines": [
@@ -427,8 +427,8 @@
     11
    ],
    "_id": "S12",
-   "plate": "an outdoor parking lot on a sunny Saturday afternoon seen at eye level, a white family car with its trunk open in the background, trees, a blue sky, no signs with letters, no license plate letters",
-   "motion": "the man in the navy hoodie and cap walks heavily on the spot with the heavy grocery bags, he stays in the same place in the picture, puffing his cheeks",
+   "plate": "an outdoor parking lot on a sunny Saturday afternoon seen at eye level, a white family car with its trunk open in the background, four bulging brown paper shopping bags full of vegetables on the ground beside the car, trees, a blue sky, no signs with letters, no license plate letters",
+   "motion": "the man in the navy hoodie and cap walks briskly on the spot, he stays in the same place in the picture, wipes his forehead with his sleeve and puffs out his cheeks",
    "must": [
     "parking lot"
    ],
@@ -437,19 +437,21 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_seed": 1122,
-   "char": "mh",
-   "expr": "weekend_bags",
-   "place": {
-    "h": 0.58,
-    "cx": 0.5,
-    "foot": 0.98
-   },
    "camera": {
     "move": "pan_right",
     "amount": 0.08
    },
-   "key_image": "key_SH11_S12.png",
-   "plate_image": "plate_SH11_S12.png"
+   "cast": [
+    {
+     "char": "mh",
+     "expr": "weekend",
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.98
+     }
+    }
+   ]
   },
   {
    "lines": [
@@ -659,14 +661,8 @@
    "plate_image": "plate_SH11_S17.png"
   }
  ],
- "make_plates": false,
+ "make_plates": true,
  "retake": [
-  "S7",
-  "S10",
-  "S11",
-  "S12",
-  "S13",
-  "S14",
-  "S17"
+  "S12"
  ]
 }

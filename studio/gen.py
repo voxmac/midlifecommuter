@@ -439,6 +439,8 @@ with torch.inference_mode(), torch.autocast(dev, dtype=torch.bfloat16, enabled=d
 np.save(out, (res * 255).astype(np.uint8))
 '''
 
+SAM_USED = {}
+
 def sam_track(frames, seed):
     """Soft per-frame masks of the keyframe's characters from SAM 2, or None when it cannot run here."""
     try:
@@ -536,10 +538,10 @@ def bg_lock(shot, key_png, video):
         sm = sam_track(frames, seed) if shot.get("tracker", "sam2") == "sam2" else None
         if sm is not None:
             # SAM 2 follows each character as one object (v6, SH11): its soft mask is the matte; nothing else is joined in
-            trk = (sm > 127).astype(np.uint8) * 255; alpha = sm; held = None
+            trk = (sm > 127).astype(np.uint8) * 255; alpha = sm; held = None; SAM_USED["on"] = True
             log("bg lock: tracking with SAM 2")
         else:
-            trk = track_members(frames, seed); alpha = TRACK_ALPHA.get("last"); held = TRACK_ALPHA.get("held")
+            trk = track_members(frames, seed); alpha = TRACK_ALPHA.get("last"); held = TRACK_ALPHA.get("held"); SAM_USED["on"] = False
             log("bg lock: tracking", "ok" if trk is not None else "failed - fixed mask")
     # where the characters were in the keyframe must also come from the video (the keyframe has them there: a ghost)
     base = np.array(members_mask(shot, 0.01, soft=False).resize((w, h), Image.NEAREST)) > 127
@@ -618,7 +620,10 @@ def bg_lock(shot, key_png, video):
                     a = np.maximum(a, np.where(hm, np.maximum(held[i].astype(np.float32) / 255, 0.85), 0))
             a = np.clip((a - 0.22) / 0.6, 0, 1)
             m = np.maximum.reduce([up((a * 255).astype(np.uint8)).astype(np.float32) / 255, zonesH, baseH])
-            m[frzH] = 0   # a freeze zone always shows the keyframe (a clock face, a swing set)
+            if held is not None or alpha is None or not SAM_USED.get("on"):
+                m[frzH] = 0   # a freeze zone always shows the keyframe (a clock face, a swing set) - with the old cut-out tracker
+            # (with SAM 2 the matte is only the character: the plate is static everywhere else already, and a freeze zone
+            # cut through an ear that moved into it, SH11 S7)
         m = m[..., None]; wbg = 1 - m
         # follow the model's slow colour/light drift so the seam does not show
         shift = np.clip(((fH - plateH) * wbg).sum((0, 1)) / max(1.0, float(wbg.sum())), -12, 12)
