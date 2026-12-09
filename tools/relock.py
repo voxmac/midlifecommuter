@@ -29,10 +29,13 @@ for s in ep["shots"]:
     key = f"/tmp/rl/{ep_id}_{s['id']}.png"   # per episode: a stale SH09 S9 plate was once laid under SH10 S9
     if os.path.exists(key.replace(".png", "_clean.png")): os.remove(key.replace(".png", "_clean.png"))
     shutil.copy(f"assets/{s['key_image']}", key)
-    base = open(key, "rb").read() + json.dumps(g["shot_members"](s), sort_keys=True).encode()
-    for tag in (hashlib.md5(base + b"v2").hexdigest()[:16], hashlib.md5(base).hexdigest()[:16]):   # v2 plates, then older ones
-        if os.path.exists(f"vol/plates/{tag}.png"): shutil.copy(f"vol/plates/{tag}.png", key.replace(".png", "_clean.png")); break
-    else: print(s["id"], "no cached clean plate"); continue   # never let bg_lock invent one here
+    if s.get("plate_image"):   # an approved plate travels with the keyframe
+        shutil.copy(f"assets/{s['plate_image']}", key.replace(".png", "_clean.png"))
+    else:
+        base = open(key, "rb").read() + json.dumps(g["shot_members"](s), sort_keys=True).encode()
+        for tag in (hashlib.md5(base + b"v2").hexdigest()[:16], hashlib.md5(base).hexdigest()[:16]):   # v2 plates, then older ones
+            if os.path.exists(f"vol/plates/{tag}.png"): shutil.copy(f"vol/plates/{tag}.png", key.replace(".png", "_clean.png")); break
+        else: print(s["id"], "no cached clean plate"); continue   # never let bg_lock invent one here
     new = f"/tmp/rl/{s['id']}.mp4"; shutil.copy(raw, new)
     g["bg_lock"](s, key, new)
     os.replace(new, f"relock/{ep_id}_{s['id']}.mp4")
