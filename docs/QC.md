@@ -267,3 +267,19 @@ may move outside the characters' outline.
   outfit, apron) instead of re-animating the same keyframe.
 - Swings: Wan swings the chains/seats; bg_lock keeps the plate, so seat pieces near the characters popped in and out
   ("겹치거나 사라지는", red flecks). Keep the swing set away from the characters and freeze it (freeze_zones).
+
+## bg_lock v6: SAM 2 video segmentation (user 2026-12-09: "the outline of every moving character is still blurred")
+Causes found by zooming SH11 at full size:
+1. The cut-out model (rembg) joins things touching a person - a slide, a sofa arm, a shelf - into one shape; the old tracker
+   kept every shape touching the character, so that background came from the video: soft, drifting, with a hard seam
+   where it met the plate or a freeze zone.
+2. The masks were united with the neighbouring frames: the video showed where an arm had been a frame earlier.
+3. Compositing ran at the video's 480x832 with 4x-downscaled masks: soft background everywhere, stair-step edges.
+4. A thin "flow + cut-out band" tracker (tried) lost fast arms entirely; a "differs from the plate" gate punched holes where
+   skin matched a yellow slide.
+Fix: SAM 2 (facebook/sam2.1-hiera-small) follows each character from the keyframe silhouette as its own object; its soft
+mask is the matte (rim < 22% pulled in). No neighbour union. Composite at the keyframe's 768x1344 (background exactly as
+approved, characters upscaled). Freeze zones only apply with the old tracker (with SAM 2 the plate is already static and a
+freeze zone cut an ear). Old rembg tracker stays as the fallback. Relock (free CPU) runs SAM 2 at ~3-10 min a shot.
+Also: a cast edit with "puffed cheeks / pulled down by the weight" made M chubby in both takes (SH11 S12) - describe the
+action, not effort words that change the body.
