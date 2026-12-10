@@ -664,5 +664,6 @@
  "make_plates": true,
  "retake": [
   "S12"
- ]
+ ],
+ "kaggle_accel": "NvidiaTeslaP100"
 }

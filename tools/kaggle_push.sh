@@ -44,6 +44,6 @@ if python -c "import json,sys;s=json.load(open('$f'));sys.exit(0 if s.get('shots
   fi
 fi
 d=$(KERNEL_PREFIX=midlife KERNEL_DATASET=midlife-assets python tools/build_kernel.py $f $U $SHOTS) || exit 1
-out=$(kaggle kernels push -p "$d" --accelerator NvidiaTeslaT4 2>&1); echo "$out"
+out=$(kaggle kernels push -p "$d" --accelerator "$(python -c "import json;print(json.load(open('$f')).get('kaggle_accel','NvidiaTeslaT4'))")" 2>&1); echo "$out"
 echo "$out" | grep -qi "successfully pushed" || { echo "::warning::Kaggle did not take $e (quota or busy) -> Modal"; exit 1; }
 mkdir -p state/pending && date -u +%FT%TZ > state/pending/$e
