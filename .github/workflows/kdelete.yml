@@ -1,0 +1,22 @@
+name: kdelete
+# Delete a Kaggle notebook stuck in the queue (each queued version holds one of the 2 batch GPU sessions:
+# SH11 2026-12-11 "Maximum batch GPU session count of 2 reached" with two queued versions of midlife-sh11 -> nothing could start).
+on:
+  workflow_dispatch:
+    inputs: {slug: {description: "kernel name, e.g. midlife-sh11", required: true}}
+permissions: {contents: read}
+jobs:
+  del:
+    runs-on: ubuntu-latest
+    env: {KAGGLE_USERNAME: "${{ secrets.KAGGLE_USERNAME }}", KAGGLE_KEY: "${{ secrets.KAGGLE_KEY }}"}
+    steps:
+      - run: |
+          pip install -q kaggle six
+          mkdir -p ~/.kaggle
+          if echo "$KAGGLE_KEY" | grep -Eq '^[0-9a-f]{32}$'; then printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
+          else printf '%s' "$KAGGLE_KEY" > ~/.kaggle/access_token; export KAGGLE_API_TOKEN=$KAGGLE_KEY; fi
+          chmod 600 ~/.kaggle/*
+          k="$KAGGLE_USERNAME/${{ github.event.inputs.slug }}"
+          echo "before: $(kaggle kernels status $k 2>&1 | sed "s/$KAGGLE_USERNAME/USER/g")"
+          kaggle kernels delete -y $k 2>&1 | sed "s/$KAGGLE_USERNAME/USER/g"
+          sleep 20; echo "after: $(kaggle kernels status $k 2>&1 | sed "s/$KAGGLE_USERNAME/USER/g")"

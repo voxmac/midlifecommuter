@@ -65,6 +65,10 @@ jobs:
             [ -f songs/$e.json ] && grep -q '"pick"' songs/$e.json && continue
             if [ "$(python tools/route.py $f)" = kaggle ] && bash tools/kaggle_push.sh $e $f; then
               gh issue create --title "Running: $e" --body "On Kaggle (free T4, slower). Results arrive by themselves (checked every 20 minutes)." > /dev/null
+            elif [ -f state/no_modal ] && [ "${{ github.event.inputs.runner }}" != modal ]; then
+              # budget: a Kaggle refusal never falls through to Modal (SH11 2026-12-11 spent Modal credit this way)
+              echo "::warning::Kaggle refused $e and state/no_modal is set -> not sent to Modal"
+              gh issue create --title "Kaggle refused: $e" --body "Kaggle did not take the job; Modal is off (state/no_modal). Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null
             else rest="$rest $e"; fi
           done
           echo "rest=$rest" >> $GITHUB_OUTPUT
