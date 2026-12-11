@@ -283,3 +283,11 @@ approved, characters upscaled). Freeze zones only apply with the old tracker (wi
 freeze zone cut an ear). Old rembg tracker stays as the fallback. Relock (free CPU) runs SAM 2 at ~3-10 min a shot.
 Also: a cast edit with "puffed cheeks / pulled down by the weight" made M chubby in both takes (SH11 S12) - describe the
 action, not effort words that change the body.
+
+## Kaggle queue stuck 2 days (SH11 S12, 2026-12-11)
+- Cause: "Maximum batch GPU session count of 2 reached". Each queued version of a notebook holds one of the 2 batch GPU sessions;
+  re-pushing midlife-sh11 (T4 v7, then P100 v8) left two queued versions, so nothing could ever start even with quota left.
+- Fix: `kdelete.yml` deletes a stuck notebook; `kaggle_suffix` in the plan pushes under a new name (state/slug/<id> tells collect).
+  Never re-push a queued notebook: delete it first, then push under a new name.
+- produce.yml fell through to Modal when Kaggle refused the push, even with state/no_modal (about 10 min of T4 spent and lost).
+  Now a refusal opens a "Kaggle refused" issue and Modal is never used unless runner=modal is asked for.
