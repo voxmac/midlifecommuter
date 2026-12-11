@@ -426,7 +426,8 @@
   "made_for_kids": false
  },
  "gpu": "T4",
- "kaggle_accel": "NvidiaTeslaP100",
+ "kaggle_accel": "NvidiaTeslaT4",
+ "kaggle_suffix": "-r2",
  "shots": [
   {
    "id": "S1",

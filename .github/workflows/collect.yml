@@ -57,7 +57,7 @@ jobs:
           [ -z "$list" ] && break
           [ $(( $(date +%s) - T0 )) -gt 19800 ] && break
           for e in $list; do
-            slug="$U/midlife-$(echo $e | tr 'A-Z' 'a-z')"
+            slug="$U/$(cat state/slug/$e 2>/dev/null || echo midlife-$(echo $e | tr 'A-Z' 'a-z'))"
             st=$(kaggle kernels status $slug 2>/dev/null | grep -o 'has status "[^"]*"' | tr 'A-Z' 'a-z')
             echo "$e: ${st:-unknown}"
             age=$(( ($(date +%s) - $(date -d "$(cat state/pending/$e)" +%s)) / 60 ))

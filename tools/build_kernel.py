@@ -25,8 +25,8 @@ def main():
     d = os.path.join(ROOT, "build", ep); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "kernel.py"), "w", encoding="utf-8").write(build_source(spec))
     meta = {
-        "id": f"{user}/{PREFIX}-{ep.lower()}",
-        "title": f"{PREFIX}-{ep.lower()}",
+        "id": f"{user}/{PREFIX}-{ep.lower()}{spec.get('kaggle_suffix','')}",
+        "title": f"{PREFIX}-{ep.lower()}{spec.get('kaggle_suffix','')}",
         "code_file": "kernel.py",
         "language": "python",
         "kernel_type": "script",

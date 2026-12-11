@@ -47,3 +47,6 @@ d=$(KERNEL_PREFIX=midlife KERNEL_DATASET=midlife-assets python tools/build_kerne
 out=$(kaggle kernels push -p "$d" --accelerator "$(python -c "import json;print(json.load(open('$f')).get('kaggle_accel','NvidiaTeslaT4'))")" 2>&1); echo "$out"
 echo "$out" | grep -qi "successfully pushed" || { echo "::warning::Kaggle did not take $e (quota or busy) -> Modal"; exit 1; }
 mkdir -p state/pending && date -u +%FT%TZ > state/pending/$e
+# a kernel stuck in the queue can be left behind under a new name (kaggle_suffix): collect reads the slug from here
+sfx=$(python -c "import json;print(json.load(open('$f')).get('kaggle_suffix',''))"); mkdir -p state/slug
+if [ -n "$sfx" ]; then echo "midlife-$(echo $e | tr 'A-Z' 'a-z')$sfx" > state/slug/$e; else rm -f state/slug/$e; fi
