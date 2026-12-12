@@ -665,6 +665,6 @@
  "retake": [
   "S12"
  ],
- "kaggle_accel": "NvidiaTeslaP100",
- "kaggle_suffix": "-r4"
+ "kaggle_accel": "NvidiaTeslaT4",
+ "kaggle_suffix": "-r5"
 }
