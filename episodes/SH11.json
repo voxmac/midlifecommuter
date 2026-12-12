@@ -427,7 +427,7 @@
  },
  "gpu": "T4",
  "kaggle_accel": "NvidiaTeslaP100",
- "kaggle_suffix": "-r3",
+ "kaggle_suffix": "-r4",
  "shots": [
   {
    "id": "S1",
