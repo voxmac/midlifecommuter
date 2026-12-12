@@ -57,8 +57,13 @@ jobs:
           [ -z "$list" ] && break
           [ $(( $(date +%s) - T0 )) -gt 19800 ] && break
           for e in $list; do
-            slug="$U/$(cat state/slug/$e 2>/dev/null || echo midlife-$(echo $e | tr 'A-Z' 'a-z'))"
-            st=$(kaggle kernels status $slug 2>/dev/null | grep -o 'has status "[^"]*"' | tr 'A-Z' 'a-z')
+            # state/slug/<id> may list several notebooks racing for a GPU (one per line): follow the first that left the queue
+            slug=""; st=""
+            for n in $(cat state/slug/$e 2>/dev/null || echo midlife-$(echo $e | tr 'A-Z' 'a-z')); do
+              s2=$(kaggle kernels status $U/$n 2>/dev/null | grep -o 'has status "[^"]*"' | tr 'A-Z' 'a-z')
+              [ -z "$slug" ] && { slug="$U/$n"; st="$s2"; }
+              if [ -n "$s2" ] && ! echo "$s2" | grep -q queued; then slug="$U/$n"; st="$s2"; break; fi
+            done
             echo "$e: ${st:-unknown}"
             age=$(( ($(date +%s) - $(date -d "$(cat state/pending/$e)" +%s)) / 60 ))
             if [ ! -f state/no_modal ] && echo "$st" | grep -q queued && [ $age -gt 40 ] && { [ -f songs/$e.json ] || [ -f cast/$e.json ]; }; then
