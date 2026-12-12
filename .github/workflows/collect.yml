@@ -61,6 +61,8 @@ jobs:
             slug=""; st=""
             for n in $(cat state/slug/$e 2>/dev/null || echo midlife-$(echo $e | tr 'A-Z' 'a-z')); do
               s2=$(kaggle kernels status $U/$n 2>/dev/null | grep -o 'has status "[^"]*"' | tr 'A-Z' 'a-z')
+              # a racer that was cancelled or failed is skipped while another is still listed
+              if echo "$s2" | grep -qE "cancel|error" && [ $(wc -l < state/slug/$e 2>/dev/null || echo 1) -gt 1 ]; then continue; fi
               [ -z "$slug" ] && { slug="$U/$n"; st="$s2"; }
               if [ -n "$s2" ] && ! echo "$s2" | grep -q queued; then slug="$U/$n"; st="$s2"; break; fi
             done
