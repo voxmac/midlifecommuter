@@ -4,7 +4,7 @@ name: lrun
 on:
   workflow_dispatch:
     inputs: {id: {description: "Job id, e.g. SH11 (SETUP = install tools on a CPU machine)", required: true}}
-permissions: {contents: write, issues: write}
+permissions: {contents: write, issues: write, actions: write}   # actions: publish.sh starts asrcheck for songs
 concurrency: {group: lightning, cancel-in-progress: false}   # one Studio: one job at a time
 jobs:
   run:
