@@ -278,7 +278,9 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "none"
+ ],
  "keys_only": false,
  "make_plates": false,
  "key_variants": 1,
@@ -301,7 +303,7 @@
  "gpu": "T4",
  "kaggle_accel": "NvidiaTeslaT4",
  "kaggle_suffix": "",
- "lightning_gpu": "L40S",
+ "lightning_gpu": "T4",
  "lightning_interruptible": true,
  "shots": [
   {
@@ -357,7 +359,7 @@
     2.9,
     5.19
    ],
-   "plate": "close view of a snowy winter night street beside a warm orange-lit street food tent, soft bokeh lights, light snow falling, no glass, no signs with letters, in present-day South Korea",
+   "plate": "close view of a snowy winter night street beside a warm orange-lit street food tent, soft bokeh lights, light snow falling, no glass, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04

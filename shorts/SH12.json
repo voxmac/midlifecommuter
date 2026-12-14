@@ -5,7 +5,7 @@
  "pick": 1,
  "seconds": 76.0,
  "gpu": "T4",
- "lightning_gpu": "L40S",
+ "lightning_gpu": "T4",
  "lightning_interruptible": true,
  "lead": "m",
  "outro_sec": 4.5,
@@ -552,5 +552,8 @@
    "key_image": "key_SH12_S16.png",
    "plate_image": "plate_SH12_S16.png"
   }
+ ],
+ "retake": [
+  "none"
  ]
 }
