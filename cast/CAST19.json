@@ -1,0 +1,25 @@
+{
+ "id": "CAST19",
+ "type": "cast",
+ "gpu": "T4",
+ "engine": "qwen_edit",
+ "chars": [
+  "m"
+ ],
+ "pairs": [
+  [
+   "m",
+   "coat"
+  ],
+  [
+   "m",
+   "coat_hug"
+  ],
+  [
+   "m",
+   "coat_bags"
+  ]
+ ],
+ "per_item": 3,
+ "note": "MC12 / SH12 「식지 마라 붕어빵」: winter commute look for M - charcoal overcoat + red knitted scarf (new: never used before); hugging his chest to keep the bread warm inside the coat; holding three small paper snack bags."
+}

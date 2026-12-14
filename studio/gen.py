@@ -827,6 +827,14 @@ EDITS = {
     "seated": "Make the {n} sit down with the briefcase on his lap and both hands resting on it, as if on a bench, tired gentle face.",
     "back": "Show the {n} from behind, walking away from the camera, briefcase in his right hand, same clothes.",
     "wallet": "Make the {n} look down sadly at an open wallet held in both hands, the briefcase standing at his feet.",
+    # MC12 / SH12 winter commute (fresh look: no suit-only scenes this time, a winter overcoat and scarf)
+    "coat": "Dress the {n} for a cold winter night: a long dark charcoal wool overcoat buttoned up over his suit and a thick knitted "
+            "red scarf around his neck, both hands empty and relaxed at his sides, no briefcase, a calm tired face.",
+    "coat_hug": "Dress the {n} in a long dark charcoal wool overcoat buttoned up over his suit and a thick knitted red scarf; he hugs his "
+                "own chest with both arms folded over the front of the coat as if keeping something warm inside it, a small warm "
+                "secret smile, no briefcase, nothing in his hands.",
+    "coat_bags": "Dress the {n} in a long dark charcoal wool overcoat and a thick knitted red scarf; he holds three small white paper "
+                 "snack bags together in both hands in front of his chest and looks down at them with a happy little smile, no briefcase.",
 }
 # M after leaving the company (songs 2+ of the second-life arc): his own face and hair, everyday clothes, no badge or briefcase
 EDITS["office"] = ("Change only her clothes to neat office wear: a light beige blazer over a white blouse, black slacks, low black heels, "
