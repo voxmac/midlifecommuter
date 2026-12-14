@@ -8,8 +8,8 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": false,
- "keys_only": true,
- "key_variants": 3,
+ "keys_only": false,
+ "key_variants": 1,
  "thumb": {
   "text": [
    "주말 아빠는",
@@ -451,7 +451,9 @@
       "foot": 0.98
      }
     }
-   ]
+   ],
+   "key_image": "key_SH11_S12.png",
+   "plate_image": "plate_SH11_S12.png"
   },
   {
    "lines": [
@@ -661,7 +663,7 @@
    "plate_image": "plate_SH11_S17.png"
   }
  ],
- "make_plates": true,
+ "make_plates": false,
  "retake": [
   "S12"
  ],
