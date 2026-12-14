@@ -37,19 +37,6 @@ jobs:
               st = Studio.create("gh-runner", teamspace=ts); print("created gh-runner")
           print("studio:", st.name, st.status)
           st.start(Machine.CPU); print("studio started:", st.status)
-          print("studio run:", st.run("python -c 'print(42)'; nproc; df -h /teamspace 2>/dev/null | tail -1; ls ~"))
+          print("studio run:", st.run("whoami; pwd; sudo -n true && echo SUDO_OK; python -V; python -c 'import torch;print(torch.__version__)' 2>&1 | tail -1; which ffmpeg; df -h ~ | tail -1; free -g | head -2; nproc"))
           st.stop(); print("studio stopped:", st.status)
-          try:
-              j = Job.run(name="midlife-check", command="python -c 'print(42)'", machine=Machine.CPU, teamspace=ts, studio=st)
-              j.wait(); print("job status:", j.status)
-              for a in ("message","server_error","stop_reason","stop_detail","waiting_reason","total_cost","machine"):
-                  try: print("job", a+":", getattr(j, a))
-                  except Exception as e: print("job", a, "?", repr(e)[:100])
-              try: print("job logs:", str(j.logs)[-1500:])
-              except Exception as e: print("job logs failed:", repr(e)[:200])
-          except Exception as e:
-              print("job failed:", repr(e)[:400])
-              st.start(Machine.CPU); print("studio started:", st.status)
-              print("studio run:", st.run("python -c 'print(42)'; nproc"))
-              st.stop(); print("studio stopped")
           P
