@@ -4,7 +4,7 @@ The free plan has no custom images and the service account can't run jobs in som
 so the service account owns a Studio ("gh-runner"), starts it on a GPU, runs the same kernel.py there, and stops it.
 Needs LIGHTNING_API_KEY (service-account key, lit_sa_...). Teamspace: general.
 """
-import json, os, shutil, subprocess, sys, time, glob
+import json, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -29,15 +29,20 @@ def main():
     ts = Teamspace("general")
     st = next((s for s in ts.studios if s.name == "gh-runner"), None) or Studio.create("gh-runner", teamspace=ts)
 
-    # job folder: kernel, scripts, assets, earlier shots (retakes render only the retaken scenes)
-    stage = "/tmp/ljob"; shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
-    if not setup_only: open(f"{stage}/kernel.py", "w", encoding="utf-8").write(build_source(spec))
-    for f in ("lightning_setup.sh", "lightning_run.sh"):
-        shutil.copy(os.path.join(ROOT, "tools", f), stage)
-    if not setup_only: shutil.copytree(os.path.join(ROOT, "assets"), f"{stage}/assets")
-    if spec.get("shots") and spec.get("retake") and os.path.isdir("/tmp/shots"):
-        shutil.copytree("/tmp/shots", f"{stage}/shots")
-        log("earlier shots:", len(os.listdir(f"{stage}/shots")))
+    # The service account can't upload files to the Studio: the Studio fetches the public repo at this commit itself,
+    # builds kernel.py there, and takes earlier shots (retakes) from a release asset the workflow uploaded.
+    sha = subprocess.run("git rev-parse HEAD", shell=True, capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    repo = os.environ.get("REPO", "voxmac/midlifecommuter")
+    rel = os.path.relpath(os.path.abspath(spec_path), ROOT) if not setup_only else ""
+    shots_url = os.environ.get("SHOTS_URL", "")
+    fetch = (f"rm -rf {H}/job && mkdir -p {H}/job && cd {H}/job && git init -q repo && cd repo && "
+             f"git fetch -q --depth 1 https://github.com/{repo} {sha} && git checkout -q FETCH_HEAD && "
+             f"cp tools/lightning_setup.sh tools/lightning_run.sh .. && ln -s {H}/job/repo/assets {H}/job/assets")
+    if not setup_only:
+        fetch += (f" && python3 -c \"import json,sys;sys.path.insert(0,'tools');from build_kernel import build_source;"
+                  f"open('{H}/job/kernel.py','w').write(build_source(json.load(open('{rel}'))))\"")
+    if shots_url:
+        fetch += f" && mkdir -p {H}/job/shots && curl -sL {shots_url} -o /tmp/s.tgz && tar xzf /tmp/s.tgz -C {H}/job/shots"
 
     t0 = time.time()
     log(f"starting Studio on {gpu} (interruptible={interruptible})")
@@ -50,9 +55,9 @@ def main():
         st.start(MACHINES.get(gpu, gpu), interruptible=False)
     t_run = time.time()
     try:
-        st.run(f"rm -rf {H}/job && mkdir -p {H}/job")
-        st.upload_folder(stage, f"{H}/job", progress_bar=False)
-        log("uploaded; launching")
+        outp, rc = st.run_with_exit_code(fetch)
+        if rc != 0: raise RuntimeError("fetch failed: " + outp[-1500:])
+        log("job fetched in the Studio:", st.run(f"ls {H}/job; ls {H}/job/shots 2>/dev/null | wc -l").replace(chr(10), " "))
         script = (f"echo running > status; bash lightning_setup.sh > setup.log 2>&1 && echo done > status || echo failed > status"
                   if setup_only else "bash lightning_run.sh")
         st.run_and_detach(f"cd {H}/job && nohup setsid bash -c '{script}' > {H}/job/outer.log 2>&1 &", timeout=5)

@@ -23,7 +23,7 @@ jobs:
       - name: Run on Lightning
         run: |
           e=${{ github.event.inputs.id }}
-          if [ "$e" = SETUP ]; then pip install -q lightning-sdk; python tools/lightning_job.py SETUP out/SETUP; tail -5 out/SETUP/setup.log; exit 0; fi
+          if [ "$e" = SETUP ]; then pip install -q lightning-sdk; python tools/lightning_job.py SETUP out/SETUP; tail -5 out/SETUP/setup.log || echo "no setup.log downloaded"; exit 0; fi
           f=songs/$e.json; [ -f cast/$e.json ] && f=cast/$e.json; [ -f episodes/$e.json ] && f=episodes/$e.json
           pip install -q lightning-sdk modal
           # a retake: the other scenes' finished shots come from the Modal volume (storage only, no GPU)
@@ -31,6 +31,10 @@ jobs:
             mkdir -p /tmp/shots
             for n in $(modal volume ls midlife-commuter-cache /shots 2>/dev/null | grep -o "${e}_S[0-9]*\.mp4" | sort -u); do
               modal volume get midlife-commuter-cache "/shots/$n" /tmp/shots/ >/dev/null 2>&1 || echo "could not fetch $n"; done
+            # the Studio can't receive uploads: it downloads the shots from a release asset of this public repo
+            tar czf /tmp/shots.tgz -C /tmp/shots . && gh release delete lshots-$e -y --cleanup-tag 2>/dev/null || true
+            gh release create lshots-$e /tmp/shots.tgz --title "$e earlier shots (Lightning input)" --notes "temporary" --prerelease
+            export SHOTS_URL=https://github.com/$REPO/releases/download/lshots-$e/shots.tgz
           fi
           python tools/lightning_job.py $f out/$e || echo "::warning::lightning job failed"
       - name: Publish
