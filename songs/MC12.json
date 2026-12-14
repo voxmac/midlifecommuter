@@ -1,0 +1,22 @@
+{
+ "type": "song",
+ "lang": "ko",
+ "voice": "male",
+ "bpm": 82,
+ "key": "C major",
+ "time": "4",
+ "id": "MC12",
+ "title": "식지 마라 붕어빵",
+ "style": "warm Korean acoustic ballad, gentle steel-string guitar, soft Rhodes piano, warm cello and strings in the chorus, light brushed drums, one man sings alone: a deep low husky male baritone voice in his late 40s, warm chest voice, the melody stays low in his comfortable range, quiet tender verses with a little wry humour, a warm heartfelt sing-along chorus, the same man from start to end, a cold winter night at home, bittersweet to hopeful, a short soft instrumental ending",
+ "duration": 76,
+ "seeds": [
+  12101,
+  12137,
+  12173,
+  12211
+ ],
+ "lyrics": "[Verse]\n퇴근길 붕어빵 세 봉지\n외투 속에 품고 버스를 탄다\n만원 버스 한가운데 서서\n가슴팍만 뜨끈한 아빠\n\n[Chorus]\n식지 마라 식지 마라 붕어빵\n현관문 열면 다들 자겠지만\n식탁 위에 살짝 두고 가면\n내일 아침 웃을 테니까\n\n[Outro]\n식은 붕어빵 데워 먹으며\n아빠 최고 아이가 웃는다",
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "note": "Song 12 (BALLAD - user rule: no two upbeat songs in a row; MC11 upbeat). 웃픈: winter commute home with three bags of bungeoppang tucked inside his coat, standing in the middle of a packed bus with only his chest warm; killing part '식지 마라 식지 마라 붕어빵'; everyone is asleep when he opens the door, he leaves them on the table; warm end: next morning the kid eats the reheated ones and says '아빠 최고'. 10 lines at 82 BPM (~75 s)."
+}
