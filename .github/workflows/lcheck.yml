@@ -28,13 +28,19 @@ jobs:
       - if: github.event.inputs.job == 'yes'
         run: |
           python - <<'P'
-          from lightning_sdk import User, Job, Machine
-          from lightning_sdk import Teamspace
-          from lightning_sdk import Teamspace
-          j = Job.run(name="midlife-check", command="nvidia-smi || true; python -c 'print(42)'", machine=Machine.CPU,
-                      teamspace=Teamspace("general"), image="python:3.11-slim", interruptible=True)
-          print("job teamspace:", getattr(j, "teamspace", "?"))
-          j.wait(); print("status:", j.status)
-          try: print(j.logs[-2000:])
-          except Exception as e: print("logs:", e)
+          # free plan: no custom images ("Bring your own images" is Enterprise) -> run inside a Studio
+          from lightning_sdk import Teamspace, Studio, Job, Machine
+          ts = Teamspace("general")
+          try: st = Studio("midlife", teamspace=ts)
+          except Exception as e:
+              print("no studio yet:", repr(e)[:150]); st = Studio.create("midlife", teamspace=ts)
+          print("studio:", st.name, st.status)
+          try:
+              j = Job.run(name="midlife-check", command="python -c 'print(42)'", machine=Machine.CPU, teamspace=ts, studio=st)
+              j.wait(); print("job status:", j.status)
+          except Exception as e:
+              print("job failed:", repr(e)[:400])
+              st.start(Machine.CPU); print("studio started:", st.status)
+              print("studio run:", st.run("python -c 'print(42)'; nproc"))
+              st.stop(); print("studio stopped")
           P
