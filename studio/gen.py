@@ -559,6 +559,24 @@ def make_clean_plate(shot, key_png):
     if cached: os.makedirs(cdir, exist_ok=True); shutil.copy(out, cached)
     log("clean plate", shot["id"], how); return out
 
+def drop_bg_rim(a, f, keyLb, plateLb, outsideKey, h):
+    """v7.2 (SH12 S15/S16): the clean plate is a repaint, so next to the people it can show something the keyframe did
+    not (a cabinet where the key had bare wall, white snow where it had blue shade). Wan's video still shows the KEY's
+    background there, and any background the matte takes in around a moving head or legs showed as a grey or blue patch
+    on the plate. On the matte's rim, outside the keyframe silhouette, a pixel that looks like the keyframe background and
+    not like the plate is that background: the plate is shown there instead."""
+    from scipy import ndimage as nd
+    core = a > 0.5
+    if not core.any(): return a
+    rim = core & ~nd.binary_erosion(core, iterations=max(4, int(0.035 * h))) & outsideKey
+    if not rim.any(): return a
+    fb = np.asarray(Image.fromarray(f).filter(ImageFilter.GaussianBlur(1.2)), np.float32)
+    dk = np.abs(fb - keyLb).mean(2); dp = np.abs(fb - plateLb).mean(2)
+    drop = rim & (dk < 16) & (dp > dk + 8)
+    if not drop.any(): return a
+    keep = nd.binary_opening(core & ~drop, iterations=1)
+    return keep.astype(np.float32)
+
 def bg_lock(shot, key_png, video):
     """Root fix for things the video model invents in the background (SH07/SH08: scooters, riders, a bicycle, a neon sign,
     doubled clock hands): every frame keeps the approved keyframe outside the characters' area; only the characters (and
@@ -635,6 +653,8 @@ def bg_lock(shot, key_png, video):
     plateL = plate   # the plate at video size, for the held-piece test
     plateLb = np.asarray(Image.fromarray(np.clip(plate, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32)
     from scipy import ndimage as _nd0
+    keyLb = np.asarray(Image.fromarray(np.clip(key, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32)
+    outsideKey = ~_nd0.binary_dilation(base, iterations=2)
     ownCore = _nd0.binary_erosion(np.array(members_mask(shot, 0.0, soft=False).resize((w, h), Image.NEAREST)) > 127, iterations=3)
     up = lambda a: np.array(Image.fromarray(a).resize((KW, KH), Image.BILINEAR))
     zonesH = up(zones.astype(np.uint8) * 255).astype(np.float32) / 255; frzH = up(frz.astype(np.uint8) * 255) > 127
@@ -661,6 +681,7 @@ def bg_lock(shot, key_png, video):
                     a = np.maximum(a, np.where(hm, np.maximum(held[i].astype(np.float32) / 255, 0.85), 0))
             if SAM_USED.get("on") and alpha is not None and not shot.get("soft_matte"):
                 a = solid_matte(alpha[i], f, plateL)   # v7: no see-through limbs
+                if not use_base: a = drop_bg_rim(a, f, keyLb, plateLb, outsideKey, h)   # v7.2
             else:
                 a = np.clip((a - 0.22) / 0.6, 0, 1)
             m = np.maximum.reduce([up((a * 255).astype(np.uint8)).astype(np.float32) / 255, zonesH, baseH])
