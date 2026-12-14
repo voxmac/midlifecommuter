@@ -447,13 +447,21 @@ def solid_matte(sm, f, plate):
     The soft SAM 2 alpha used as a blend weight left a fast-moving hand half transparent over the plate (SH11 S12: a
     shopping bag showed through his waving hand; user 2026-12-14: 'blurred or translucent between character and
     background'). SAM 2 loses confidence on motion-blurred limbs, so its 0.3-0.7 values sit exactly on moving parts.
-    Now one cut at 0.3 (blurred limbs stay in, fully opaque), holes filled; the edge is only the 1-2 px the upscale to
+    Now one opaque cut at 0.4 (see below), small holes filled; the edge is only the 1-2 px the upscale to
     the keyframe size gives. Tried and dropped: adding pieces next to the body that differ from the clean plate - the
     plate behind a character is painted in, so Wan's own background there differs too and stuck to him as seams
     (relock SH11 S7 slide, S12 car trunk by his ear)."""
     from scipy import ndimage as nd
-    core = nd.binary_fill_holes(sm > 76)
+    core = sm > 102
     if not core.any(): return np.zeros(sm.shape, np.float32)
+    # Only small holes are filled: an arm raised to the head closes a loop, and filling it showed the video's own
+    # background inside the loop as a blob beside his head (SH12 S15). Cut at 0.4, not 0.3: at 0.3 the halo around a fast
+    # hand came in and broke the bus pole next to it (SH12 S6).
+    holes = nd.binary_fill_holes(core) & ~core
+    lab, n = nd.label(holes)
+    if n:
+        sz = nd.sum(holes, lab, range(1, n + 1))
+        core |= np.isin(lab, [k + 1 for k in range(n) if sz[k] <= 0.0008 * core.size])
     core = nd.binary_opening(core, iterations=1)   # specks, not limbs
     return core.astype(np.float32)
 
