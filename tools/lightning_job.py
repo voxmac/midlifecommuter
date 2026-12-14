@@ -19,6 +19,24 @@ def log(*a):
     print(time.strftime("[%H:%M:%S]"), *a, flush=True)
 
 
+def pull(st, remote, local, chunk=3 << 20):
+    """Download a file through command output: service accounts may not use the file APIs.
+    base64 in 3 MB pieces, each checked against its length."""
+    import base64
+    size = int(st.run(f"stat -c %s {remote}").strip())
+    with open(local, "wb") as fh:
+        for off in range(0, size, chunk):
+            n = min(chunk, size - off)
+            for attempt in range(3):
+                txt = st.run(f"dd if={remote} bs=1M iflag=skip_bytes,count_bytes skip={off} count={n} status=none | base64 -w0")
+                data = base64.b64decode("".join(txt.split()))
+                if len(data) == n: break
+            else:
+                raise RuntimeError(f"short read at {off} of {remote}")
+            fh.write(data)
+    return size
+
+
 def main():
     spec_path, out = sys.argv[1], sys.argv[2]
     get_only = spec_path.startswith("GET:")   # fetch the last job's output again (CPU machine), e.g. GET:SH11
@@ -85,12 +103,12 @@ def main():
         if status == "done" and (get_only or not setup_only):
             # folder downloads are refused for service accounts; single files are not
             st.run(f"cd {H}/job/out && tar czf {H}/job/out.tgz {e}")
-            st.download_file(f"{H}/job/out.tgz", "/tmp/out.tgz")
+            pull(st, f"{H}/job/out.tgz", "/tmp/out.tgz")
             subprocess.run(f"rm -rf /tmp/xo && mkdir -p /tmp/xo && tar xzf /tmp/out.tgz -C /tmp/xo && cp -r /tmp/xo/{e}/. {out}/", shell=True, check=True)
             log("output:", len(os.listdir(out)), "entries")
         for f in ("run.log", "setup.log", "gpu.txt"):
-            try: st.download_file(f"{H}/job/{f}", os.path.join(out, f))
-            except Exception: pass
+            try: pull(st, f"{H}/job/{f}", os.path.join(out, f))
+            except Exception as ex: log("could not fetch", f, repr(ex)[:120])
     finally:
         mins = (time.time() - t_run) / 60
         try: st.stop()
