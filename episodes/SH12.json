@@ -1,0 +1,923 @@
+{
+ "id": "SH12",
+ "slug": "식지마라붕어빵",
+ "format": "mv",
+ "aspect": "9:16",
+ "lead": "m",
+ "song": {
+  "file": "MC12_v1",
+  "at": 0.0,
+  "skip": 9.64,
+  "sfx_vol": 0.0
+ },
+ "lyrics_tl": [
+  [
+   [
+    "퇴근길",
+    1.0,
+    2.02
+   ],
+   [
+    "붕어빵",
+    2.02,
+    3.7
+   ],
+   [
+    "세",
+    3.7,
+    4.2
+   ],
+   [
+    "봉지",
+    4.2,
+    5.34
+   ]
+  ],
+  [
+   [
+    "외투",
+    5.34,
+    7.64
+   ],
+   [
+    "속에",
+    7.64,
+    8.38
+   ],
+   [
+    "품고",
+    8.38,
+    9.16
+   ],
+   [
+    "버스를",
+    9.16,
+    9.9
+   ],
+   [
+    "탄다",
+    9.9,
+    11.12
+   ]
+  ],
+  [
+   [
+    "만원",
+    12.66,
+    13.36
+   ],
+   [
+    "버스",
+    13.36,
+    14.14
+   ],
+   [
+    "한가운데",
+    14.14,
+    15.44
+   ],
+   [
+    "서서",
+    15.44,
+    16.92
+   ]
+  ],
+  [
+   [
+    "가슴팍만",
+    16.92,
+    19.98
+   ],
+   [
+    "뜨끈한",
+    19.98,
+    21.6
+   ],
+   [
+    "아빠",
+    21.6,
+    21.92
+   ]
+  ],
+  [
+   [
+    "식지",
+    23.53,
+    24.14
+   ],
+   [
+    "마라",
+    24.14,
+    24.84
+   ],
+   [
+    "식지",
+    25.2,
+    25.56
+   ],
+   [
+    "마라",
+    25.56,
+    26.24
+   ],
+   [
+    "붕어빵",
+    26.24,
+    28.16
+   ]
+  ],
+  [
+   [
+    "현관문",
+    28.92,
+    30.2
+   ],
+   [
+    "열면",
+    30.2,
+    31.18
+   ],
+   [
+    "다들",
+    31.18,
+    31.84
+   ],
+   [
+    "자겠지만",
+    31.84,
+    33.38
+   ]
+  ],
+  [
+   [
+    "식탁",
+    34.9,
+    35.6
+   ],
+   [
+    "위에",
+    35.6,
+    36.16
+   ],
+   [
+    "살짝",
+    36.16,
+    36.84
+   ],
+   [
+    "두고",
+    36.84,
+    38.58
+   ],
+   [
+    "가면",
+    38.58,
+    40.14
+   ]
+  ],
+  [
+   [
+    "내일",
+    40.14,
+    41.8
+   ],
+   [
+    "아침",
+    41.47,
+    42.79
+   ],
+   [
+    "웃을",
+    42.6,
+    44.24
+   ],
+   [
+    "테니까",
+    44.24,
+    45.44
+   ]
+  ],
+  [
+   [
+    "식은",
+    49.14,
+    50.54
+   ],
+   [
+    "붕어빵",
+    50.54,
+    51.64
+   ],
+   [
+    "데워",
+    52.07,
+    52.5
+   ],
+   [
+    "먹으며",
+    52.5,
+    53.35
+   ]
+  ],
+  [
+   [
+    "아빠",
+    53.78,
+    54.93
+   ],
+   [
+    "최고",
+    56.08,
+    56.72
+   ],
+   [
+    "아이가",
+    56.72,
+    58.82
+   ],
+   [
+    "웃는다",
+    58.82,
+    60.04
+   ]
+  ]
+ ],
+ "font": "Jua-Regular",
+ "font_url": "https://github.com/google/fonts/raw/main/ofl/jua/Jua-Regular.ttf",
+ "thumb": {
+  "layout": "split",
+  "font": "blackhan",
+  "colors": "mint",
+  "shot": "S4",
+  "text": [
+   "식지 마라",
+   "붕어빵"
+  ]
+ },
+ "brand": "MIDLIFE COMMUTER",
+ "cap_y": 0.83,
+ "cap_size": 60,
+ "cap_line": true,
+ "top_label": null,
+ "title_card": {
+  "font": "blackhan",
+  "colors": "mint",
+  "text": [
+   "식지 마라",
+   "붕어빵"
+  ],
+  "until": 4.5
+ },
+ "qc": false,
+ "budget_min": 220,
+ "wan_min": 8,
+ "hook": [],
+ "end_tag": "",
+ "loop_drop": false,
+ "chirps": false,
+ "tracker": false,
+ "captions": true,
+ "props": {},
+ "retake": [],
+ "keys_only": true,
+ "make_plates": true,
+ "key_variants": 2,
+ "upload": {
+  "title": "퇴근길 붕어빵 세 봉지, 외투 속에 품고… 식지 마라 붕어빵 | 아빠 발라드 #shorts",
+  "description": "추운 퇴근길, 붕어빵 세 봉지를 샀습니다.\n외투 속에 꼭 품고 만원 버스 한가운데 섰더니 가슴팍만 뜨끈하더라고요.\n현관문을 열면 다들 자고 있겠지만, 식탁 위에 살짝 두고 갑니다.\n\n다음 날 아침, 데운 붕어빵을 먹던 아이가 웃습니다. 아빠 최고.\n\n🎵 식지 마라 붕어빵 - MIDLIFE COMMUTER\n💬 퇴근길에 가족 주려고 사 간 간식, 뭐가 있으셨나요? 댓글로 나눠 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#붕어빵 #퇴근길 #아빠 #가장 #직장인공감 #겨울 #발라드 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "붕어빵",
+   "퇴근길",
+   "아빠",
+   "가장",
+   "직장인 공감",
+   "겨울",
+   "발라드",
+   "위로 노래",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "gpu": "T4",
+ "kaggle_accel": "NvidiaTeslaT4",
+ "kaggle_suffix": "",
+ "lightning_gpu": "L40S",
+ "lightning_interruptible": true,
+ "shots": [
+  {
+   "id": "S1",
+   "slot": [
+    0.0,
+    2.9
+   ],
+   "plate": "a small Korean street food stall on a snowy winter night seen at eye level, a red tarp tent with warm orange light, a black cast-iron fish-shaped bread mold on a little cart, steam rising, light snow falling, dark street behind, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat rubs his cold hands together and smiles, the old man at the stall nods and smiles back, light snow falls",
+   "frames": 53,
+   "cast": [
+    {
+     "char": "grandpa",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.46,
+      "cx": 0.28,
+      "foot": 0.9,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "coat",
+     "flip": true,
+     "place": {
+      "h": 0.6,
+      "cx": 0.66,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S2",
+   "slot": [
+    2.9,
+    5.19
+   ],
+   "plate": "close view of a snowy winter night street beside a warm orange-lit street food tent, soft bokeh lights, light snow falling, no glass, no signs with letters, in present-day South Korea",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat looks down at his hands with a happy little smile and nods to himself, light snow falls",
+   "frames": 41,
+   "char": "m",
+   "expr": "coat_bags",
+   "place": {
+    "h": 0.62,
+    "cx": 0.5,
+    "foot": 0.99,
+    "shadow": 0.45
+   },
+   "must": [
+    "snow",
+    "paper bags"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S3",
+   "slot": [
+    5.19,
+    8.8
+   ],
+   "plate": "a Korean city bus stop shelter roof and bench on a snowy winter night seen at eye level, a street lamp glowing warm, snow on the ground, light snow falling, dark sky, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat hugs his own chest a little tighter, shivers once and smiles to himself, light snow falls",
+   "frames": 65,
+   "char": "m",
+   "expr": "coat_hug",
+   "place": {
+    "h": 0.6,
+    "cx": 0.52,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "snow",
+    "bus stop"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S4",
+   "slot": [
+    8.8,
+    12.51
+   ],
+   "plate": "the same Korean city bus stop on a snowy winter night seen at eye level, a street lamp glowing warm, snow on the ground, light snow falling, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the young man and the woman beside him shiver and stamp their feet in the cold, the man in the dark overcoat in the middle stands calm with a warm little smile",
+   "frames": 65,
+   "cast": [
+    {
+     "char": "junior",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.22,
+      "foot": 0.92,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "coat_hug",
+     "flip": false,
+     "place": {
+      "h": 0.6,
+      "cx": 0.55,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "wm",
+     "expr": "sigh",
+     "flip": true,
+     "place": {
+      "h": 0.48,
+      "cx": 0.78,
+      "foot": 0.93,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S5",
+   "slot": [
+    12.51,
+    16.77
+   ],
+   "plate": "inside a crowded Korean city bus late on a winter night seen at eye level, warm yellow interior lights, rows of hand straps and vertical grab poles, seats along the sides, dark night outside, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the bus sways gently, the two passengers beside him sway and hold on, the man in the dark overcoat in the middle keeps his arms folded over his chest and smiles",
+   "frames": 73,
+   "cast": [
+    {
+     "char": "jun",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.46,
+      "cx": 0.22,
+      "foot": 0.88,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "friend",
+     "expr": null,
+     "flip": true,
+     "place": {
+      "h": 0.47,
+      "cx": 0.78,
+      "foot": 0.89,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "coat_hug",
+     "flip": false,
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.99,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "bus"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S6",
+   "slot": [
+    16.77,
+    20.0
+   ],
+   "plate": "close view inside a Korean city bus late on a winter night, warm yellow interior lights, hand straps above, dark night outside, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat closes his eyes for a moment and smiles warmly, his folded arms rise and fall with a slow happy breath",
+   "frames": 57,
+   "char": "m",
+   "expr": "coat_hug",
+   "place": {
+    "h": 0.66,
+    "cx": 0.5,
+    "foot": 1.0,
+    "shadow": 0.45
+   },
+   "must": [
+    "bus"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S7",
+   "slot": [
+    20.0,
+    23.38
+   ],
+   "plate": "inside a Korean city bus late on a winter night seen at eye level, warm yellow interior lights, hand straps and a grab pole, dark night outside, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the old woman beside him rubs her cold hands and blows on them, the man in the dark overcoat glances at her and gives a shy proud smile",
+   "frames": 61,
+   "cast": [
+    {
+     "char": "grandma",
+     "expr": null,
+     "flip": false,
+     "place": {
+      "h": 0.45,
+      "cx": 0.22,
+      "foot": 0.9,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "coat_hug",
+     "flip": true,
+     "place": {
+      "h": 0.6,
+      "cx": 0.68,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "bus"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S8",
+   "slot": [
+    23.38,
+    28.77
+   ],
+   "plate": "the entrance path of a Korean apartment complex on a snowy winter night seen at eye level, tall apartment buildings with a few warm lit windows, snow-covered shrubs, street lamps, light snow falling, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat stops, looks up toward the apartment building and smiles, hugging his chest a little tighter, light snow falls",
+   "frames": 93,
+   "char": "m",
+   "expr": "coat_hug",
+   "place": {
+    "h": 0.56,
+    "cx": 0.5,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "snow",
+    "apartment"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S9",
+   "slot": [
+    28.77,
+    31.5
+   ],
+   "plate": "a dim Korean apartment entrance hallway at night seen at eye level, a shoe rack, a small warm night light on the wall, a wooden floor, quiet and dark, no glass, no mirror, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat steps in quietly, lifts one finger to his lips and smiles softly",
+   "frames": 49,
+   "char": "m",
+   "expr": "coat",
+   "place": {
+    "h": 0.6,
+    "cx": 0.5,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "hallway"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S10",
+   "slot": [
+    31.5,
+    34.75
+   ],
+   "plate": "a Korean child's room at night seen at eye level, lit by a small moon-shaped night light, white paper snowflakes taped on a pale blue wall, a toy piano on a low shelf, calm blue shadows, no bed, no bunk bed, no mattress, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the little girl sleeps peacefully and slowly turns her head on the pillow, breathing softly",
+   "frames": 57,
+   "char": "daughter",
+   "expr": "bed",
+   "place": {
+    "h": 0.24,
+    "cx": 0.5,
+    "foot": 0.9,
+    "shadow": 0.45
+   },
+   "must": [
+    "night light"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one girl)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S11",
+   "slot": [
+    34.75,
+    39.99
+   ],
+   "plate": "a dark Korean apartment kitchen at night lit by one small warm lamp, a wooden dining table with three small white paper snack bags on it, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat stands beside the table, looks down at it and smiles warmly, then gives a small satisfied nod",
+   "frames": 89,
+   "char": "m",
+   "expr": "coat",
+   "place": {
+    "h": 0.6,
+    "cx": 0.72,
+    "foot": 0.98,
+    "shadow": 0.45
+   },
+   "must": [
+    "table",
+    "paper bags"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S12",
+   "slot": [
+    39.99,
+    44.6
+   ],
+   "plate": "a cozy Korean apartment room at night seen at eye level, a warm orange glow from a small salt lamp on the floor, a knitted rug, a stack of books against the wall, no bed, no bunk bed, no mattress, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man sleeps soundly and smiles in his sleep, breathing slowly",
+   "frames": 81,
+   "char": "mh",
+   "expr": "bed",
+   "place": {
+    "h": 0.36,
+    "cx": 0.5,
+    "foot": 0.9,
+    "shadow": 0.45
+   },
+   "must": [
+    "night"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S13",
+   "slot": [
+    44.6,
+    48.99
+   ],
+   "plate": "a bright small Korean apartment kitchen on a winter morning, a frying pan on the gas stove, white tiled wall, golden morning light, steam in the air, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the woman at the stove tilts her head, smiles in surprise and calls toward the rooms",
+   "frames": 77,
+   "char": "wife",
+   "expr": null,
+   "place": {
+    "h": 0.56,
+    "cx": 0.5,
+    "foot": 0.97,
+    "shadow": 0.45
+   },
+   "must": [
+    "kitchen",
+    "morning"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one woman)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S14",
+   "slot": [
+    48.99,
+    53.63
+   ],
+   "plate": "a bright Korean apartment dining table on a winter morning seen at eye level, a plate of golden fish-shaped bread on the table, warm morning light, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy and the girl at the table laugh and bounce happily in their seats, cheeks full",
+   "frames": 81,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "flip": false,
+     "place": {
+      "h": 0.42,
+      "cx": 0.28,
+      "foot": 0.93,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.4,
+      "cx": 0.72,
+      "foot": 0.93,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "table",
+    "morning"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S15",
+   "slot": [
+    53.63,
+    60.34
+   ],
+   "plate": "a bright Korean apartment dining room on a winter morning seen at eye level, a wooden dining table, warm morning light, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy raises both thumbs up and laughs, the man in home clothes beside him laughs and rubs the back of his own head, a little shy",
+   "frames": 113,
+   "cast": [
+    {
+     "char": "son",
+     "expr": "cheer",
+     "flip": false,
+     "place": {
+      "h": 0.42,
+      "cx": 0.3,
+      "foot": 0.93,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "mh",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.58,
+      "cx": 0.68,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "morning"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "id": "S16",
+   "slot": [
+    60.34,
+    64.54
+   ],
+   "plate": "a snowy Korean apartment complex playground path on a bright winter morning seen at eye level, snow-covered trees and benches, soft gold sunlight, no vehicles, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the man in the dark overcoat waves goodbye with a warm smile, his wife and daughter wave back and laugh, light snow sparkles in the sun",
+   "frames": 73,
+   "cast": [
+    {
+     "char": "wife",
+     "expr": "laugh",
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.24,
+      "foot": 0.93,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "m",
+     "expr": "coat",
+     "flip": false,
+     "place": {
+      "h": 0.58,
+      "cx": 0.56,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "daughter",
+     "expr": "cheer",
+     "flip": true,
+     "place": {
+      "h": 0.38,
+      "cx": 0.84,
+      "foot": 0.93,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  }
+ ]
+}
