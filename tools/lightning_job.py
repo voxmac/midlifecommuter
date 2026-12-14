@@ -21,8 +21,9 @@ def log(*a):
 
 def main():
     spec_path, out = sys.argv[1], sys.argv[2]
-    setup_only = spec_path == "SETUP"   # install tools on a CPU machine first (GPU time is the expensive part)
-    spec = {"id": "SETUP", "lightning_gpu": "CPU"} if setup_only else json.load(open(spec_path, encoding="utf-8"))
+    get_only = spec_path.startswith("GET:")   # fetch the last job's output again (CPU machine), e.g. GET:SH11
+    setup_only = spec_path == "SETUP" or get_only   # install tools on a CPU machine first (GPU time is the expensive part)
+    spec = {"id": spec_path[4:] if get_only else "SETUP", "lightning_gpu": "CPU"} if setup_only else json.load(open(spec_path, encoding="utf-8"))
     e = spec["id"]
     gpu = spec.get("lightning_gpu", "L40S")
     interruptible = spec.get("lightning_interruptible", not setup_only)
@@ -55,10 +56,12 @@ def main():
         st.start(MACHINES.get(gpu, gpu), interruptible=False)
     t_run = time.time()
     try:
+        if get_only: fetch = "true"
         outp = st.run(f"( {fetch} ) 2>&1; echo FETCH_RC=$?")   # run_with_exit_code's stream endpoint is refused
         if "FETCH_RC=0" not in outp: raise RuntimeError("fetch failed: " + outp[-1500:])
         log("job fetched in the Studio:", st.run(f"ls {H}/job; ls {H}/job/shots 2>/dev/null | wc -l").replace(chr(10), " "))
-        script = (f"echo running > status; bash lightning_setup.sh > setup.log 2>&1 && echo done > status || echo failed > status"
+        script = ("echo done > status" if get_only else
+                  f"echo running > status; bash lightning_setup.sh > setup.log 2>&1 && echo done > status || echo failed > status"
                   if setup_only else "bash lightning_run.sh")
         st.run_and_detach(f"cd {H}/job && nohup setsid bash -c '{script}' > {H}/job/outer.log 2>&1 &", timeout=5)
         last = ""
@@ -79,7 +82,12 @@ def main():
                 raise RuntimeError("over 5.5 h")
         log("job", status)
         os.makedirs(out, exist_ok=True)
-        if status == "done" and not setup_only: st.download_folder(f"{H}/job/out/{e}", out)
+        if status == "done" and (get_only or not setup_only):
+            # folder downloads are refused for service accounts; single files are not
+            st.run(f"cd {H}/job/out && tar czf {H}/job/out.tgz {e}")
+            st.download_file(f"{H}/job/out.tgz", "/tmp/out.tgz")
+            subprocess.run(f"rm -rf /tmp/xo && mkdir -p /tmp/xo && tar xzf /tmp/out.tgz -C /tmp/xo && cp -r /tmp/xo/{e}/. {out}/", shell=True, check=True)
+            log("output:", len(os.listdir(out)), "entries")
         for f in ("run.log", "setup.log", "gpu.txt"):
             try: st.download_file(f"{H}/job/{f}", os.path.join(out, f))
             except Exception: pass

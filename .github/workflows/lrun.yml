@@ -24,6 +24,7 @@ jobs:
         run: |
           e=${{ github.event.inputs.id }}
           if [ "$e" = SETUP ]; then pip install -q lightning-sdk; python tools/lightning_job.py SETUP out/SETUP; tail -5 out/SETUP/setup.log || echo "no setup.log downloaded"; exit 0; fi
+          case "$e" in GET:*) pip install -q lightning-sdk; python tools/lightning_job.py $e out/${e#GET:}; exit 0;; esac
           f=songs/$e.json; [ -f cast/$e.json ] && f=cast/$e.json; [ -f episodes/$e.json ] && f=episodes/$e.json
           pip install -q lightning-sdk modal
           # a retake: the other scenes' finished shots come from the Modal volume (storage only, no GPU)
@@ -40,7 +41,7 @@ jobs:
       - name: Publish
         if: always() && github.event.inputs.id != 'SETUP'
         run: |
-          e=${{ github.event.inputs.id }}; E=out/$e
+          e=${{ github.event.inputs.id }}; e=${e#GET:}; E=out/$e
           git config user.name "midlife-bot"; git config user.email "bot@users.noreply.github.com"
           [ -f $E/report.json ] || cp $E/run.log $E/run.log 2>/dev/null || true
           bash tools/publish.sh $e $E "Lightning AI $(cat $E/lightning.json 2>/dev/null | tr -d '\n ')"
