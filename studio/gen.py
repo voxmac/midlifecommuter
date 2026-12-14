@@ -447,24 +447,14 @@ def solid_matte(sm, f, plate):
     The soft SAM 2 alpha used as a blend weight left a fast-moving hand half transparent over the plate (SH11 S12: a
     shopping bag showed through his waving hand; user 2026-12-14: 'blurred or translucent between character and
     background'). SAM 2 loses confidence on motion-blurred limbs, so its 0.3-0.7 values sit exactly on moving parts.
-    Now: core = SAM > 0.5 with holes filled; plus pieces next to the body that clearly differ from the clean plate (a
-    blurred arm SAM half-missed); the edge is only the 1-2 px the upscale to the keyframe size gives."""
+    Now one cut at 0.3 (blurred limbs stay in, fully opaque), holes filled; the edge is only the 1-2 px the upscale to
+    the keyframe size gives. Tried and dropped: adding pieces next to the body that differ from the clean plate - the
+    plate behind a character is painted in, so Wan's own background there differs too and stuck to him as seams
+    (relock SH11 S7 slide, S12 car trunk by his ear)."""
     from scipy import ndimage as nd
-    core = nd.binary_fill_holes(sm > 127)
+    core = nd.binary_fill_holes(sm > 76)
     if not core.any(): return np.zeros(sm.shape, np.float32)
-    ff = f.astype(np.float32)
-    far = ~nd.binary_dilation(core, iterations=15)
-    shift = np.clip((ff - plate)[far].mean(0), -12, 12) if far.any() else 0
-    d = np.abs(ff - (plate + shift)).mean(2)
-    band = nd.binary_dilation(core, iterations=10) & ~core
-    cand = band & (d > 30)
-    lab, n = nd.label(cand)
-    if n:
-        md = nd.mean(d, lab, range(1, n + 1)); sz = nd.sum(cand, lab, range(1, n + 1))
-        touch = set(np.unique(lab[nd.binary_dilation(core, iterations=1) & cand]).tolist()) - {0}
-        keep = [k + 1 for k in range(n) if md[k] > 45 and sz[k] >= 25 and (k + 1) in touch]
-        core = core | np.isin(lab, keep)
-    core = nd.binary_fill_holes(nd.binary_closing(core, iterations=1))
+    core = nd.binary_opening(core, iterations=1)   # specks, not limbs
     return core.astype(np.float32)
 
 def sam_track(frames, seed):
