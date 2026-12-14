@@ -681,7 +681,12 @@ def bg_lock(shot, key_png, video):
                     a = np.maximum(a, np.where(hm, np.maximum(held[i].astype(np.float32) / 255, 0.85), 0))
             if SAM_USED.get("on") and alpha is not None and not shot.get("soft_matte"):
                 a = solid_matte(alpha[i], f, plateL)   # v7: no see-through limbs
+                a0_ = a
                 if not use_base: a = drop_bg_rim(a, f, keyLb, plateLb, outsideKey, h)   # v7.2
+                dd = os.environ.get("BGLOCK_DUMP")
+                if dd and i in (len(frames) // 4, len(frames) // 2):   # matte debugging (relock): SAM alpha | solid | after rim drop
+                    Image.fromarray(np.concatenate([alpha[i].astype(np.uint8), (a0_ * 255).astype(np.uint8), (a * 255).astype(np.uint8),
+                                                    (outsideKey * 255).astype(np.uint8)], 1)).save(f"{dd}/{shot['id']}_m{i}.png")
             else:
                 a = np.clip((a - 0.22) / 0.6, 0, 1)
             m = np.maximum.reduce([up((a * 255).astype(np.uint8)).astype(np.float32) / 255, zonesH, baseH])

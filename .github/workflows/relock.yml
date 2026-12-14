@@ -34,7 +34,7 @@ jobs:
           ls -R vol | head -60
           echo "S=$S" >> $GITHUB_ENV
       - run: sudo mkdir -p /kaggle/input && sudo ln -s $PWD/assets /kaggle/input/assets   # where the studio code looks for cut-outs
-      - run: python tools/relock.py ${{ inputs.id }} $S
+      - run: BGLOCK_DUMP=relock python tools/relock.py ${{ inputs.id }} $S
       - name: write back
         if: ${{ inputs.put == 'yes' }}
         run: for f in relock/*.mp4; do modal volume put --force midlife-commuter-cache "$f" /shots/$(basename $f); done
