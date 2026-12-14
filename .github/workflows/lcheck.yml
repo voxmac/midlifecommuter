@@ -36,6 +36,9 @@ jobs:
           if st is None:
               st = Studio.create("gh-runner", teamspace=ts); print("created gh-runner")
           print("studio:", st.name, st.status)
+          st.start(Machine.CPU); print("studio started:", st.status)
+          print("studio run:", st.run("python -c 'print(42)'; nproc; df -h /teamspace 2>/dev/null | tail -1; ls ~"))
+          st.stop(); print("studio stopped:", st.status)
           try:
               j = Job.run(name="midlife-check", command="python -c 'print(42)'", machine=Machine.CPU, teamspace=ts, studio=st)
               j.wait(); print("job status:", j.status)
