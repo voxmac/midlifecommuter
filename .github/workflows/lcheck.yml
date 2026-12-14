@@ -31,9 +31,8 @@ jobs:
           # free plan: no custom images ("Bring your own images" is Enterprise) -> run inside a Studio
           from lightning_sdk import Teamspace, Studio, Job, Machine
           ts = Teamspace("general")
-          try: st = Studio("midlife", teamspace=ts)
-          except Exception as e:
-              print("no studio yet:", repr(e)[:150]); st = Studio.create("midlife", teamspace=ts)
+          sts = list(ts.studios); print("studios:", [(x.name, str(x.status)) for x in sts])
+          st = next((x for x in sts if x.name == "midlife"), sts[0] if sts else None)
           print("studio:", st.name, st.status)
           try:
               j = Job.run(name="midlife-check", command="python -c 'print(42)'", machine=Machine.CPU, teamspace=ts, studio=st)
