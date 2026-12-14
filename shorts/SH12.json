@@ -10,9 +10,9 @@
  "lead": "m",
  "outro_sec": 4.5,
  "qc": false,
- "keys_only": true,
- "make_plates": true,
- "key_variants": 2,
+ "keys_only": false,
+ "make_plates": false,
+ "key_variants": 1,
  "thumb": {
   "text": [
    "식지 마라",
@@ -35,7 +35,7 @@
   ],
   "made_for_kids": false
  },
- "note": "MC12 ballad 「식지 마라 붕어빵」 (repaint v3). Fresh look and places: M in a charcoal winter overcoat + red scarf (CAST19, never used before); night street-food stall, snowy bus stop, crowded night bus (SH07's bus was dawn, empty), snowy apartment entrance, dark hallway, night kitchen table, morning kitchen. bg_lock v7 matte + plates v3 seam-aware.",
+ "note": "MC12 ballad 「식지 마라 붕어빵」 (repaint v3). Fresh look and places: M in a charcoal winter overcoat + red scarf (CAST19, never used before); night street-food stall, snowy bus stop, crowded night bus (SH07's bus was dawn, empty), snowy apartment entrance, dark hallway, night kitchen table, morning kitchen. bg_lock v7 matte + plates v3 seam-aware. | keys+plates picked 2026-12-14 (SH12-1214-1027, S4/S11 from SH12-1214-1052); plates v3 checked at full size - no seams.",
  "scenes": [
   {
    "lines": [
@@ -168,7 +168,9 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S4.png",
+   "plate_image": "plate_SH12_S4.png"
   },
   {
    "lines": [
@@ -375,7 +377,9 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "dressed_for_work": true
+   "dressed_for_work": true,
+   "key_image": "key_SH12_S11.png",
+   "plate_image": "plate_SH12_S11.png"
   },
   {
    "lines": [
@@ -548,9 +552,5 @@
    "key_image": "key_SH12_S16.png",
    "plate_image": "plate_SH12_S16.png"
   }
- ],
- "retake": [
-  "S4",
-  "S11"
  ]
 }

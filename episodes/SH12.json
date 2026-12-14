@@ -278,13 +278,10 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [
-  "S4",
-  "S11"
- ],
- "keys_only": true,
- "make_plates": true,
- "key_variants": 2,
+ "retake": [],
+ "keys_only": false,
+ "make_plates": false,
+ "key_variants": 1,
  "upload": {
   "title": "퇴근길 붕어빵 세 봉지, 외투 속에 품고… 식지 마라 붕어빵 | 아빠 발라드 #shorts",
   "description": "추운 퇴근길, 붕어빵 세 봉지를 샀습니다.\n외투 속에 꼭 품고 만원 버스 한가운데 섰더니 가슴팍만 뜨끈하더라고요.\n현관문을 열면 다들 자고 있겠지만, 식탁 위에 살짝 두고 갑니다.\n\n다음 날 아침, 데운 붕어빵을 먹던 아이가 웃습니다. 아빠 최고.\n\n🎵 식지 마라 붕어빵 - MIDLIFE COMMUTER\n💬 퇴근길에 가족 주려고 사 간 간식, 뭐가 있으셨나요? 댓글로 나눠 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#붕어빵 #퇴근길 #아빠 #가장 #직장인공감 #겨울 #발라드 #MIDLIFECOMMUTER #shorts",
@@ -360,7 +357,7 @@
     2.9,
     5.19
    ],
-   "plate": "close view of a snowy winter night street beside a warm orange-lit street food tent, soft bokeh lights, light snow falling, no glass, no signs with letters",
+   "plate": "close view of a snowy winter night street beside a warm orange-lit street food tent, soft bokeh lights, light snow falling, no glass, no signs with letters, in present-day South Korea",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -472,7 +469,9 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S4.png",
+   "plate_image": "plate_SH12_S4.png"
   },
   {
    "id": "S5",
@@ -732,7 +731,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S11.png",
+   "plate_image": "plate_SH12_S11.png"
   },
   {
    "id": "S12",
