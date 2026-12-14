@@ -9,7 +9,7 @@
  "outro_sec": 4.5,
  "qc": false,
  "keys_only": true,
- "key_variants": 1,
+ "key_variants": 3,
  "thumb": {
   "text": [
    "주말 아빠는",
@@ -665,6 +665,6 @@
  "retake": [
   "S12"
  ],
- "kaggle_accel": "NvidiaTeslaP100",
- "kaggle_suffix": "-r6"
+ "lightning_gpu": "L40S",
+ "lightning_interruptible": true
 }

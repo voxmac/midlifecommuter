@@ -410,7 +410,7 @@
  ],
  "keys_only": true,
  "make_plates": true,
- "key_variants": 1,
+ "key_variants": 3,
  "upload": {
   "title": "토요일엔 늦잠 자야지… 했는데 아침 7시 | 주말 아빠 공감송 #shorts",
   "description": "금요일 밤, 토요일엔 늦잠 자야지 굳게 다짐했습니다.\n일곱 시에 배 위로 점프, 아빠 일어나 놀이터 가자!\n주말 아빠는 바빠 바빠, 마트 카트 밀고 달리고 그네는 백 번.\n소파는 그저 꿈일 뿐… 월요일이 기다려집니다.\n\n잠든 얼굴에 이불 덮어 주며, 그래도 이 맛에 삽니다.\n\n🎵 주말 아빠는 바빠 - MIDLIFE COMMUTER\n💬 여러분의 주말은 쉬는 날인가요, 출근보다 바쁜 날인가요?\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#주말아빠 #육아 #아빠공감 #직장인공감 #웃픈현실 #MIDLIFECOMMUTER #shorts",
@@ -426,8 +426,10 @@
   "made_for_kids": false
  },
  "gpu": "T4",
- "kaggle_accel": "NvidiaTeslaP100",
- "kaggle_suffix": "-r6",
+ "kaggle_accel": "NvidiaTeslaT4",
+ "kaggle_suffix": "",
+ "lightning_gpu": "L40S",
+ "lightning_interruptible": true,
  "shots": [
   {
    "id": "S1",
