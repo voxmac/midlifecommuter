@@ -18,5 +18,13 @@
  "lyrics": "[Verse]\n퇴근길 붕어빵 세 봉지\n외투 속에 품고 버스를 탄다\n만원 버스 한가운데 서서\n가슴팍만 뜨끈한 아빠\n\n[Chorus]\n식지 마라 식지 마라 붕어빵\n현관문 열면 다들 자겠지만\n식탁 위에 살짝 두고 가면\n내일 아침 웃을 테니까\n\n[Outro]\n식은 붕어빵 데워 먹으며\n아빠 최고 아이가 웃는다",
  "gpu": "T4",
  "lightning_gpu": "L40S",
- "note": "Song 12 (BALLAD - user rule: no two upbeat songs in a row; MC11 upbeat). 웃픈: winter commute home with three bags of bungeoppang tucked inside his coat, standing in the middle of a packed bus with only his chest warm; killing part '식지 마라 식지 마라 붕어빵'; everyone is asleep when he opens the door, he leaves them on the table; warm end: next morning the kid eats the reheated ones and says '아빠 최고'. 10 lines at 82 BPM (~75 s)."
+ "note": "Song 12 (BALLAD - user rule: no two upbeat songs in a row; MC11 upbeat). 웃픈: winter commute home with three bags of bungeoppang tucked inside his coat, standing in the middle of a packed bus with only his chest warm; killing part '식지 마라 식지 마라 붕어빵'; everyone is asleep when he opens the door, he leaves them on the table; warm end: next morning the kid eats the reheated ones and says '아빠 최고'. 10 lines at 82 BPM (~75 s). | user picked v3 (2026-12-14); line 4 '가슴팍만 뜨끈한 아빠' barely sung (26.3-32.6 s, vocal-band energy ~5%) -> repaint that window with the full sheet, window edges from the vocal-band energy dips.",
+ "extend": {
+  "from": "MC12_v3.mp3",
+  "start": 26.3,
+  "end": 32.6,
+  "total": 76.0,
+  "lyrics": "[Verse]\n퇴근길 붕어빵 세 봉지\n외투 속에 품고 버스를 탄다\n만원 버스 한가운데 서서\n가슴팍만 뜨끈한 아빠\n\n[Chorus]\n식지 마라 식지 마라 붕어빵\n현관문 열면 다들 자겠지만\n식탁 위에 살짝 두고 가면\n내일 아침 웃을 테니까\n\n[Outro]\n식은 붕어빵 데워 먹으며\n아빠 최고 아이가 웃는다",
+  "caption": "the same deep low husky male baritone man sings the fourth line clearly and warmly in his chest voice, the same gentle acoustic guitar and Rhodes continue"
+ }
 }
