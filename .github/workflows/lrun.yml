@@ -1,0 +1,46 @@
+name: lrun
+# Run a job on Lightning AI (GPU Studio "gh-runner" in teamspace general) and publish it like collect does for Kaggle.
+# Kaggle's free GPU queue stopped moving in Dec 2026; Lightning credits (card on file) replace it.
+on:
+  workflow_dispatch:
+    inputs: {id: {description: "Job id, e.g. SH11 (SETUP = install tools on a CPU machine)", required: true}}
+permissions: {contents: write, issues: write}
+concurrency: {group: lightning, cancel-in-progress: false}   # one Studio: one job at a time
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LIGHTNING_API_KEY: ${{ secrets.LIGHTNING_API_KEY }}
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Run on Lightning
+        run: |
+          e=${{ github.event.inputs.id }}
+          if [ "$e" = SETUP ]; then pip install -q lightning-sdk; python tools/lightning_job.py SETUP out/SETUP; tail -5 out/SETUP/setup.log; exit 0; fi
+          f=songs/$e.json; [ -f cast/$e.json ] && f=cast/$e.json; [ -f episodes/$e.json ] && f=episodes/$e.json
+          pip install -q lightning-sdk modal
+          # a retake: the other scenes' finished shots come from the Modal volume (storage only, no GPU)
+          if python -c "import json,sys;s=json.load(open('$f'));sys.exit(0 if s.get('shots') and s.get('retake') else 1)"; then
+            mkdir -p /tmp/shots
+            for n in $(modal volume ls midlife-commuter-cache /shots 2>/dev/null | grep -o "${e}_S[0-9]*\.mp4" | sort -u); do
+              modal volume get midlife-commuter-cache "/shots/$n" /tmp/shots/ >/dev/null 2>&1 || echo "could not fetch $n"; done
+          fi
+          python tools/lightning_job.py $f out/$e || echo "::warning::lightning job failed"
+      - name: Publish
+        if: always() && github.event.inputs.id != 'SETUP'
+        run: |
+          e=${{ github.event.inputs.id }}; E=out/$e
+          git config user.name "midlife-bot"; git config user.email "bot@users.noreply.github.com"
+          [ -f $E/report.json ] || cp $E/run.log $E/run.log 2>/dev/null || true
+          bash tools/publish.sh $e $E "Lightning AI $(cat $E/lightning.json 2>/dev/null | tr -d '\n ')"
+          if [ -f episodes/$e.json ] && ls $E/shots/*.mp4 >/dev/null 2>&1; then   # keep shots for retakes
+            pip install -q modal
+            for s in $E/shots/*.mp4; do modal volume put -f midlife-commuter-cache "$s" "/shots/${e}_$(basename $s)" || true; done
+          fi

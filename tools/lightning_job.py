@@ -1,0 +1,92 @@
+"""Run one job (song / cast / episode) on a Lightning AI Studio GPU, the way Kaggle and Modal ran it.
+usage: python tools/lightning_job.py SPEC.json OUTDIR
+The free plan has no custom images and the service account can't run jobs in someone else's private Studio,
+so the service account owns a Studio ("gh-runner"), starts it on a GPU, runs the same kernel.py there, and stops it.
+Needs LIGHTNING_API_KEY (service-account key, lit_sa_...). Teamspace: general.
+"""
+import json, os, shutil, subprocess, sys, time, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from build_kernel import build_source   # noqa: E402
+from lightning_sdk import Machine, Studio, Teamspace   # noqa: E402
+
+H = "/teamspace/studios/this_studio"
+MACHINES = {"CPU": Machine.CPU, "T4": Machine.T4, "L4": Machine.L4, "L40S": Machine.L40S, "A100": Machine.A100}
+
+
+def log(*a):
+    print(time.strftime("[%H:%M:%S]"), *a, flush=True)
+
+
+def main():
+    spec_path, out = sys.argv[1], sys.argv[2]
+    setup_only = spec_path == "SETUP"   # install tools on a CPU machine first (GPU time is the expensive part)
+    spec = {"id": "SETUP", "lightning_gpu": "CPU"} if setup_only else json.load(open(spec_path, encoding="utf-8"))
+    e = spec["id"]
+    gpu = spec.get("lightning_gpu", "L40S")
+    interruptible = spec.get("lightning_interruptible", not setup_only)
+    ts = Teamspace("general")
+    st = next((s for s in ts.studios if s.name == "gh-runner"), None) or Studio.create("gh-runner", teamspace=ts)
+
+    # job folder: kernel, scripts, assets, earlier shots (retakes render only the retaken scenes)
+    stage = "/tmp/ljob"; shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
+    if not setup_only: open(f"{stage}/kernel.py", "w", encoding="utf-8").write(build_source(spec))
+    for f in ("lightning_setup.sh", "lightning_run.sh"):
+        shutil.copy(os.path.join(ROOT, "tools", f), stage)
+    if not setup_only: shutil.copytree(os.path.join(ROOT, "assets"), f"{stage}/assets")
+    if spec.get("shots") and spec.get("retake") and os.path.isdir("/tmp/shots"):
+        shutil.copytree("/tmp/shots", f"{stage}/shots")
+        log("earlier shots:", len(os.listdir(f"{stage}/shots")))
+
+    t0 = time.time()
+    log(f"starting Studio on {gpu} (interruptible={interruptible})")
+    try:
+        st.start(MACHINES.get(gpu, gpu), interruptible=interruptible)
+    except Exception as ex:
+        if not interruptible: raise
+        log("interruptible start failed, on-demand:", repr(ex)[:200])
+        interruptible = False
+        st.start(MACHINES.get(gpu, gpu), interruptible=False)
+    t_run = time.time()
+    try:
+        st.run(f"rm -rf {H}/job && mkdir -p {H}/job")
+        st.upload_folder(stage, f"{H}/job", progress_bar=False)
+        log("uploaded; launching")
+        script = (f"echo running > status; bash lightning_setup.sh > setup.log 2>&1 && echo done > status || echo failed > status"
+                  if setup_only else "bash lightning_run.sh")
+        st.run_and_detach(f"cd {H}/job && nohup setsid bash -c '{script}' > {H}/job/outer.log 2>&1 &", timeout=5)
+        last = ""
+        while True:
+            time.sleep(60)
+            try:
+                status = st.run(f"cat {H}/job/status 2>/dev/null").strip()
+                tail = st.run(f"tail -c 600 {H}/job/run.log 2>/dev/null || tail -c 600 {H}/job/setup.log 2>/dev/null")
+            except Exception as ex:   # an interruptible machine can be taken back
+                log("Studio not answering:", repr(ex)[:200]); status = "lost"; tail = ""
+            if tail and tail != last:
+                print(tail[-600:], flush=True); last = tail
+            if status in ("done", "failed"):
+                break
+            if status == "lost" and str(st.status).lower().endswith(("stopped", "stopping")):
+                raise RuntimeError("the Studio stopped (interruptible machine reclaimed?)")
+            if time.time() - t0 > 5.5 * 3600:
+                raise RuntimeError("over 5.5 h")
+        log("job", status)
+        os.makedirs(out, exist_ok=True)
+        if status == "done" and not setup_only: st.download_folder(f"{H}/job/out/{e}", out)
+        for f in ("run.log", "setup.log", "gpu.txt"):
+            try: st.download_file(f"{H}/job/{f}", os.path.join(out, f))
+            except Exception: pass
+    finally:
+        mins = (time.time() - t_run) / 60
+        try: st.stop()
+        except Exception as ex: log("stop failed:", repr(ex)[:200])
+        log(f"Studio stopped after {mins:.1f} min on {gpu}{' (interruptible)' if interruptible else ''}")
+        os.makedirs(out, exist_ok=True)
+        json.dump({"runner": "lightning", "gpu": gpu, "interruptible": interruptible, "minutes": round(mins, 1)},
+                  open(os.path.join(out, "lightning.json"), "w"))
+
+
+if __name__ == "__main__":
+    main()
