@@ -39,6 +39,11 @@ jobs:
           try:
               j = Job.run(name="midlife-check", command="python -c 'print(42)'", machine=Machine.CPU, teamspace=ts, studio=st)
               j.wait(); print("job status:", j.status)
+              for a in ("message","server_error","stop_reason","stop_detail","waiting_reason","total_cost","machine"):
+                  try: print("job", a+":", getattr(j, a))
+                  except Exception as e: print("job", a, "?", repr(e)[:100])
+              try: print("job logs:", str(j.logs)[-1500:])
+              except Exception as e: print("job logs failed:", repr(e)[:200])
           except Exception as e:
               print("job failed:", repr(e)[:400])
               st.start(Machine.CPU); print("studio started:", st.status)
