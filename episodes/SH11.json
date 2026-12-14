@@ -406,6 +406,7 @@
  "captions": true,
  "props": {},
  "retake": [
+  "S11",
   "S12"
  ],
  "keys_only": false,
@@ -874,7 +875,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in the yellow apron dusts quickly from side to side with the feather duster, the boy beside him jumps and cheers",
+   "motion": "the man in the yellow apron slowly brushes the drying laundry once with the feather duster and gives a tired smile, the boy beside him claps his hands and cheers",
    "frames": 69,
    "cast": [
     {
@@ -923,7 +924,7 @@
     "move": "pan_right",
     "amount": 0.08
    },
-   "motion": "the man in the navy hoodie and cap walks briskly on the spot, he stays in the same place in the picture, wipes his forehead with his sleeve and puffs out his cheeks",
+   "motion": "the man in the navy hoodie and cap stands still beside the shopping bags, slowly wipes his forehead with the back of his hand and lets out a long tired breath, then gives a small proud smile; he stays the same size in the picture",
    "frames": 69,
    "cast": [
     {

@@ -291,3 +291,12 @@ action, not effort words that change the body.
   Never re-push a queued notebook: delete it first, then push under a new name.
 - produce.yml fell through to Modal when Kaggle refused the push, even with state/no_modal (about 10 min of T4 spent and lost).
   Now a refusal opens a "Kaggle refused" issue and Modal is never used unless runner=modal is asked for.
+
+## SH11 S11/S12 on Lightning (2026-12-14)
+- S12 "walks briskly on the spot ... puffs out his cheeks": Wan walked him at the camera into a giant close-up, and the
+  cheeks made his face round for the whole shot. Lint now refuses a front-facing walker "on the spot" and "puffs out cheeks".
+- S11 "dusts quickly from side to side with the feather duster": the duster smeared into a motion-blur ghost.
+  Lint now refuses fast-swung props (duster, broom, racket...): swing slowly or hold still.
+- Runner: Kaggle's free GPU queue stopped (Dec 2026, queue 1800-2300+). Lightning AI (lrun.yml): service-account Studio
+  gh-runner, L40S interruptible; the Studio fetches the repo itself and files come back through command output
+  (service accounts may not use Lightning's file APIs). Keys+plates 6 min, one shot + assembly 27 min.

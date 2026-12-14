@@ -125,6 +125,13 @@ for n, sc in enumerate(plan["scenes"]):
     if not sc.get("still") and _re.search(r"\b(runs?|running|walks?|walking|hurr(y|ies)|rush(es)?|dash(es)?)\b", motion) and \
             not _re.search(r"on the spot|in place|stays? in the (same place|middle)", motion):
         errors.append(f"{tag}: runners and walkers leave the picture within 3 s (SH08 S5); say 'runs on the spot ... stays in the same place in the picture' and let the edit's camera pan give the travel")
+    if not sc.get("still") and _re.search(r"\b(walks?|walking|marches|marching|jogs?|jogging)\b[^,.]*\bon the spot\b", motion) and not sc.get("walk_ok"):
+        errors.append(f"{tag}: a front-facing walker 'on the spot' still walks at the camera and grows to a giant close-up (SH11 S12); give a standing gesture instead (wipes forehead, sighs, shrugs, lifts the bags a little)")
+    if _re.search(r"\bpuff(s|ing)? (out |up )?(his |her |their )?cheeks\b", motion):
+        errors.append(f"{tag}: 'puffs out his cheeks' makes the character's face round and fat for the whole shot (SH11 S12) - use 'lets out a long breath' or 'blows out a tired sigh'")
+    if not sc.get("still") and _re.search(r"\b(quickly|fast|rapidly|furiously|wildly|frantically)\b", motion) and \
+            _re.search(r"\b(duster|broom|mop|brush|racket|bat|flag|towel|fan|stick|cloth)\b", motion):
+        errors.append(f"{tag}: a fast-swung prop smears into a motion-blur ghost (SH11 S11 feather duster); swing it slowly or hold it still")
     if _re.search(r"\b(sign|poster|screen|tv|television|monitor)\b", plate) and not _re.search(r"no (signs|text|letters)", plate):
         notes.append(f"{tag}: signs and screens get fake letters or moving pictures - consider 'no signs with letters'")
     if not _re.search(r"korea|seoul|busan|daegu", sc.get("plate", "").lower()):
