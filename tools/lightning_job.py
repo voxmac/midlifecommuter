@@ -55,8 +55,8 @@ def main():
         st.start(MACHINES.get(gpu, gpu), interruptible=False)
     t_run = time.time()
     try:
-        outp, rc = st.run_with_exit_code(fetch)
-        if rc != 0: raise RuntimeError("fetch failed: " + outp[-1500:])
+        outp = st.run(f"( {fetch} ) 2>&1; echo FETCH_RC=$?")   # run_with_exit_code's stream endpoint is refused
+        if "FETCH_RC=0" not in outp: raise RuntimeError("fetch failed: " + outp[-1500:])
         log("job fetched in the Studio:", st.run(f"ls {H}/job; ls {H}/job/shots 2>/dev/null | wc -l").replace(chr(10), " "))
         script = (f"echo running > status; bash lightning_setup.sh > setup.log 2>&1 && echo done > status || echo failed > status"
                   if setup_only else "bash lightning_run.sh")
