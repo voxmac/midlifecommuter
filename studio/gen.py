@@ -441,6 +441,32 @@ np.save(out, (res * 255).astype(np.uint8))
 
 SAM_USED = {}
 
+
+def solid_matte(sm, f, plate):
+    """bg_lock v7 matte: the character is either fully there or not there - never see-through.
+    The soft SAM 2 alpha used as a blend weight left a fast-moving hand half transparent over the plate (SH11 S12: a
+    shopping bag showed through his waving hand; user 2026-12-14: 'blurred or translucent between character and
+    background'). SAM 2 loses confidence on motion-blurred limbs, so its 0.3-0.7 values sit exactly on moving parts.
+    Now: core = SAM > 0.5 with holes filled; plus pieces next to the body that clearly differ from the clean plate (a
+    blurred arm SAM half-missed); the edge is only the 1-2 px the upscale to the keyframe size gives."""
+    from scipy import ndimage as nd
+    core = nd.binary_fill_holes(sm > 127)
+    if not core.any(): return np.zeros(sm.shape, np.float32)
+    ff = f.astype(np.float32)
+    far = ~nd.binary_dilation(core, iterations=15)
+    shift = np.clip((ff - plate)[far].mean(0), -12, 12) if far.any() else 0
+    d = np.abs(ff - (plate + shift)).mean(2)
+    band = nd.binary_dilation(core, iterations=10) & ~core
+    cand = band & (d > 30)
+    lab, n = nd.label(cand)
+    if n:
+        md = nd.mean(d, lab, range(1, n + 1)); sz = nd.sum(cand, lab, range(1, n + 1))
+        touch = set(np.unique(lab[nd.binary_dilation(core, iterations=1) & cand]).tolist()) - {0}
+        keep = [k + 1 for k in range(n) if md[k] > 45 and sz[k] >= 25 and (k + 1) in touch]
+        core = core | np.isin(lab, keep)
+    core = nd.binary_fill_holes(nd.binary_closing(core, iterations=1))
+    return core.astype(np.float32)
+
 def sam_track(frames, seed):
     """Soft per-frame masks of the keyframe's characters from SAM 2, or None when it cannot run here."""
     try:
@@ -618,7 +644,10 @@ def bg_lock(shot, key_png, video):
                     md = _nd.mean(np.abs(f.astype(np.float32) - plateL).mean(2), lab, range(1, n_ + 1))
                     hm = np.isin(lab, [k + 1 for k, v in enumerate(md) if v > 60])
                     a = np.maximum(a, np.where(hm, np.maximum(held[i].astype(np.float32) / 255, 0.85), 0))
-            a = np.clip((a - 0.22) / 0.6, 0, 1)
+            if SAM_USED.get("on") and alpha is not None and not shot.get("soft_matte"):
+                a = solid_matte(alpha[i], f, plateL)   # v7: no see-through limbs
+            else:
+                a = np.clip((a - 0.22) / 0.6, 0, 1)
             m = np.maximum.reduce([up((a * 255).astype(np.uint8)).astype(np.float32) / 255, zonesH, baseH])
             if held is not None or alpha is None or not SAM_USED.get("on"):
                 m[frzH] = 0   # a freeze zone always shows the keyframe (a clock face, a swing set) - with the old cut-out tracker
