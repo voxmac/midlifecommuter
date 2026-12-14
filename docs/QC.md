@@ -310,3 +310,15 @@ action, not effort words that change the body.
   the silhouette; Qwen redraws nearby things a little moved (S7 slide), so a broken edge showed whenever he moved.
   Plates v3: every repainted piece that differs from the keyframe and touches the silhouette comes in whole (within 12% of
   the height), so the cut runs where both pictures agree. The raw repaint is kept as *_repaint.png. Cache tag v3.
+
+## bg_lock v8 matte (SH12, 2026-12-14)
+- Cause of the grey patch beside M's head (S15) and the ragged blue blotches round the legs (S16): SAM 2's soft mask is
+  coarse - background next to and between the people sits at alpha 0.4-0.6. Cut at 0.3/0.4 (v7/v7.1) it took that
+  background from the VIDEO, which shows the keyframe's background, while the clean plate (a repaint) shows something
+  else there (a cabinet, white snow). Every such piece showed as a patch that moved with the person.
+- v7.2 (drop rim pixels that look like the keyframe, outside the key silhouette) did not help: most of the band lies
+  inside the keyframe silhouette.
+- v8 `hysteresis_matte`: sure core alpha > 0.85; the 0.68-0.85 band joins only where the frame looks like neither the
+  video background estimate (keyframe with the people inpainted) nor the clean plate; only pieces connected to the core;
+  small holes filled; still solid. `matte_v7: true` on a shot falls back.
+- Relock dumps mattes with BGLOCK_DUMP (relock.yml): SAM alpha | solid matte | final | outside-key mask.

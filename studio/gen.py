@@ -559,6 +559,40 @@ def make_clean_plate(shot, key_png):
     if cached: os.makedirs(cdir, exist_ok=True); shutil.copy(out, cached)
     log("clean plate", shot["id"], how); return out
 
+def video_bg_estimate(key, base):
+    """What Wan's video shows as background: the keyframe, with the characters' own area filled in from around it
+    (Wan starts from the keyframe, so an uncovered spot looks like the background next to it)."""
+    import cv2
+    k8 = np.clip(key, 0, 255).astype(np.uint8)
+    from scipy import ndimage as nd
+    hole = nd.binary_dilation(base, iterations=4).astype(np.uint8) * 255
+    est = cv2.inpaint(k8, hole, 9, cv2.INPAINT_TELEA)
+    return cv2.GaussianBlur(est, (0, 0), 1.5).astype(np.float32)
+
+def hysteresis_matte(sm, f, bgest, plate=None):
+    """bg_lock v8 matte (SH12 S15/S16): SAM 2's soft mask is coarse - the background around and between the people
+    sits at 0.4-0.6 (blue ground blotches between the legs, a grey patch beside the head on the repainted plate).
+    Sure core: alpha > 0.8. The 0.4-0.8 band joins only where the frame does NOT look like the video's background
+    (keyframe background / its fill-in), and only pieces connected to the core. Still solid: never see-through."""
+    import cv2
+    from scipy import ndimage as nd
+    core = sm > 217
+    if not core.any(): return np.zeros(sm.shape, np.float32)
+    fb = cv2.GaussianBlur(f, (0, 0), 1.2).astype(np.float32)
+    notbg = np.abs(fb - bgest).mean(2) > 20
+    if plate is not None: notbg &= np.abs(fb - plate).mean(2) > 20   # or like the clean plate's fill-in
+    m = core | ((sm > 173) & notbg)
+    lab, n = nd.label(m)
+    if n:
+        keep = np.unique(lab[core]); m = np.isin(lab, keep[keep > 0])
+    holes = nd.binary_fill_holes(m) & ~m
+    lab, n = nd.label(holes)
+    if n:
+        sz = nd.sum(holes, lab, range(1, n + 1))
+        m |= np.isin(lab, [k + 1 for k in range(n) if sz[k] <= 0.0008 * m.size])
+    m = nd.binary_opening(m, iterations=1)
+    return m.astype(np.float32)
+
 def drop_bg_rim(a, f, keyLb, plateLb, outsideKey, h):
     """v7.2 (SH12 S15/S16): the clean plate is a repaint, so next to the people it can show something the keyframe did
     not (a cabinet where the key had bare wall, white snow where it had blue shade). Wan's video still shows the KEY's
@@ -655,6 +689,7 @@ def bg_lock(shot, key_png, video):
     from scipy import ndimage as _nd0
     keyLb = np.asarray(Image.fromarray(np.clip(key, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2)), np.float32)
     outsideKey = ~_nd0.binary_dilation(base, iterations=2)
+    bgEst = video_bg_estimate(key, base)
     ownCore = _nd0.binary_erosion(np.array(members_mask(shot, 0.0, soft=False).resize((w, h), Image.NEAREST)) > 127, iterations=3)
     up = lambda a: np.array(Image.fromarray(a).resize((KW, KH), Image.BILINEAR))
     zonesH = up(zones.astype(np.uint8) * 255).astype(np.float32) / 255; frzH = up(frz.astype(np.uint8) * 255) > 127
@@ -682,7 +717,7 @@ def bg_lock(shot, key_png, video):
             if SAM_USED.get("on") and alpha is not None and not shot.get("soft_matte"):
                 a = solid_matte(alpha[i], f, plateL)   # v7: no see-through limbs
                 a0_ = a
-                if not use_base: a = drop_bg_rim(a, f, keyLb, plateLb, outsideKey, h)   # v7.2
+                if not shot.get("matte_v7"): a = hysteresis_matte(alpha[i], f, bgEst, None if use_base else plateLb)   # v8
                 dd = os.environ.get("BGLOCK_DUMP")
                 if dd and i in (len(frames) // 4, len(frames) // 2):   # matte debugging (relock): SAM alpha | solid | after rim drop
                     Image.fromarray(np.concatenate([alpha[i].astype(np.uint8), (a0_ * 255).astype(np.uint8), (a * 255).astype(np.uint8),
