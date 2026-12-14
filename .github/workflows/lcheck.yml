@@ -1,0 +1,33 @@
+name: lcheck
+# Lightning AI connection check: who am I, which teamspaces, a tiny CPU job (no GPU credits).
+on:
+  workflow_dispatch:
+    inputs: {job: {description: "yes = run a 1-minute CPU test job", required: false, default: "no"}}
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env: {LIGHTNING_USER_ID: "${{ secrets.LIGHTNING_USER_ID }}", LIGHTNING_API_KEY: "${{ secrets.LIGHTNING_API_KEY }}"}
+    steps:
+      - run: |
+          [ -n "$LIGHTNING_USER_ID" ] && echo "LIGHTNING_USER_ID set" || echo "::error::LIGHTNING_USER_ID missing"
+          [ -n "$LIGHTNING_API_KEY" ] && echo "LIGHTNING_API_KEY set" || echo "::error::LIGHTNING_API_KEY missing"
+          pip install -q lightning-sdk
+          python - <<'P'
+          from lightning_sdk import User
+          u = User()
+          print("user:", u.name)
+          for t in u.teamspaces:
+              print("teamspace:", f"{t.owner.name}/{t.name}", "| interruptible studios:", getattr(t, "start_studios_on_interruptible", "?"))
+          P
+      - if: github.event.inputs.job == 'yes'
+        run: |
+          python - <<'P'
+          from lightning_sdk import User, Job, Machine
+          t = User().teamspaces[0]
+          j = Job.run(name="midlife-check", command="nvidia-smi || true; python -c 'print(42)'", machine=Machine.CPU,
+                      teamspace=t, image="python:3.11-slim", interruptible=True)
+          j.wait(); print("status:", j.status)
+          try: print(j.logs[-2000:])
+          except Exception as e: print("logs:", e)
+          P
