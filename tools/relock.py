@@ -33,7 +33,7 @@ for s in ep["shots"]:
         shutil.copy(f"assets/{s['plate_image']}", key.replace(".png", "_clean.png"))
     else:
         base = open(key, "rb").read() + json.dumps(g["shot_members"](s), sort_keys=True).encode()
-        for tag in (hashlib.md5(base + b"v2").hexdigest()[:16], hashlib.md5(base).hexdigest()[:16]):   # v2 plates, then older ones
+        for tag in (hashlib.md5(base + b"v3").hexdigest()[:16], hashlib.md5(base + b"v2").hexdigest()[:16], hashlib.md5(base).hexdigest()[:16]):   # v3 plates, then older ones
             if os.path.exists(f"vol/plates/{tag}.png"): shutil.copy(f"vol/plates/{tag}.png", key.replace(".png", "_clean.png")); break
         else: print(s["id"], "no cached clean plate"); continue   # never let bg_lock invent one here
     new = f"/tmp/rl/{s['id']}.mp4"; shutil.copy(raw, new)

@@ -502,7 +502,7 @@ def make_clean_plate(shot, key_png):
     if not lock_applies(shot): return None
     out = key_png.replace(".png", "_clean.png")
     import hashlib   # cached by keyframe + layout: a retake does not repaint it again (SH09: 16 x 4.3 min of Qwen per re-render)
-    tag = hashlib.md5(open(key_png, "rb").read() + json.dumps(shot_members(shot), sort_keys=True).encode() + b"v2").hexdigest()[:16]
+    tag = hashlib.md5(open(key_png, "rb").read() + json.dumps(shot_members(shot), sort_keys=True).encode() + b"v3").hexdigest()[:16]
     cdir = os.environ.get("STUDIO_PLATES"); cached = f"{cdir}/{tag}.png" if cdir else None
     if cached and os.path.exists(cached):
         shutil.copy(cached, out); log("clean plate", shot["id"], "cached"); return out
@@ -529,6 +529,23 @@ def make_clean_plate(shot, key_png):
     gen = np.array(Image.open(f).convert("RGB").resize(kim.size, Image.LANCZOS)).astype(np.float32)
     k = np.array(kim).astype(np.float32); out_m = np.array(m) < 128
     gen += (k[out_m].mean(0) - gen[out_m].mean(0))   # same overall colour as the keyframe around the hole
+    # Seam-aware cut (plates v3): the repaint redraws the whole picture, and things next to the people come back in a
+    # slightly different place (SH11 S7: the slide behind M's head). Cutting the repaint in exactly at the silhouette left
+    # a broken slide edge that showed whenever he moved - the "blurred / overlapping" outline the user kept seeing.
+    # Now every repainted piece that differs from the keyframe AND touches the silhouette comes in whole, so the cut
+    # runs where the two pictures agree and no seam can show.
+    from scipy import ndimage as _nd
+    hole = np.array(m) >= 128
+    d = np.abs(np.asarray(Image.fromarray(np.clip(gen, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), np.float32)
+               - np.asarray(kim.filter(ImageFilter.GaussianBlur(2)), np.float32)).mean(2)
+    lab, n = _nd.label(d > 22)
+    if n:
+        touch = np.unique(lab[_nd.binary_dilation(hole, iterations=6)]); touch = touch[touch > 0]
+        grow = np.isin(lab, touch) & (_nd.distance_transform_edt(~hole) < 0.12 * kim.height)   # never a far-away repaint
+        hole = _nd.binary_closing(hole | grow, iterations=3)
+    hole = _nd.binary_dilation(hole, iterations=3)
+    m = Image.fromarray((hole * 255).astype(np.uint8))
+    Image.fromarray(np.clip(gen, 0, 255).astype(np.uint8)).save(out.replace("_clean.png", "_repaint.png"))
     soft = np.array(m.filter(ImageFilter.GaussianBlur(3))).astype(np.float32)[..., None] / 255
     Image.fromarray(np.clip(k * (1 - soft) + gen * soft, 0, 255).astype(np.uint8)).save(out)
     if cached: os.makedirs(cdir, exist_ok=True); shutil.copy(out, cached)

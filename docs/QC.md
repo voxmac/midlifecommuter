@@ -300,3 +300,13 @@ action, not effort words that change the body.
 - Runner: Kaggle's free GPU queue stopped (Dec 2026, queue 1800-2300+). Lightning AI (lrun.yml): service-account Studio
   gh-runner, L40S interruptible; the Studio fetches the repo itself and files come back through command output
   (service accounts may not use Lightning's file APIs). Keys+plates 6 min, one shot + assembly 27 min.
+
+## bg_lock v7 + plates v3 (2026-12-14, user: "still blurred / translucent between character and background")
+- Translucent moving limbs: the SAM 2 soft alpha was used as the blend weight; SAM gives 0.3-0.7 on motion-blurred hands,
+  so a waving hand let the plate show through (SH11 S12 bag through his hand). v7: one opaque cut at SAM 0.3, holes filled,
+  only the 1-2 px upscale edge. Tried and dropped: adding pieces near the body that differ from the plate (they stuck
+  background seams to him).
+- Seams next to characters: the clean plate was the keyframe outside the silhouette + Qwen's repaint inside, cut exactly at
+  the silhouette; Qwen redraws nearby things a little moved (S7 slide), so a broken edge showed whenever he moved.
+  Plates v3: every repainted piece that differs from the keyframe and touches the silhouette comes in whole (within 12% of
+  the height), so the cut runs where both pictures agree. The raw repaint is kept as *_repaint.png. Cache tag v3.
