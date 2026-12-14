@@ -278,7 +278,10 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S4",
+  "S11"
+ ],
  "keys_only": true,
  "make_plates": true,
  "key_variants": 2,
@@ -347,7 +350,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S1.png",
+   "plate_image": "plate_SH12_S1.png"
   },
   {
    "id": "S2",
@@ -355,7 +360,7 @@
     2.9,
     5.19
    ],
-   "plate": "close view of a snowy winter night street beside a warm orange-lit street food tent, soft bokeh lights, light snow falling, no glass, no signs with letters, in present-day South Korea",
+   "plate": "close view of a snowy winter night street beside a warm orange-lit street food tent, soft bokeh lights, light snow falling, no glass, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -377,7 +382,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S2.png",
+   "plate_image": "plate_SH12_S2.png"
   },
   {
    "id": "S3",
@@ -407,7 +414,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S3.png",
+   "plate_image": "plate_SH12_S3.png"
   },
   {
    "id": "S4",
@@ -415,7 +424,7 @@
     8.8,
     12.51
    ],
-   "plate": "the same Korean city bus stop on a snowy winter night seen at eye level, a street lamp glowing warm, snow on the ground, light snow falling, no glass, no signs with letters",
+   "plate": "a snowy Korean city sidewalk on a winter night seen at eye level, a street lamp glowing warm, a low snow-covered hedge, snow on the ground, light snow falling, dark sky, no vehicles, no bus, no glass, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -428,7 +437,7 @@
      "expr": null,
      "flip": false,
      "place": {
-      "h": 0.5,
+      "h": 0.46,
       "cx": 0.22,
       "foot": 0.92,
       "shadow": 0.45
@@ -439,8 +448,8 @@
      "expr": "coat_hug",
      "flip": false,
      "place": {
-      "h": 0.6,
-      "cx": 0.55,
+      "h": 0.56,
+      "cx": 0.53,
       "foot": 0.98,
       "shadow": 0.45
      }
@@ -450,8 +459,8 @@
      "expr": "sigh",
      "flip": true,
      "place": {
-      "h": 0.48,
-      "cx": 0.78,
+      "h": 0.46,
+      "cx": 0.8,
       "foot": 0.93,
       "shadow": 0.45
      }
@@ -519,7 +528,9 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S5.png",
+   "plate_image": "plate_SH12_S5.png"
   },
   {
    "id": "S6",
@@ -548,7 +559,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S6.png",
+   "plate_image": "plate_SH12_S6.png"
   },
   {
    "id": "S7",
@@ -593,7 +606,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S7.png",
+   "plate_image": "plate_SH12_S7.png"
   },
   {
    "id": "S8",
@@ -623,7 +638,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S8.png",
+   "plate_image": "plate_SH12_S8.png"
   },
   {
    "id": "S9",
@@ -652,7 +669,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S9.png",
+   "plate_image": "plate_SH12_S9.png"
   },
   {
    "id": "S10",
@@ -681,7 +700,9 @@
    "avoid": [
     "Are there more than 1 people (one girl)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S10.png",
+   "plate_image": "plate_SH12_S10.png"
   },
   {
    "id": "S11",
@@ -689,7 +710,7 @@
     34.75,
     39.99
    ],
-   "plate": "a dark Korean apartment kitchen at night lit by one small warm lamp, a wooden dining table with three small white paper snack bags on it, wooden cabinets, no glass, no refrigerator, no signs with letters",
+   "plate": "a dark Korean apartment kitchen at night lit by one small warm lamp, three small white paper snack bags standing side by side in the middle of a wooden dining table in the front, wooden cabinets, no glass, no refrigerator, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -699,8 +720,8 @@
    "char": "m",
    "expr": "coat",
    "place": {
-    "h": 0.6,
-    "cx": 0.72,
+    "h": 0.54,
+    "cx": 0.76,
     "foot": 0.98,
     "shadow": 0.45
    },
@@ -740,7 +761,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S12.png",
+   "plate_image": "plate_SH12_S12.png"
   },
   {
    "id": "S13",
@@ -770,7 +793,9 @@
    "avoid": [
     "Are there more than 1 people (one woman)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S13.png",
+   "plate_image": "plate_SH12_S13.png"
   },
   {
    "id": "S14",
@@ -816,7 +841,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S14.png",
+   "plate_image": "plate_SH12_S14.png"
   },
   {
    "id": "S15",
@@ -861,7 +888,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S15.png",
+   "plate_image": "plate_SH12_S15.png"
   },
   {
    "id": "S16",
@@ -917,7 +946,9 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH12_S16.png",
+   "plate_image": "plate_SH12_S16.png"
   }
  ]
 }
