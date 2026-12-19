@@ -220,14 +220,10 @@
  "captions": true,
  "props": {},
  "retake": [
-  "S1",
-  "S2",
-  "S8",
-  "S10",
-  "S13"
+  "S10"
  ],
  "keys_only": false,
- "make_plates": false,
+ "make_plates": true,
  "key_variants": 1,
  "upload": {
   "title": "오늘도 괜찮은 척 했나요? 퇴근길 놀이터 벤치 위 십 분 | 아빠 록발라드 #shorts",
@@ -643,31 +639,30 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man seen from behind stands completely still with his head tilted up, only the light snow falls around him",
+   "motion": "the man in the dark overcoat raises his chin and gazes up toward the lit windows with a faint sad smile, light snow falls",
    "frames": 73,
    "cast": [
     {
      "char": "m",
-     "expr": "coat_back",
+     "expr": "coat",
      "flip": false,
      "place": {
-      "h": 0.58,
+      "h": 0.5,
       "cx": 0.5,
-      "foot": 1.0,
+      "foot": 0.98,
       "shadow": 0.45
      }
     }
    ],
    "must": [
     "snow",
-    "apartment"
+    "apartment",
+    "window"
    ],
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH13_S10.png",
-   "plate_image": "plate_SH13_S10.png"
+   ]
   },
   {
    "id": "S11",

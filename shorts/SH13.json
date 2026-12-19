@@ -360,7 +360,8 @@
    "motion": "the man in the dark overcoat raises his chin and gazes up toward the lit windows with a faint sad smile, light snow falls",
    "must": [
     "snow",
-    "apartment"
+    "apartment",
+    "window"
    ],
    "avoid": [
     "Are there more than 1 people (one man)?",
