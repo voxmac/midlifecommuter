@@ -11,7 +11,7 @@
  "outro_sec": 4.5,
  "qc": false,
  "keys_only": false,
- "make_plates": false,
+ "make_plates": true,
  "key_variants": 1,
  "thumb": {
   "text": [
@@ -34,7 +34,7 @@
   ],
   "made_for_kids": false
  },
- "note": "MC13 ballad 「괜찮은 척 했나요」 (cover c1 + v2 lines 1 and 6). New hook-first approach from YouTube data (67% swiped in the first seconds): the first frame is M's forced smile while the question is sung at 1 s. Places new to the channel: playground bench at night, office building guard booth, subway at night; CAST20 (bow, coat_bench, coat_back). | keys picked 2026-12-19 (SH13-1219-1025): S1 v2 S2 v2 S3 v2 S4 v1 S7 v1 S8 v2 S9 v2 S10 v2 S11 v1 S12 v1 S13 v1 S14 v2; redraw S5/S6 (giant coffee cup -> sigh/smile), S15/S16 (sad face at the happy ending -> coat_hug smile, spacing). | redraw picks (SH13-1219-1046): S5 v1 S6 v1 S15 v1 S16 v2. Animate. | QC of SH13-1219-1131: retake S1 (briefcase turned into a folder, hand on mouth), S2 (boss head ballooned toward camera), S8 (white breath fogged his face, invented phone), S10 (back view turned into a faceless front face), S13 (phone appeared in his hand).",
+ "note": "MC13 ballad 「괜찮은 척 했나요」 (cover c1 + v2 lines 1 and 6). New hook-first approach from YouTube data (67% swiped in the first seconds): the first frame is M's forced smile while the question is sung at 1 s. Places new to the channel: playground bench at night, office building guard booth, subway at night; CAST20 (bow, coat_bench, coat_back). | keys picked 2026-12-19 (SH13-1219-1025): S1 v2 S2 v2 S3 v2 S4 v1 S7 v1 S8 v2 S9 v2 S10 v2 S11 v1 S12 v1 S13 v1 S14 v2; redraw S5/S6 (giant coffee cup -> sigh/smile), S15/S16 (sad face at the happy ending -> coat_hug smile, spacing). | redraw picks (SH13-1219-1046): S5 v1 S6 v1 S15 v1 S16 v2. Animate. | QC of SH13-1219-1131: retake S1 (briefcase turned into a folder, hand on mouth), S2 (boss head ballooned toward camera), S8 (white breath fogged his face, invented phone), S10 (back view turned into a faceless front face), S13 (phone appeared in his hand). | retake 2 (SH13-1219-1205): S1 S2 S8 S13 now clean; S10 back view turned around into a faceless front again (Wan reads a back view as a person about to turn) -> M in the overcoat facing camera, gazing up at the windows.",
  "scenes": [
   {
    "lines": [
@@ -349,15 +349,15 @@
    "cast": [
     {
      "char": "m",
+     "expr": "coat",
      "place": {
-      "h": 0.58,
+      "h": 0.5,
       "cx": 0.5,
-      "foot": 1.0
-     },
-     "expr": "coat_back"
+      "foot": 0.98
+     }
     }
    ],
-   "motion": "the man seen from behind stands completely still with his head tilted up, only the light snow falls around him",
+   "motion": "the man in the dark overcoat raises his chin and gazes up toward the lit windows with a faint sad smile, light snow falls",
    "must": [
     "snow",
     "apartment"
@@ -367,9 +367,7 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "_id": "S10",
-   "end": 35.6,
-   "key_image": "key_SH13_S10.png",
-   "plate_image": "plate_SH13_S10.png"
+   "end": 35.6
   },
   {
    "lines": [
@@ -598,10 +596,6 @@
   }
  ],
  "retake": [
-  "S1",
-  "S2",
-  "S8",
-  "S10",
-  "S13"
+  "S10"
  ]
 }
