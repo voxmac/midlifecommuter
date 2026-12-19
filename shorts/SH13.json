@@ -34,7 +34,7 @@
   ],
   "made_for_kids": false
  },
- "note": "MC13 ballad 「괜찮은 척 했나요」 (cover c1 + v2 lines 1 and 6). New hook-first approach from YouTube data (67% swiped in the first seconds): the first frame is M's forced smile while the question is sung at 1 s. Places new to the channel: playground bench at night, office building guard booth, subway at night; CAST20 (bow, coat_bench, coat_back). | keys picked 2026-12-19 (SH13-1219-1025): S1 v2 S2 v2 S3 v2 S4 v1 S7 v1 S8 v2 S9 v2 S10 v2 S11 v1 S12 v1 S13 v1 S14 v2; redraw S5/S6 (giant coffee cup -> sigh/smile), S15/S16 (sad face at the happy ending -> coat_hug smile, spacing). | redraw picks (SH13-1219-1046): S5 v1 S6 v1 S15 v1 S16 v2. Animate.",
+ "note": "MC13 ballad 「괜찮은 척 했나요」 (cover c1 + v2 lines 1 and 6). New hook-first approach from YouTube data (67% swiped in the first seconds): the first frame is M's forced smile while the question is sung at 1 s. Places new to the channel: playground bench at night, office building guard booth, subway at night; CAST20 (bow, coat_bench, coat_back). | keys picked 2026-12-19 (SH13-1219-1025): S1 v2 S2 v2 S3 v2 S4 v1 S7 v1 S8 v2 S9 v2 S10 v2 S11 v1 S12 v1 S13 v1 S14 v2; redraw S5/S6 (giant coffee cup -> sigh/smile), S15/S16 (sad face at the happy ending -> coat_hug smile, spacing). | redraw picks (SH13-1219-1046): S5 v1 S6 v1 S15 v1 S16 v2. Animate. | QC of SH13-1219-1131: retake S1 (briefcase turned into a folder, hand on mouth), S2 (boss head ballooned toward camera), S8 (white breath fogged his face, invented phone), S10 (back view turned into a faceless front face), S13 (phone appeared in his hand).",
  "scenes": [
   {
    "lines": [
@@ -52,7 +52,7 @@
      "expr": "smile"
     }
    ],
-   "motion": "the man smiles politely but his eyes look tired, he takes a small breath and keeps smiling",
+   "motion": "the man keeps a polite smile, his smile fades for a moment into a tired look, then he smiles again, his hands stay still",
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
@@ -90,7 +90,7 @@
      "flip": true
     }
    ],
-   "motion": "the boss talks sternly and taps the desk with his finger, the man bows a little lower with a polite forced smile",
+   "motion": "the boss frowns and wags one finger, the man nods his head down slightly with a polite forced smile",
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
@@ -299,7 +299,7 @@
      "expr": "coat"
     }
    ],
-   "motion": "the man in the dark overcoat stands under the street lamp and breathes out a soft white breath, light snow falls",
+   "motion": "the man in the dark overcoat rubs his cold hands together slowly and looks up at the falling snow",
    "must": [
     "snow"
    ],
@@ -357,7 +357,7 @@
      "expr": "coat_back"
     }
    ],
-   "motion": "the man seen from behind stands still and looks up at the building, light snow falls around him",
+   "motion": "the man seen from behind stands completely still with his head tilted up, only the light snow falls around him",
    "must": [
     "snow",
     "apartment"
@@ -453,7 +453,7 @@
      "expr": "coat"
     }
    ],
-   "motion": "the man in the dark overcoat wipes his eyes with one hand, takes a deep breath and straightens his back",
+   "motion": "the man in the dark overcoat wipes his eyes once with the back of his hand, lowers both empty hands to his sides and takes a deep breath",
    "must": [
     "snow"
    ],
@@ -596,5 +596,12 @@
    "key_image": "key_SH13_S16.png",
    "plate_image": "plate_SH13_S16.png"
   }
+ ],
+ "retake": [
+  "S1",
+  "S2",
+  "S8",
+  "S10",
+  "S13"
  ]
 }

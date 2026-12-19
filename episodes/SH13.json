@@ -219,7 +219,13 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S1",
+  "S2",
+  "S8",
+  "S10",
+  "S13"
+ ],
  "keys_only": false,
  "make_plates": false,
  "key_variants": 1,
@@ -255,7 +261,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man smiles politely but his eyes look tired, he takes a small breath and keeps smiling",
+   "motion": "the man keeps a polite smile, his smile fades for a moment into a tired look, then he smiles again, his hands stay still",
    "frames": 73,
    "cast": [
     {
@@ -291,7 +297,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the boss talks sternly and taps the desk with his finger, the man bows a little lower with a polite forced smile",
+   "motion": "the boss frowns and wags one finger, the man nods his head down slightly with a polite forced smile",
    "frames": 53,
    "cast": [
     {
@@ -563,7 +569,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in the dark overcoat stands under the street lamp and breathes out a soft white breath, light snow falls",
+   "motion": "the man in the dark overcoat rubs his cold hands together slowly and looks up at the falling snow",
    "frames": 85,
    "cast": [
     {
@@ -637,7 +643,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man seen from behind stands still and looks up at the building, light snow falls around him",
+   "motion": "the man seen from behind stands completely still with his head tilted up, only the light snow falls around him",
    "frames": 73,
    "cast": [
     {
@@ -758,7 +764,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man in the dark overcoat wipes his eyes with one hand, takes a deep breath and straightens his back",
+   "motion": "the man in the dark overcoat wipes his eyes once with the back of his hand, lowers both empty hands to his sides and takes a deep breath",
    "frames": 49,
    "cast": [
     {
