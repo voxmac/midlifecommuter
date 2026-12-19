@@ -1,0 +1,539 @@
+{
+ "id": "SH13",
+ "slug": "괜찮은척했나요",
+ "song": "MC13",
+ "pick": 1,
+ "seconds": 69.0,
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "lightning_interruptible": true,
+ "lead": "m",
+ "outro_sec": 4.5,
+ "qc": false,
+ "keys_only": true,
+ "make_plates": true,
+ "key_variants": 2,
+ "thumb": {
+  "text": [
+   "괜찮은 척",
+   "했나요?"
+  ]
+ },
+ "upload": {
+  "title": "오늘도 괜찮은 척 했나요? 퇴근길 놀이터 벤치 위 십 분 | 아빠 록발라드 #shorts",
+  "description": "오늘도 웃으며 고개 숙이고, 괜찮은 척 하루를 버텼습니다.\n아무도 몰라준 그 하루, 집에 올라가기 전 놀이터 벤치에서 캔커피 하나로 십 분.\n불 켜진 우리 집 창을 올려다보고, 다시 웃으며 문을 엽니다.\n\n🎵 괜찮은 척 했나요 - MIDLIFE COMMUTER\n💬 오늘 당신도 괜찮은 척 했나요? 댓글로 \"저요\" 한마디 남겨 주세요. 서로 안아 줄게요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#괜찮은척 #퇴근길 #아빠 #가장 #직장인공감 #위로노래 #록발라드 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "괜찮은 척",
+   "퇴근길",
+   "아빠",
+   "가장",
+   "직장인 공감",
+   "위로 노래",
+   "록발라드",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "note": "MC13 ballad 「괜찮은 척 했나요」 (cover c1 + v2 lines 1 and 6). New hook-first approach from YouTube data (67% swiped in the first seconds): the first frame is M's forced smile while the question is sung at 1 s. Places new to the channel: playground bench at night, office building guard booth, subway at night; CAST20 (bow, coat_bench, coat_back).",
+ "scenes": [
+  {
+   "lines": [
+    0
+   ],
+   "end": 3.2,
+   "plate": "a Korean open-plan office in the evening seen at eye level, rows of grey desks with monitors and paper files, warm ceiling lights, beige walls, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.62,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "smile"
+    }
+   ],
+   "motion": "the man smiles politely but his eyes look tired, he takes a small breath and keeps smiling",
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S1"
+  },
+  {
+   "lines": [
+    0
+   ],
+   "plate": "a Korean open-plan office in the evening seen at eye level, rows of grey desks with monitors and paper files, warm ceiling lights, beige walls, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "boss",
+     "place": {
+      "h": 0.6,
+      "cx": 0.3,
+      "foot": 0.97
+     }
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.58,
+      "cx": 0.7,
+      "foot": 0.98
+     },
+     "expr": "bow",
+     "flip": true
+    }
+   ],
+   "motion": "the boss points at a paper and talks sternly, the man bows a little lower with a polite forced smile",
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S2"
+  },
+  {
+   "lines": [
+    1
+   ],
+   "end": 9.2,
+   "plate": "inside a crowded Korean subway car at night seen at eye level, metal hand poles and hanging straps, blue seats, bright white ceiling lights, dark tunnel outside, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "jun",
+     "place": {
+      "h": 0.5,
+      "cx": 0.2,
+      "foot": 0.92
+     }
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.52,
+      "foot": 0.98
+     },
+     "expr": "sigh"
+    },
+    {
+     "char": "friend",
+     "place": {
+      "h": 0.5,
+      "cx": 0.84,
+      "foot": 0.92
+     },
+     "flip": true
+    }
+   ],
+   "motion": "the man holds a strap and lowers his head with a tired sigh, the train sways gently, the others stand still and look at their phones",
+   "must": [
+    "subway"
+   ],
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S3"
+  },
+  {
+   "lines": [
+    1
+   ],
+   "plate": "inside a Korean subway car at night seen at eye level, metal hand poles and hanging straps, bright white ceiling lights, dark tunnel outside, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.7,
+      "cx": 0.5,
+      "foot": 1.0
+     },
+     "expr": "sigh"
+    }
+   ],
+   "motion": "the man closes his eyes for a moment and breathes out slowly, swaying a little with the train",
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S4"
+  },
+  {
+   "lines": [
+    2
+   ],
+   "end": 16.3,
+   "plate": "a dark Korean office late at night seen at eye level, empty desks, only one desk lamp glowing, dark windows with city lights, other lights off, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "coffee"
+    }
+   ],
+   "motion": "the man alone in the dark office sips from his paper cup and rubs his tired eyes",
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S5"
+  },
+  {
+   "lines": [
+    2
+   ],
+   "plate": "a dim Korean office corridor late at night seen at eye level, grey floor, a few ceiling lights on, closed office doors, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "grandma",
+     "place": {
+      "h": 0.5,
+      "cx": 0.3,
+      "foot": 0.95
+     },
+     "expr": "cleaner"
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.58,
+      "cx": 0.72,
+      "foot": 0.98
+     },
+     "expr": "coffee",
+     "flip": true
+    }
+   ],
+   "motion": "the old cleaning lady stops and smiles kindly at the man, he nods back with a small tired smile",
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S6"
+  },
+  {
+   "lines": [
+    3
+   ],
+   "end": 22.8,
+   "plate": "the entrance of a Korean office building on a cold winter night seen at eye level, a stone step, a small guard booth with warm light, dark street, light snow falling, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.52,
+      "cx": 0.28,
+      "foot": 0.94
+     },
+     "expr": "guard"
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.68,
+      "foot": 0.98
+     },
+     "expr": "coat",
+     "flip": true
+    }
+   ],
+   "motion": "the old night guard nods warmly and pats the man's shoulder, the man in the dark overcoat smiles back, light snow falls",
+   "must": [
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S7"
+  },
+  {
+   "lines": [
+    3
+   ],
+   "plate": "a quiet Korean street on a winter night seen at eye level, a single street lamp with soft orange light, snow on the sidewalk, dark houses, no vehicles, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "coat"
+    }
+   ],
+   "motion": "the man in the dark overcoat stands under the street lamp and breathes out a soft white breath, light snow falls",
+   "must": [
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S8"
+  },
+  {
+   "lines": [
+    4
+   ],
+   "end": 29.0,
+   "plate": "a small Korean apartment playground on a cold winter night seen at eye level, a wooden bench under a street lamp, a slide and swings in soft shadow, light snow on the ground, tall apartment buildings behind with warm lit windows, no glass, no signs with letters",
+   "key_seed": 1301,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.5,
+      "cx": 0.5,
+      "foot": 0.95
+     },
+     "expr": "coat_bench"
+    }
+   ],
+   "motion": "the man sits on the bench holding his small coffee can, he slowly lifts it and takes a small sip, light snow falls",
+   "must": [
+    "bench",
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S9"
+  },
+  {
+   "lines": [
+    4
+   ],
+   "plate": "close view of a wooden bench under a street lamp in a Korean apartment playground on a winter night, light snow, warm lamp glow, dark background with blurred lit windows, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.72,
+      "cx": 0.5,
+      "foot": 1.0
+     },
+     "expr": "coat_bench"
+    }
+   ],
+   "motion": "the man on the bench looks down at the coffee can in his hands and smiles a little sadly, light snow falls",
+   "must": [
+    "bench",
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S10"
+  },
+  {
+   "lines": [
+    5
+   ],
+   "end": 36.6,
+   "plate": "looking up at a tall Korean apartment building on a winter night from the ground, many dark windows and one warm yellow lit window in the middle, light snow falling, dark sky, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 1.0
+     },
+     "expr": "coat_back"
+    }
+   ],
+   "motion": "the man seen from behind stands still and looks up at the building, light snow falls around him",
+   "must": [
+    "snow",
+    "apartment"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S11"
+  },
+  {
+   "lines": [
+    5
+   ],
+   "plate": "a cosy Korean apartment kitchen at night seen at eye level, a wooden dining table with a warm pendant lamp, a pot and bowls on the table, cream walls, curtains, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.56,
+      "cx": 0.3,
+      "foot": 0.96
+     }
+    },
+    {
+     "char": "daughter",
+     "place": {
+      "h": 0.4,
+      "cx": 0.68,
+      "foot": 0.95
+     },
+     "flip": true
+    }
+   ],
+   "motion": "the wife and the little girl sit at the table and look toward the door, waiting, the girl swings her legs, the wife smiles softly",
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S12"
+  },
+  {
+   "lines": [
+    6
+   ],
+   "end": 44.3,
+   "plate": "the entrance of a Korean apartment building on a winter night seen at eye level, a lit doorway with a warm light, snowy steps, snow-covered shrubs, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "coat"
+    }
+   ],
+   "motion": "the man in the dark overcoat wipes his eyes with one hand, takes a deep breath and straightens his back",
+   "must": [
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S13"
+  },
+  {
+   "lines": [
+    6
+   ],
+   "plate": "a quiet Korean apartment hallway at night seen at eye level, beige walls, a brown front door, a warm ceiling light, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.62,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "coat"
+    }
+   ],
+   "motion": "the man in the dark overcoat stands at the door, fixes his scarf and practices a big smile",
+   "avoid": [
+    "Are there more than 1 people (one man)?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S14"
+  },
+  {
+   "lines": [
+    7
+   ],
+   "plate": "the inside of a warm Korean apartment front entrance at night seen at eye level, a shoe area, a wooden floor, warm light, cream walls, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "daughter",
+     "place": {
+      "h": 0.4,
+      "cx": 0.24,
+      "foot": 0.95
+     },
+     "expr": "cheer"
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.62,
+      "cx": 0.55,
+      "foot": 0.98
+     },
+     "expr": "coat"
+    },
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.56,
+      "cx": 0.84,
+      "foot": 0.96
+     },
+     "expr": "laugh",
+     "flip": true
+    }
+   ],
+   "motion": "the little girl cheers and jumps with joy, the man in the dark overcoat smiles wide and opens his arms, the wife laughs warmly",
+   "avoid": [
+    "Are there more than 3 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S15"
+  },
+  {
+   "lines": "outro",
+   "plate": "a cosy Korean apartment kitchen at night seen at eye level, a wooden dining table with a warm pendant lamp, bowls of soup and rice on the table, cream walls, curtains, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "son",
+     "place": {
+      "h": 0.44,
+      "cx": 0.16,
+      "foot": 0.95
+     }
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.42,
+      "foot": 0.98
+     },
+     "expr": "smile"
+    },
+    {
+     "char": "daughter",
+     "place": {
+      "h": 0.4,
+      "cx": 0.66,
+      "foot": 0.95
+     },
+     "expr": "cheer"
+    },
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.56,
+      "cx": 0.87,
+      "foot": 0.96
+     },
+     "expr": "laugh",
+     "flip": true
+    }
+   ],
+   "dressed_for_work": true,
+   "motion": "the family sits around the table, the man laughs with his children, the wife smiles, everyone looks warm and happy",
+   "avoid": [
+    "Are there more than 4 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S16"
+  }
+ ]
+}

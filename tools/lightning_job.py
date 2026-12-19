@@ -54,8 +54,8 @@ def main():
     repo = os.environ.get("REPO", "voxmac/midlifecommuter")
     rel = os.path.relpath(os.path.abspath(spec_path), ROOT) if not setup_only else ""
     shots_url = os.environ.get("SHOTS_URL", "")
-    fetch = (f"rm -rf {H}/job && mkdir -p {H}/job && cd {H}/job && git init -q repo && cd repo && "
-             f"git fetch -q --depth 1 https://github.com/{repo} {sha} && git checkout -q FETCH_HEAD && "
+    fetch = (f"df -h {H} | tail -1; rm -rf {H}/job && mkdir -p {H}/job && cd {H}/job && git init -q repo && cd repo && "
+             f"git fetch -q --depth 1 https://github.com/{repo} {sha} && git checkout -q -f FETCH_HEAD && "
              f"cp tools/lightning_setup.sh tools/lightning_run.sh .. && ln -s {H}/job/repo/assets {H}/job/assets")
     if not setup_only:
         fetch += (f" && python3 -c \"import json,sys;sys.path.insert(0,'tools');from build_kernel import build_source;"
@@ -80,7 +80,7 @@ def main():
     try:
         if get_only: fetch = "true"
         outp = st.run(f"( {fetch} ) 2>&1; echo FETCH_RC=$?")   # run_with_exit_code's stream endpoint is refused
-        if "FETCH_RC=0" not in outp: raise RuntimeError("fetch failed: " + outp[-1500:])
+        if "FETCH_RC=0" not in outp: raise RuntimeError("fetch failed: " + outp[:1200] + " ... " + outp[-600:])
         log("job fetched in the Studio:", st.run(f"ls {H}/job; ls {H}/job/shots 2>/dev/null | wc -l").replace(chr(10), " "))
         script = ("echo done > status" if get_only else
                   f"echo running > status; bash lightning_setup.sh > setup.log 2>&1 && echo done > status || echo failed > status"
