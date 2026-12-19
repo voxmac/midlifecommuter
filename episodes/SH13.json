@@ -276,7 +276,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S1.png",
+   "plate_image": "plate_SH13_S1.png"
   },
   {
    "id": "S2",
@@ -321,7 +323,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S2.png",
+   "plate_image": "plate_SH13_S2.png"
   },
   {
    "id": "S3",
@@ -378,7 +382,9 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S3.png",
+   "plate_image": "plate_SH13_S3.png"
   },
   {
    "id": "S4",
@@ -412,7 +418,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S4.png",
+   "plate_image": "plate_SH13_S4.png"
   },
   {
    "id": "S5",
@@ -425,12 +433,12 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man alone in the dark office sips from his paper cup and rubs his tired eyes",
+   "motion": "the man alone in the dark office lowers his head with a long tired sigh and rubs his eyes",
    "frames": 69,
    "cast": [
     {
      "char": "m",
-     "expr": "coffee",
+     "expr": "sigh",
      "flip": false,
      "place": {
       "h": 0.6,
@@ -441,7 +449,6 @@
     }
    ],
    "must": [
-    "cup",
     "lamp"
    ],
    "avoid": [
@@ -476,7 +483,7 @@
     },
     {
      "char": "m",
-     "expr": "coffee",
+     "expr": "smile",
      "flip": true,
      "place": {
       "h": 0.58,
@@ -537,7 +544,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S7.png",
+   "plate_image": "plate_SH13_S7.png"
   },
   {
    "id": "S8",
@@ -571,7 +580,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S8.png",
+   "plate_image": "plate_SH13_S8.png"
   },
   {
    "id": "S9",
@@ -607,7 +618,9 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1301
+   "key_seed": 1301,
+   "key_image": "key_SH13_S9.png",
+   "plate_image": "plate_SH13_S9.png"
   },
   {
    "id": "S10",
@@ -642,7 +655,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S10.png",
+   "plate_image": "plate_SH13_S10.png"
   },
   {
    "id": "S11",
@@ -655,7 +670,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the wife and the little girl sit at the table waiting, the girl kicks her feet gently, the wife rests her chin on her hand and smiles softly",
+   "motion": "the wife and the little girl stand by the table waiting, the girl rocks gently on her heels, the wife smiles softly",
    "frames": 65,
    "cast": [
     {
@@ -687,7 +702,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S11.png",
+   "plate_image": "plate_SH13_S11.png"
   },
   {
    "id": "S12",
@@ -722,7 +739,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S12.png",
+   "plate_image": "plate_SH13_S12.png"
   },
   {
    "id": "S13",
@@ -756,7 +775,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S13.png",
+   "plate_image": "plate_SH13_S13.png"
   },
   {
    "id": "S14",
@@ -790,7 +811,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S14.png",
+   "plate_image": "plate_SH13_S14.png"
   },
   {
    "id": "S15",
@@ -803,7 +826,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the little girl cheers and jumps with joy, the man in the dark overcoat smiles wide and opens his arms, the wife laughs warmly",
+   "motion": "the little girl cheers and jumps with joy, the man in the dark overcoat smiles wide, the wife laughs warmly",
    "frames": 109,
    "cast": [
     {
@@ -812,18 +835,18 @@
      "flip": false,
      "place": {
       "h": 0.4,
-      "cx": 0.24,
+      "cx": 0.22,
       "foot": 0.95,
       "shadow": 0.45
      }
     },
     {
      "char": "m",
-     "expr": "coat",
+     "expr": "coat_hug",
      "flip": false,
      "place": {
-      "h": 0.62,
-      "cx": 0.55,
+      "h": 0.6,
+      "cx": 0.5,
       "foot": 0.98,
       "shadow": 0.45
      }
@@ -833,7 +856,7 @@
      "expr": "laugh",
      "flip": true,
      "place": {
-      "h": 0.56,
+      "h": 0.52,
       "cx": 0.78,
       "foot": 0.96,
       "shadow": 0.45
@@ -859,7 +882,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the family sits around the table, the man laughs with his children, the wife smiles, everyone looks warm and happy",
+   "motion": "the family stands around the table, the man in the dark overcoat laughs with his children, the wife smiles, everyone looks warm and happy",
    "frames": 73,
    "cast": [
     {
@@ -867,19 +890,19 @@
      "expr": null,
      "flip": false,
      "place": {
-      "h": 0.44,
-      "cx": 0.19,
+      "h": 0.4,
+      "cx": 0.2,
       "foot": 0.95,
       "shadow": 0.45
      }
     },
     {
      "char": "m",
-     "expr": "smile",
+     "expr": "coat_hug",
      "flip": false,
      "place": {
-      "h": 0.6,
-      "cx": 0.4,
+      "h": 0.55,
+      "cx": 0.42,
       "foot": 0.98,
       "shadow": 0.45
      }
@@ -889,8 +912,8 @@
      "expr": "cheer",
      "flip": false,
      "place": {
-      "h": 0.4,
-      "cx": 0.61,
+      "h": 0.37,
+      "cx": 0.63,
       "foot": 0.95,
       "shadow": 0.45
      }
@@ -900,8 +923,8 @@
      "expr": "laugh",
      "flip": true,
      "place": {
-      "h": 0.52,
-      "cx": 0.79,
+      "h": 0.48,
+      "cx": 0.8,
       "foot": 0.96,
       "shadow": 0.45
      }

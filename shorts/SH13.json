@@ -34,7 +34,7 @@
   ],
   "made_for_kids": false
  },
- "note": "MC13 ballad 「괜찮은 척 했나요」 (cover c1 + v2 lines 1 and 6). New hook-first approach from YouTube data (67% swiped in the first seconds): the first frame is M's forced smile while the question is sung at 1 s. Places new to the channel: playground bench at night, office building guard booth, subway at night; CAST20 (bow, coat_bench, coat_back).",
+ "note": "MC13 ballad 「괜찮은 척 했나요」 (cover c1 + v2 lines 1 and 6). New hook-first approach from YouTube data (67% swiped in the first seconds): the first frame is M's forced smile while the question is sung at 1 s. Places new to the channel: playground bench at night, office building guard booth, subway at night; CAST20 (bow, coat_bench, coat_back). | keys picked 2026-12-19 (SH13-1219-1025): S1 v2 S2 v2 S3 v2 S4 v1 S7 v1 S8 v2 S9 v2 S10 v2 S11 v1 S12 v1 S13 v1 S14 v2; redraw S5/S6 (giant coffee cup -> sigh/smile), S15/S16 (sad face at the happy ending -> coat_hug smile, spacing).",
  "scenes": [
   {
    "lines": [
@@ -61,7 +61,9 @@
    "end": 3.1,
    "must": [
     "desk"
-   ]
+   ],
+   "key_image": "key_SH13_S1.png",
+   "plate_image": "plate_SH13_S1.png"
   },
   {
    "lines": [
@@ -96,7 +98,9 @@
    "_id": "S2",
    "must": [
     "desk"
-   ]
+   ],
+   "key_image": "key_SH13_S2.png",
+   "plate_image": "plate_SH13_S2.png"
   },
   {
    "lines": [
@@ -141,7 +145,9 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "_id": "S3",
-   "end": 9.0
+   "end": 9.0,
+   "key_image": "key_SH13_S3.png",
+   "plate_image": "plate_SH13_S3.png"
   },
   {
    "lines": [
@@ -167,7 +173,9 @@
    "_id": "S4",
    "must": [
     "strap"
-   ]
+   ],
+   "key_image": "key_SH13_S4.png",
+   "plate_image": "plate_SH13_S4.png"
   },
   {
    "lines": [
@@ -182,10 +190,10 @@
       "cx": 0.5,
       "foot": 0.98
      },
-     "expr": "coffee"
+     "expr": "sigh"
     }
    ],
-   "motion": "the man alone in the dark office sips from his paper cup and rubs his tired eyes",
+   "motion": "the man alone in the dark office lowers his head with a long tired sigh and rubs his eyes",
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
@@ -193,7 +201,6 @@
    "_id": "S5",
    "end": 15.4,
    "must": [
-    "cup",
     "lamp"
    ]
   },
@@ -219,7 +226,7 @@
       "cx": 0.72,
       "foot": 0.98
      },
-     "expr": "coffee",
+     "expr": "smile",
      "flip": true
     }
    ],
@@ -268,7 +275,9 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "_id": "S7",
-   "end": 22.6
+   "end": 22.6,
+   "key_image": "key_SH13_S7.png",
+   "plate_image": "plate_SH13_S7.png"
   },
   {
    "lines": [
@@ -294,7 +303,9 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S8"
+   "_id": "S8",
+   "key_image": "key_SH13_S8.png",
+   "plate_image": "plate_SH13_S8.png"
   },
   {
    "lines": [
@@ -322,7 +333,9 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S9"
+   "_id": "S9",
+   "key_image": "key_SH13_S9.png",
+   "plate_image": "plate_SH13_S9.png"
   },
   {
    "lines": [
@@ -350,7 +363,9 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "_id": "S10",
-   "end": 35.6
+   "end": 35.6,
+   "key_image": "key_SH13_S10.png",
+   "plate_image": "plate_SH13_S10.png"
   },
   {
    "lines": [
@@ -376,7 +391,7 @@
      "flip": true
     }
    ],
-   "motion": "the wife and the little girl sit at the table waiting, the girl kicks her feet gently, the wife rests her chin on her hand and smiles softly",
+   "motion": "the wife and the little girl stand by the table waiting, the girl rocks gently on her heels, the wife smiles softly",
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
@@ -385,7 +400,9 @@
    "end": 39.4,
    "must": [
     "table"
-   ]
+   ],
+   "key_image": "key_SH13_S11.png",
+   "plate_image": "plate_SH13_S11.png"
   },
   {
    "lines": [
@@ -412,7 +429,9 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S12"
+   "_id": "S12",
+   "key_image": "key_SH13_S12.png",
+   "plate_image": "plate_SH13_S12.png"
   },
   {
    "lines": [
@@ -439,7 +458,9 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "_id": "S13",
-   "end": 45.4
+   "end": 45.4,
+   "key_image": "key_SH13_S13.png",
+   "plate_image": "plate_SH13_S13.png"
   },
   {
    "lines": [
@@ -465,7 +486,9 @@
    "_id": "S14",
    "must": [
     "door"
-   ]
+   ],
+   "key_image": "key_SH13_S14.png",
+   "plate_image": "plate_SH13_S14.png"
   },
   {
    "lines": [
@@ -475,34 +498,34 @@
    "cast": [
     {
      "char": "daughter",
+     "expr": "cheer",
      "place": {
       "h": 0.4,
-      "cx": 0.24,
+      "cx": 0.22,
       "foot": 0.95
-     },
-     "expr": "cheer"
+     }
     },
     {
      "char": "m",
+     "expr": "coat_hug",
      "place": {
-      "h": 0.62,
-      "cx": 0.55,
+      "h": 0.6,
+      "cx": 0.5,
       "foot": 0.98
-     },
-     "expr": "coat"
+     }
     },
     {
      "char": "wife",
+     "expr": "laugh",
      "place": {
-      "h": 0.56,
+      "h": 0.52,
       "cx": 0.78,
       "foot": 0.96
      },
-     "expr": "laugh",
      "flip": true
     }
    ],
-   "motion": "the little girl cheers and jumps with joy, the man in the dark overcoat smiles wide and opens his arms, the wife laughs warmly",
+   "motion": "the little girl cheers and jumps with joy, the man in the dark overcoat smiles wide, the wife laughs warmly",
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
@@ -510,7 +533,8 @@
    "_id": "S15",
    "must": [
     "entrance"
-   ]
+   ],
+   "dressed_for_work": true
   },
   {
    "lines": "outro",
@@ -519,42 +543,41 @@
     {
      "char": "son",
      "place": {
-      "h": 0.44,
-      "cx": 0.19,
+      "h": 0.4,
+      "cx": 0.2,
       "foot": 0.95
      }
     },
     {
      "char": "m",
+     "expr": "coat_hug",
      "place": {
-      "h": 0.6,
-      "cx": 0.4,
+      "h": 0.55,
+      "cx": 0.42,
       "foot": 0.98
-     },
-     "expr": "smile"
+     }
     },
     {
      "char": "daughter",
+     "expr": "cheer",
      "place": {
-      "h": 0.4,
-      "cx": 0.61,
+      "h": 0.37,
+      "cx": 0.63,
       "foot": 0.95
-     },
-     "expr": "cheer"
+     }
     },
     {
      "char": "wife",
+     "expr": "laugh",
      "place": {
-      "h": 0.52,
-      "cx": 0.79,
+      "h": 0.48,
+      "cx": 0.8,
       "foot": 0.96
      },
-     "expr": "laugh",
      "flip": true
     }
    ],
-   "dressed_for_work": true,
-   "motion": "the family sits around the table, the man laughs with his children, the wife smiles, everyone looks warm and happy",
+   "motion": "the family stands around the table, the man in the dark overcoat laughs with his children, the wife smiles, everyone looks warm and happy",
    "avoid": [
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
@@ -562,7 +585,8 @@
    "_id": "S16",
    "must": [
     "table"
-   ]
+   ],
+   "dressed_for_work": true
   }
  ]
 }
