@@ -1,0 +1,39 @@
+name: soften
+# Keep a picked take exactly but soften its mix: demucs splits voice and band, then the band is
+# pulled back and its harsh top tamed, the voice gets gentle compression and less bite. Free CPU.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: "release with the mp3", required: true}
+      file: {description: "mp3 name, e.g. MC13_v2.mp3", required: true}
+      issue: {description: "issue to comment on", required: true}
+permissions: {contents: write, issues: write}
+jobs:
+  soften:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs
+          mkdir O && gh release download "${{ inputs.tag }}" -R $REPO -p "${{ inputs.file }}" -D O
+          f=O/${{ inputs.file }}; n=$(basename $f .mp3)
+          ffmpeg -loglevel error -y -i $f -ac 2 -ar 44100 /tmp/$n.wav
+          python -m demucs --two-stems=vocals -n htdemucs -o /tmp/sep /tmp/$n.wav
+          V=/tmp/sep/htdemucs/$n/vocals.wav; B=/tmp/sep/htdemucs/$n/no_vocals.wav
+          mk() { # name band_db band_shelf voice_cut
+            ffmpeg -loglevel error -y -i $V -i $B -filter_complex "\
+          [0]equalizer=f=3200:t=q:w=1.2:g=$4,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,aecho=0.8:0.5:60:0.12[v];\
+          [1]volume=$2dB,equalizer=f=2800:t=q:w=1:g=-3,highshelf=f=6000:g=$3,acompressor=threshold=-18dB:ratio=3:attack=10:release=200[b];\
+          [v][b]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.0:LRA=9" -ar 44100 -b:a 192k OUT/${n}_$1.mp3; }
+          mkdir OUT
+          mk soft1 -3 -3 -2
+          mk soft2 -5 -5 -3
+          mk soft3 -7 -6 -4
+          T=${{ inputs.tag }}-soft; gh release create $T -R $REPO --prerelease -t "$T" -n "softened mixes of ${{ inputs.file }}" OUT/*.mp3
+          { echo "**Softened mixes of ${{ inputs.file }}** (same take; band pulled back, harsh top tamed, voice smoother):"; for x in OUT/*.mp3; do b=$(basename $x); echo "- [$b](https://github.com/$REPO/releases/download/$T/$b)"; done; } > body.md
+          gh issue comment ${{ inputs.issue }} -R $REPO --body-file body.md
