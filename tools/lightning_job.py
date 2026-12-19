@@ -64,6 +64,10 @@ def main():
         fetch += f" && mkdir -p {H}/job/shots && curl -sL {shots_url} -o /tmp/s.tgz && tar xzf /tmp/s.tgz -C {H}/job/shots"
 
     t0 = time.time()
+    try:   # a cancelled earlier run can leave the Studio running (and billing): stop it first
+        if "running" in str(st.status).lower():
+            log("Studio still running from an earlier run - stopping it first"); st.stop(); time.sleep(20)
+    except Exception as ex: log("status check failed:", repr(ex)[:200])
     log(f"starting Studio on {gpu} (interruptible={interruptible})")
     try:
         st.start(MACHINES.get(gpu, gpu), interruptible=interruptible)
