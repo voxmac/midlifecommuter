@@ -1,0 +1,22 @@
+{
+ "type": "song",
+ "lang": "ko",
+ "voice": "male",
+ "time": "4",
+ "gpu": "T4",
+ "id": "MC14",
+ "title": "아버지도 이렇게 버티셨나요",
+ "bpm": 74,
+ "key": "G major",
+ "duration": 60,
+ "seeds": [
+  14201,
+  14237,
+  14273,
+  14311
+ ],
+ "lightning_gpu": "L40S",
+ "style": "emotional Korean folk rock ballad, warm strummed acoustic guitar, soft harmonica, piano, cello and strings swelling in the chorus, drums entering gently at the second chorus, one man sings alone: a husky raspy Korean male ballad voice in his 40s, warm and cracked, the verse is close and quiet, the chorus rises with a natural smooth heartfelt belt, tender and round, holding back tears, the same man from start to end, a short acoustic guitar ending",
+ "note": "Song 14 (BALLAD 2 of 3). Same recipe that the user approved in MC13: a question hook sung at 0 s, husky voice that sings high notes naturally (smooth, not sharp), 8 lines, ~55 s Short. Instruments differ from MC13 (acoustic guitar + harmonica instead of electric guitar). Story: on the way home M calls his old father; he now sees his father's back in himself.",
+ "lyrics": "[Chorus]\n아버지도 이렇게 버티셨나요\n말없이 돌아서 우셨나요\n그때는 몰랐던 그 뒷모습이\n이제는 내 모습이 됐네요\n\n[Verse]\n퇴근길 전화 한 통 걸어\n밥은 드셨냐고 묻는다\n\n[Chorus]\n아버지도 이렇게 버티셨나요\n보고 싶다고 처음 말해요"
+}
