@@ -904,6 +904,13 @@ EDITS = {
                 "secret smile, no briefcase, nothing in his hands.",
     "coat_bags": "Dress the {n} in a long dark charcoal wool overcoat and a thick knitted red scarf; he holds three small white paper "
                  "snack bags together in both hands in front of his chest and looks down at them with a happy little smile, no briefcase.",
+    # MC13 / SH13 「괜찮은 척 했나요」
+    "bow": "Make the {n} bow politely forward from the waist at about thirty degrees, hands together in front of him, no briefcase, "
+           "with a forced polite smile on a tired face.",
+    "coat_bench": "Dress the {n} in a long dark charcoal wool overcoat and a thick knitted red scarf; he sits down as if on a bench, "
+                  "both hands wrapped around one small coffee can resting on his knees, shoulders slumped, a quiet tired face, no briefcase.",
+    "coat_back": "Dress the {n} in a long dark charcoal wool overcoat and a thick knitted red scarf and show him from behind, standing still "
+                 "with his head tilted up as if looking up at a tall building, both hands empty at his sides, no briefcase.",
 }
 # M after leaving the company (songs 2+ of the second-life arc): his own face and hair, everyday clothes, no badge or briefcase
 EDITS["office"] = ("Change only her clothes to neat office wear: a light beige blazer over a white blouse, black slacks, low black heels, "

@@ -1,0 +1,26 @@
+{
+ "id": "CAST20",
+ "type": "cast",
+ "gpu": "T4",
+ "lightning_gpu": "T4",
+ "engine": "qwen_edit",
+ "chars": [
+  "m"
+ ],
+ "pairs": [
+  [
+   "m",
+   "bow"
+  ],
+  [
+   "m",
+   "coat_bench"
+  ],
+  [
+   "m",
+   "coat_back"
+  ]
+ ],
+ "per_item": 3,
+ "note": "MC13 / SH13 「괜찮은 척 했나요」: M bowing with a forced smile (office); M in the winter overcoat sitting on a playground bench with a coffee can; M from behind looking up at the apartment."
+}
