@@ -1,0 +1,22 @@
+{
+ "type": "song",
+ "lang": "ko",
+ "voice": "male",
+ "time": "4",
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "id": "MC13",
+ "title": "벤치 위 십 분",
+ "bpm": 78,
+ "key": "D major",
+ "duration": 76,
+ "seeds": [
+  13101,
+  13137,
+  13173,
+  13211
+ ],
+ "style": "tender Korean piano ballad, warm felt upright piano leading, soft string quartet swelling in the chorus, a gentle warm bass, very soft brushed drums from the chorus, one man sings alone: a deep low husky male baritone voice in his late 40s, warm chest voice, the melody stays low in his comfortable range, quiet tired verses with a little wry humour, a warm heartfelt sing-along chorus, the same man from start to end, a cold quiet evening outside an apartment, bittersweet to hopeful, a short soft piano ending",
+ "note": "Song 13 (BALLAD 1 of 3 - user rule 2026-12-19: ballad 3, upbeat 1, ballad 3, upbeat 1, ballad 1, upbeat 1). Piano-led to differ from guitar-led MC12. 웃픈: dad sits ten minutes on the apartment playground bench with a can of coffee before going home, looks up at his lit window; killing part '십 분만 십 분만 쉬어 가자'; walks in with a big smile.",
+ "lyrics": "[Verse]\n아파트 앞 놀이터 벤치\n캔커피 하나 따서 앉는다\n집에 가기 전 딱 십 분만\n아빠 말고 나로 있는다\n\n[Chorus]\n십 분만 십 분만 쉬어 가자\n불 켜진 우리 집 창문 보며\n식어 가는 캔커피 한 모금\n오늘도 잘 버텼다\n\n[Outro]\n아빠 왔다 문 열고 들어가\n다시 웃는 우리 집 가장"
+}
