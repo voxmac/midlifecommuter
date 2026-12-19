@@ -33,7 +33,21 @@ spec["style"] = _pos(spec["style"])
 ext = spec.get("extend")   # keep a chosen take and redo only its tail (e.g. a last line that was cut off), longer if needed
 for i, seed in enumerate(spec.get("seeds", [11, 22, 33, 44])):
     t0 = time.time()
-    if ext:
+    cov = spec.get("cover")
+    if cov:
+        # re-sing a picked take: same structure and melody, new voice/timbre (MC13: v2 kept, its sharp belt softened).
+        st = cov.get("strength", [0.8, 0.7, 0.8, 0.7]); st = st[i % len(st)] if isinstance(st, list) else st
+        p = GenerationParams(task_type="cover", src_audio=spec["_src"], audio_cover_strength=st, thinking=False,
+                             caption=_pos(spec["style"] + ", " + cov.get("caption", "")), lyrics=spec["lyrics"],
+                             bpm=spec.get("bpm"), keyscale=spec.get("key", ""), timesignature=spec.get("time", "4"),
+                             vocal_language=spec.get("lang", "en"), duration=cov.get("total", -1), inference_steps=8,
+                             guidance_scale=1.0, seed=seed)
+        import torch; torch.cuda.empty_cache()
+        r = generate_music(dit, llm, params=p, config=GenerationConfig(batch_size=1, audio_format="wav"), save_dir=out)
+        if not r.success: print("FAILED", seed, r.status_message, flush=True); continue
+        a = r.audios[0]; dst = f"{out}/{spec['id']}_v{i + 1}.wav"; os.replace(a["path"], dst)
+        print("cover strength", st, flush=True)
+    elif ext:
         # one or several short windows, each repainted on top of the previous one (MC10: three mis-heard lines fixed in
         # one run). Each window gets ONLY its own lines - with the full sheet the model loses its place (MC09).
         wins = ext if isinstance(ext, list) else [ext]; src = spec["_src"]; ok = True
@@ -83,7 +97,10 @@ def produce_song(spec):
         sh(f"cd {ACE_DIR} && uv sync -q")
         # T4 has no bfloat16: ACE-Step falls back to float16, whose latents overflow to NaN. Use float32 instead.
         sh(f"sed -i 's/self.dtype = torch.float16/self.dtype = torch.float32/' {ACE_DIR}/acestep/core/generation/handler/init_service_orchestrator.py")
-    if spec.get("extend"):
+    if spec.get("cover"):
+        c0 = spec["cover"]; src = find_input(c0["from"]); assert src, "cover: source take not in assets"
+        spec = {**spec, "_src": "/tmp/cover_src.wav"}; sh(f'ffmpeg -loglevel error -y -i "{src}" -ar 48000 -ac 2 /tmp/cover_src.wav')
+    elif spec.get("extend"):
         e0 = spec["extend"][0] if isinstance(spec["extend"], list) else spec["extend"]
         src = find_input(e0["from"]); assert src, "extend: source take not in assets"
         spec = {**spec, "_src": "/tmp/extend_src.wav"}; sh(f'ffmpeg -loglevel error -y -i "{src}" -ar 48000 -ac 2 -t {e0.get("total", e0["end"])} /tmp/extend_src.wav')

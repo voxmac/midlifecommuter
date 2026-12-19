@@ -11,20 +11,23 @@
  "key": "A minor",
  "duration": 58,
  "seeds": [
-  13701,
-  13737,
-  13773,
-  13811
+  13537,
+  13901,
+  13937,
+  13973
  ],
  "style": "emotional Korean rock ballad, raw slightly overdriven electric guitar with a clean acoustic guitar, piano, big drums and bass crashing in at the chorus, one man sings alone: a husky raspy Korean male rock ballad voice in his 40s, cracked and warm, the verse is close and quiet, the chorus soars high with a natural powerful raspy belt full of emotion, cathartic and heartbreaking, the same man from start to end, a short guitar ending",
- "note": "Song 13 v3 (BALLAD 1 of 3). User 2026-12-19: high notes are fine but our low-baritone voice sounds wrong singing them; learn from the AI hit 「꿈꾸던 어른이 되었나요?」 (rock ballad, rough guitar, husky high belt, a question hook over everyday commute scenes, 15-s Shorts). Hook question sung at 0-1 s: '오늘도 괜찮은 척 했나요'. Shorts win in seconds: chorus first, 8 lines. User picked v2 (too strong); mix-only softening did not fix the sharp high notes -> re-sing lines 6-8 (32.6-56.5 s, the flagged climax) on top of v2 with a gentle head-voice caption.",
+ "note": "Song 13 v3 (BALLAD 1 of 3). User 2026-12-19: high notes are fine but our low-baritone voice sounds wrong singing them; learn from the AI hit 「꿈꾸던 어른이 되었나요?」 (rock ballad, rough guitar, husky high belt, a question hook over everyday commute scenes, 15-s Shorts). Hook question sung at 0-1 s: '오늘도 괜찮은 척 했나요'. Shorts win in seconds: chorus first, 8 lines. User picked v2 (too strong); mix-only softening did not fix the sharp high notes -> re-sing lines 6-8 (32.6-56.5 s, the flagged climax) on top of v2 with a gentle head-voice caption. Repaint of 32.6-56.5 s dropped line 6 in all four takes -> use ACE-Step 'cover' on the whole v2 instead (keeps structure and melody, new softer voice).",
  "lyrics": "[Chorus]\n오늘도 괜찮은 척 했나요\n웃으며 고개 숙였나요\n아무도 몰라준 그 하루를\n내가 대신 안아 줄게요\n\n[Verse]\n놀이터 벤치 캔커피 하나\n불 켜진 창만 올려다봤죠\n\n[Chorus]\n오늘도 괜찮은 척 했나요\n그래도 웃으며 문을 열죠",
- "extend": {
+ "cover": {
   "from": "MC13_v2.mp3",
-  "start": 32.6,
-  "end": 56.5,
   "total": 69.0,
-  "caption": "the same husky male voice as before, now softer and warmer: the high notes are sung gently with a tender breathy head voice, restrained and heartfelt like holding back tears, smooth and round, the band stays warm and soft under him",
-  "lyrics": "[Verse]\n불 켜진 창만 올려다봤죠\n\n[Chorus]\n오늘도 괜찮은 척 했나요\n그래도 웃으며 문을 열죠"
+  "strength": [
+   0.85,
+   0.75,
+   0.85,
+   0.75
+  ],
+  "caption": "the same song, the same melody and arrangement, now a softer warmer husky male voice: the high notes are sung smoothly and gently with a warm round head voice, tender and heartfelt like holding back tears, the band a little softer"
  }
 }
