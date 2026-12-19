@@ -220,9 +220,9 @@
  "captions": true,
  "props": {},
  "retake": [],
- "keys_only": true,
- "make_plates": true,
- "key_variants": 2,
+ "keys_only": false,
+ "make_plates": false,
+ "key_variants": 1,
  "upload": {
   "title": "오늘도 괜찮은 척 했나요? 퇴근길 놀이터 벤치 위 십 분 | 아빠 록발라드 #shorts",
   "description": "오늘도 웃으며 고개 숙이고, 괜찮은 척 하루를 버텼습니다.\n아무도 몰라준 그 하루, 집에 올라가기 전 놀이터 벤치에서 캔커피 하나로 십 분.\n불 켜진 우리 집 창을 올려다보고, 다시 웃으며 문을 엽니다.\n\n🎵 괜찮은 척 했나요 - MIDLIFE COMMUTER\n💬 오늘 당신도 괜찮은 척 했나요? 댓글로 \"저요\" 한마디 남겨 주세요. 서로 안아 줄게요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#괜찮은척 #퇴근길 #아빠 #가장 #직장인공감 #위로노래 #록발라드 #MIDLIFECOMMUTER #shorts",
@@ -454,7 +454,9 @@
    "avoid": [
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S5.png",
+   "plate_image": "plate_SH13_S5.png"
   },
   {
    "id": "S6",
@@ -499,7 +501,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S6.png",
+   "plate_image": "plate_SH13_S6.png"
   },
   {
    "id": "S7",
@@ -869,7 +873,9 @@
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S15.png",
+   "plate_image": "plate_SH13_S15.png"
   },
   {
    "id": "S16",
@@ -936,7 +942,9 @@
    "avoid": [
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH13_S16.png",
+   "plate_image": "plate_SH13_S16.png"
   }
  ]
 }
