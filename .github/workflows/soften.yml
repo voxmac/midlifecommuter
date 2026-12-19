@@ -19,7 +19,7 @@ jobs:
       - run: |
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          pip install -q demucs
+          pip install -q demucs numpy soundfile
           mkdir O && gh release download "${{ inputs.tag }}" -R $REPO -p "${{ inputs.file }}" -D O
           f=O/${{ inputs.file }}; n=$(basename $f .mp3)
           ffmpeg -loglevel error -y -i $f -ac 2 -ar 44100 /tmp/$n.wav
