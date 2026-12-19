@@ -1,0 +1,69 @@
+{
+ "lines": [
+  {
+   "line": "오늘도 괜찮은 척 했나요",
+   "section": "Chorus",
+   "words": 10,
+   "matched": 10,
+   "start": 0.0,
+   "end": 6.28
+  },
+  {
+   "line": "웃으며 고개 숙였나요",
+   "section": "Chorus",
+   "words": 9,
+   "matched": 9,
+   "start": 6.28,
+   "end": 11.68
+  },
+  {
+   "line": "아무도 몰라준 그 하루를",
+   "section": "Chorus",
+   "words": 10,
+   "matched": 10,
+   "start": 11.68,
+   "end": 19.08
+  },
+  {
+   "line": "내가 대신 안아 줄게요",
+   "section": "Chorus",
+   "words": 9,
+   "matched": 9,
+   "start": 19.08,
+   "end": 24.46
+  },
+  {
+   "line": "놀이터 벤치 캔커피 하나",
+   "section": "Verse",
+   "words": 10,
+   "matched": 10,
+   "start": 27.72,
+   "end": 31.52
+  },
+  {
+   "line": "불 켜진 창만 올려다봤죠",
+   "section": "Verse",
+   "words": 10,
+   "matched": 10,
+   "start": 31.52,
+   "end": 38.18
+  },
+  {
+   "line": "오늘도 괜찮은 척 했나요",
+   "section": "Chorus",
+   "words": 10,
+   "matched": 10,
+   "start": 42.92,
+   "end": 47.8
+  },
+  {
+   "line": "그래도 웃으며 문을 열죠",
+   "section": "Chorus",
+   "words": 10,
+   "matched": 10,
+   "start": 47.8,
+   "end": 53.78
+  }
+ ],
+ "heard": []
+}

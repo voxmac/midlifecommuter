@@ -40,7 +40,6 @@
    "lines": [
     0
    ],
-   "end": 3.2,
    "plate": "a Korean open-plan office in the evening seen at eye level, rows of grey desks with monitors and paper files, warm ceiling lights, beige walls, no glass, no signs with letters",
    "cast": [
     {
@@ -58,7 +57,11 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S1"
+   "_id": "S1",
+   "end": 3.1,
+   "must": [
+    "desk"
+   ]
   },
   {
    "lines": [
@@ -85,18 +88,20 @@
      "flip": true
     }
    ],
-   "motion": "the boss points at a paper and talks sternly, the man bows a little lower with a polite forced smile",
+   "motion": "the boss talks sternly and taps the desk with his finger, the man bows a little lower with a polite forced smile",
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S2"
+   "_id": "S2",
+   "must": [
+    "desk"
+   ]
   },
   {
    "lines": [
     1
    ],
-   "end": 9.2,
    "plate": "inside a crowded Korean subway car at night seen at eye level, metal hand poles and hanging straps, blue seats, bright white ceiling lights, dark tunnel outside, no glass, no signs with letters",
    "cast": [
     {
@@ -120,7 +125,7 @@
      "char": "friend",
      "place": {
       "h": 0.5,
-      "cx": 0.84,
+      "cx": 0.79,
       "foot": 0.92
      },
      "flip": true
@@ -128,13 +133,15 @@
    ],
    "motion": "the man holds a strap and lowers his head with a tired sigh, the train sways gently, the others stand still and look at their phones",
    "must": [
-    "subway"
+    "subway",
+    "phone"
    ],
    "avoid": [
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S3"
+   "_id": "S3",
+   "end": 9.0
   },
   {
    "lines": [
@@ -157,13 +164,15 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S4"
+   "_id": "S4",
+   "must": [
+    "strap"
+   ]
   },
   {
    "lines": [
     2
    ],
-   "end": 16.3,
    "plate": "a dark Korean office late at night seen at eye level, empty desks, only one desk lamp glowing, dark windows with city lights, other lights off, no glass, no signs with letters",
    "cast": [
     {
@@ -181,7 +190,12 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S5"
+   "_id": "S5",
+   "end": 15.4,
+   "must": [
+    "cup",
+    "lamp"
+   ]
   },
   {
    "lines": [
@@ -214,13 +228,15 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S6"
+   "_id": "S6",
+   "must": [
+    "corridor"
+   ]
   },
   {
    "lines": [
     3
    ],
-   "end": 22.8,
    "plate": "the entrance of a Korean office building on a cold winter night seen at eye level, a stone step, a small guard booth with warm light, dark street, light snow falling, no glass, no signs with letters",
    "cast": [
     {
@@ -251,7 +267,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S7"
+   "_id": "S7",
+   "end": 22.6
   },
   {
    "lines": [
@@ -283,7 +300,6 @@
    "lines": [
     4
    ],
-   "end": 29.0,
    "plate": "a small Korean apartment playground on a cold winter night seen at eye level, a wooden bench under a street lamp, a slide and swings in soft shadow, light snow on the ground, tall apartment buildings behind with warm lit windows, no glass, no signs with letters",
    "key_seed": 1301,
    "cast": [
@@ -310,36 +326,8 @@
   },
   {
    "lines": [
-    4
-   ],
-   "plate": "close view of a wooden bench under a street lamp in a Korean apartment playground on a winter night, light snow, warm lamp glow, dark background with blurred lit windows, no glass, no signs with letters",
-   "cast": [
-    {
-     "char": "m",
-     "place": {
-      "h": 0.72,
-      "cx": 0.5,
-      "foot": 1.0
-     },
-     "expr": "coat_bench"
-    }
-   ],
-   "motion": "the man on the bench looks down at the coffee can in his hands and smiles a little sadly, light snow falls",
-   "must": [
-    "bench",
-    "snow"
-   ],
-   "avoid": [
-    "Are there more than 1 people (one man)?",
-    "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "_id": "S10"
-  },
-  {
-   "lines": [
     5
    ],
-   "end": 36.6,
    "plate": "looking up at a tall Korean apartment building on a winter night from the ground, many dark windows and one warm yellow lit window in the middle, light snow falling, dark sky, no glass, no signs with letters",
    "cast": [
     {
@@ -361,7 +349,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S11"
+   "_id": "S10",
+   "end": 35.6
   },
   {
    "lines": [
@@ -387,9 +376,40 @@
      "flip": true
     }
    ],
-   "motion": "the wife and the little girl sit at the table and look toward the door, waiting, the girl swings her legs, the wife smiles softly",
+   "motion": "the wife and the little girl sit at the table waiting, the girl kicks her feet gently, the wife rests her chin on her hand and smiles softly",
    "avoid": [
     "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ],
+   "_id": "S11",
+   "end": 39.4,
+   "must": [
+    "table"
+   ]
+  },
+  {
+   "lines": [
+    5
+   ],
+   "plate": "close view of a wooden bench under a street lamp in a Korean apartment playground on a winter night, light snow, warm lamp glow, dark background with blurred lit windows, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.72,
+      "cx": 0.5,
+      "foot": 1.0
+     },
+     "expr": "coat_bench"
+    }
+   ],
+   "motion": "the man on the bench looks down at the coffee can in his hands and smiles a little sadly, light snow falls",
+   "must": [
+    "bench",
+    "snow"
+   ],
+   "avoid": [
+    "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "_id": "S12"
@@ -398,7 +418,6 @@
    "lines": [
     6
    ],
-   "end": 44.3,
    "plate": "the entrance of a Korean apartment building on a winter night seen at eye level, a lit doorway with a warm light, snowy steps, snow-covered shrubs, no glass, no signs with letters",
    "cast": [
     {
@@ -419,7 +438,8 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S13"
+   "_id": "S13",
+   "end": 45.4
   },
   {
    "lines": [
@@ -442,7 +462,10 @@
     "Are there more than 1 people (one man)?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S14"
+   "_id": "S14",
+   "must": [
+    "door"
+   ]
   },
   {
    "lines": [
@@ -472,7 +495,7 @@
      "char": "wife",
      "place": {
       "h": 0.56,
-      "cx": 0.84,
+      "cx": 0.78,
       "foot": 0.96
      },
      "expr": "laugh",
@@ -484,7 +507,10 @@
     "Are there more than 3 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S15"
+   "_id": "S15",
+   "must": [
+    "entrance"
+   ]
   },
   {
    "lines": "outro",
@@ -494,7 +520,7 @@
      "char": "son",
      "place": {
       "h": 0.44,
-      "cx": 0.16,
+      "cx": 0.19,
       "foot": 0.95
      }
     },
@@ -502,7 +528,7 @@
      "char": "m",
      "place": {
       "h": 0.6,
-      "cx": 0.42,
+      "cx": 0.4,
       "foot": 0.98
      },
      "expr": "smile"
@@ -511,7 +537,7 @@
      "char": "daughter",
      "place": {
       "h": 0.4,
-      "cx": 0.66,
+      "cx": 0.61,
       "foot": 0.95
      },
      "expr": "cheer"
@@ -519,8 +545,8 @@
     {
      "char": "wife",
      "place": {
-      "h": 0.56,
-      "cx": 0.87,
+      "h": 0.52,
+      "cx": 0.79,
       "foot": 0.96
      },
      "expr": "laugh",
@@ -533,7 +559,10 @@
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "_id": "S16"
+   "_id": "S16",
+   "must": [
+    "table"
+   ]
   }
  ]
 }
