@@ -6,17 +6,17 @@
  "gpu": "T4",
  "lightning_gpu": "L40S",
  "id": "MC13",
- "title": "벤치 위 십 분",
+ "title": "괜찮냐고 아무도 묻지 않아",
  "bpm": 78,
  "key": "D major",
- "duration": 76,
+ "duration": 52,
  "seeds": [
-  13101,
-  13137,
-  13173,
-  13211
+  13301,
+  13337,
+  13373,
+  13411
  ],
- "style": "tender Korean piano ballad, warm felt upright piano leading, soft string quartet swelling in the chorus, a gentle warm bass, very soft brushed drums from the chorus, one man sings alone: a deep low husky male baritone voice in his late 40s, warm chest voice, the melody stays low in his comfortable range, quiet tired verses with a little wry humour, a warm heartfelt sing-along chorus, the same man from start to end, a cold quiet evening outside an apartment, bittersweet to hopeful, a short soft piano ending",
- "note": "Song 13 (BALLAD 1 of 3 - user rule 2026-12-19: ballad 3, upbeat 1, ballad 3, upbeat 1, ballad 1, upbeat 1). Piano-led to differ from guitar-led MC12. 웃픈: dad sits ten minutes on the apartment playground bench with a can of coffee before going home, looks up at his lit window; killing part '십 분만 십 분만 쉬어 가자'; walks in with a big smile.",
- "lyrics": "[Verse]\n아파트 앞 놀이터 벤치\n캔커피 하나 따서 앉는다\n집에 가기 전 딱 십 분만\n아빠 말고 나로 있는다\n\n[Chorus]\n십 분만 십 분만 쉬어 가자\n불 켜진 우리 집 창문 보며\n식어 가는 캔커피 한 모금\n오늘도 잘 버텼다\n\n[Outro]\n아빠 왔다 문 열고 들어가\n다시 웃는 우리 집 가장"
+ "style": "intimate Korean piano ballad, the voice starts on the very first beat with no intro, warm felt upright piano, soft cello and string quartet swelling gently in the second chorus, one man sings alone: a deep low husky male baritone voice in his late 40s, soft conversational sung delivery close to the microphone, the whole melody moves in a narrow low range around his speaking voice, the chorus stays in the same low register and grows only through the strings, tender, honest, heartbreaking yet warm, the same man from start to end, a cold quiet evening outside an apartment, ends with one soft piano chord",
+ "note": "Song 13 v2 (BALLAD 1 of 3). Rewritten 2026-12-19 after YouTube Studio data (last 28 days: 1,073 views, only 32.8% chose to keep watching, avg 0:21 of ~1:05): hook line sung at 0-1 s, no intro, 52 s, low narrow melody (user: high notes unnatural), lyrics built on one unsaid feeling. Dad sits ten minutes on the playground bench before going home; nobody asks if he is okay, so he asks his can of coffee.",
+ "lyrics": "[Chorus]\n괜찮냐고 아무도 묻지 않아\n캔커피한테 내가 묻는다\n\n[Verse]\n놀이터 벤치 딱 십 분만\n아빠 언제 와 문자 한 통\n불 켜진 우리 집 창을 보며\n오늘도 잘 버텼다 나한테 말한다\n\n[Chorus]\n괜찮냐고 아무도 묻지 않아도\n아빠 왔다 웃으며 문을 연다"
 }
