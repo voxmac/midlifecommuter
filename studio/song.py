@@ -13,14 +13,18 @@ from acestep.llm_inference import LLMHandler
 from acestep.inference import GenerationParams, GenerationConfig, generate_music
 spec, out = json.load(open(sys.argv[1])), sys.argv[2]
 dit = AceStepHandler()
-msg, ok = dit.initialize_service(project_root="/tmp/ace", config_path=spec.get("dit", "acestep-v15-turbo"), device="cuda", offload_to_cpu=True)
+if spec.get("dit", "acestep-v15-turbo") != "acestep-v15-turbo":   # higher-quality DiT (XL sft etc.): fetch once into the cache
+    from acestep.model_downloader import ensure_dit_model
+    from pathlib import Path as _P
+    print("DiT model:", ensure_dit_model(spec["dit"], _P("/tmp/ace/checkpoints")), flush=True)
+msg, ok = dit.initialize_service(project_root="/tmp/ace", config_path=spec.get("dit", "acestep-v15-turbo"), device="cuda", offload_to_cpu=spec.get("offload", True))
 print("DiT:", msg, flush=True); assert ok, msg
 from acestep.model_downloader import ensure_lm_model
 from pathlib import Path
 print("LM model:", ensure_lm_model(spec.get("lm", "acestep-5Hz-lm-0.6B"), Path("/tmp/ace/checkpoints")), flush=True)
 llm = LLMHandler()
 msg, ok = llm.initialize(checkpoint_dir="/tmp/ace/checkpoints", lm_model_path=spec.get("lm", "acestep-5Hz-lm-0.6B"),
-                         backend="pt", device="cuda", offload_to_cpu=True, dtype=None)
+                         backend="pt", device="cuda", offload_to_cpu=spec.get("offload", True), dtype=None)
 print("LM:", msg, flush=True); assert ok, msg
 rep = []
 import re as _re
@@ -68,8 +72,8 @@ for i, seed in enumerate(spec.get("seeds", [11, 22, 33, 44])):
     else:
         p = GenerationParams(task_type="text2music", thinking=True, caption=spec["style"] + ("" if spec.get("intro") else ", very short intro of one bar, the vocals start within the first two seconds"), lyrics=spec["lyrics"],
                          bpm=spec.get("bpm"), keyscale=spec.get("key", ""), timesignature=spec.get("time", "4"),
-                         vocal_language=spec.get("lang", "en"), duration=spec.get("duration", 120), inference_steps=8,
-                         guidance_scale=1.0, seed=seed)
+                         vocal_language=spec.get("lang", "en"), duration=spec.get("duration", 120), inference_steps=spec.get("steps", 8),
+                         guidance_scale=spec.get("cfg", 1.0), shift=spec.get("shift", 1.0), seed=seed)
         import torch; torch.cuda.empty_cache()
         r = generate_music(dit, llm, params=p, config=GenerationConfig(batch_size=1, audio_format="wav"), save_dir=out)
         if not r.success: print("FAILED", seed, r.status_message, flush=True); continue
