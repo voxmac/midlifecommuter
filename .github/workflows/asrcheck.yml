@@ -22,7 +22,7 @@ jobs:
           sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
           pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           pip install -q demucs faster-whisper
-          mkdir O && gh release download "${{ inputs.tag }}" -R $REPO -p "${{ inputs.pattern }}" -D O
+          mkdir O && if [ "${{ inputs.tag }}" = assets ]; then cp assets/${{ inputs.pattern }} O/; else gh release download "${{ inputs.tag }}" -R $REPO -p "${{ inputs.pattern }}" -D O; fi
           S=${{ inputs.start }}; E=${{ inputs.end }}
           echo "**What is heard at ${S}–${E} s** (vocals separated, Whisper medium, Korean):" > body.md; echo >> body.md
           for f in O/*.mp3; do
