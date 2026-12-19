@@ -2,7 +2,7 @@
  "id": "CAST20",
  "type": "cast",
  "gpu": "T4",
- "lightning_gpu": "T4",
+ "lightning_gpu": "L40S",
  "engine": "qwen_edit",
  "chars": [
   "m"
