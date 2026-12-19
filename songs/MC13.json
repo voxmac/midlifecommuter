@@ -6,17 +6,17 @@
  "gpu": "T4",
  "lightning_gpu": "L40S",
  "id": "MC13",
- "title": "괜찮냐고 아무도 묻지 않아",
- "bpm": 78,
- "key": "D major",
- "duration": 52,
+ "title": "괜찮은 척 했나요",
+ "bpm": 76,
+ "key": "A minor",
+ "duration": 58,
  "seeds": [
-  13301,
-  13337,
-  13373,
-  13411
+  13501,
+  13537,
+  13573,
+  13611
  ],
- "style": "intimate Korean piano ballad, the voice starts on the very first beat with no intro, warm felt upright piano, soft cello and string quartet swelling gently in the second chorus, one man sings alone: a deep low husky male baritone voice in his late 40s, soft conversational sung delivery close to the microphone, the whole melody moves in a narrow low range around his speaking voice, the chorus stays in the same low register and grows only through the strings, tender, honest, heartbreaking yet warm, the same man from start to end, a cold quiet evening outside an apartment, ends with one soft piano chord",
- "note": "Song 13 v2 (BALLAD 1 of 3). Rewritten 2026-12-19 after YouTube Studio data (last 28 days: 1,073 views, only 32.8% chose to keep watching, avg 0:21 of ~1:05): hook line sung at 0-1 s, no intro, 52 s, low narrow melody (user: high notes unnatural), lyrics built on one unsaid feeling. Dad sits ten minutes on the playground bench before going home; nobody asks if he is okay, so he asks his can of coffee.",
- "lyrics": "[Chorus]\n괜찮냐고 아무도 묻지 않아\n캔커피한테 내가 묻는다\n\n[Verse]\n놀이터 벤치 딱 십 분만\n아빠 언제 와 문자 한 통\n불 켜진 우리 집 창을 보며\n오늘도 잘 버텼다 나한테 말한다\n\n[Chorus]\n괜찮냐고 아무도 묻지 않아도\n아빠 왔다 웃으며 문을 연다"
+ "style": "emotional Korean rock ballad, raw slightly overdriven electric guitar with a clean acoustic guitar, piano, big drums and bass crashing in at the chorus, one man sings alone: a husky raspy Korean male rock ballad voice in his 40s, cracked and warm, the verse is close and quiet, the chorus soars high with a natural powerful raspy belt full of emotion, cathartic and heartbreaking, the same man from start to end, a short guitar ending",
+ "note": "Song 13 v3 (BALLAD 1 of 3). User 2026-12-19: high notes are fine but our low-baritone voice sounds wrong singing them; learn from the AI hit 「꿈꾸던 어른이 되었나요?」 (rock ballad, rough guitar, husky high belt, a question hook over everyday commute scenes, 15-s Shorts). Hook question sung at 0-1 s: '오늘도 괜찮은 척 했나요'. Shorts win in seconds: chorus first, 8 lines.",
+ "lyrics": "[Chorus]\n오늘도 괜찮은 척 했나요\n웃으며 고개 숙였나요\n아무도 몰라준 그 하루를\n내가 대신 안아 줄게요\n\n[Verse]\n놀이터 벤치 캔커피 하나\n불 켜진 창만 올려다봤죠\n\n[Chorus]\n오늘도 괜찮은 척 했나요\n그래도 웃으며 문을 열죠"
 }
