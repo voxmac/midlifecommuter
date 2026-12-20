@@ -1,0 +1,506 @@
+{
+ "id": "SH14",
+ "slug": "아버지도이렇게",
+ "song": "MC14",
+ "pick": 1,
+ "seconds": 70.45,
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "lightning_interruptible": true,
+ "lead": "m",
+ "outro_sec": 2.2,
+ "qc": false,
+ "keys_only": true,
+ "make_plates": true,
+ "key_variants": 1,
+ "thumb": {
+  "text": [
+   "아버지도",
+   "이렇게 버티셨나요"
+  ]
+ },
+ "upload": {
+  "title": "아버지도 이렇게 버티셨나요? 퇴근길 처음 건 전화 한 통 | 아빠 발라드 #shorts",
+  "description": "그때는 몰랐던 아버지의 뒷모습이, 이제는 내 모습이 됐습니다.\n퇴근길 전화 한 통, 밥은 드셨냐는 말 끝에 처음으로 \"보고 싶다\"고 말해 봅니다.\n\n🎵 아버지도 이렇게 버티셨나요 - MIDLIFE COMMUTER\n💬 오늘 아버지께 전화 한 통 어떠세요? 하고 싶은 말을 댓글로 남겨 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#아버지 #부모님 #퇴근길 #아빠 #가장 #위로노래 #발라드 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "아버지",
+   "부모님",
+   "퇴근길",
+   "아빠",
+   "가장",
+   "위로 노래",
+   "발라드",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "note": "MC14 ballad 「아버지도 이렇게 버티셨나요」 (XL sft take v4, faded end). Story: M phones his old father on the way home; the father answers in his countryside house; flashback of the father leaving for work at dawn and the little son waving, mirrored by M leaving his own son today; ends with M visiting his father in the snow. One key per scene to save Lightning credit.",
+ "scenes": [
+  {
+   "lines": [
+    0
+   ],
+   "end": 17.2,
+   "plate": "a quiet Korean residential alley on a winter night seen at eye level, low houses with warm windows, a street lamp with soft orange light, snow on the ground, light snow falling, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "coat_phone"
+    }
+   ],
+   "must": [
+    "snow",
+    "phone"
+   ],
+   "motion": "the man holds the phone to his ear, his eyes fill with tears and he tries to smile, light snow falls",
+   "_id": "S1",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    0
+   ],
+   "plate": "the living room of an old Korean countryside house at night seen at eye level, wooden floor, a low wooden table, a warm yellow lamp, old wallpaper, a wall calendar without letters, a small potted plant, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "phone_smile"
+    }
+   ],
+   "must": [
+    "lamp",
+    "phone"
+   ],
+   "motion": "the old man holds the phone to his ear and smiles warmly, nodding slowly",
+   "_id": "S2",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    1
+   ],
+   "end": 23.0,
+   "plate": "the living room of an old Korean countryside house at night seen at eye level, wooden floor, a low wooden table, a warm yellow lamp, old wallpaper, a wall calendar without letters, a small potted plant, no glass, no signs with letters",
+   "key_seed": 1402,
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.58,
+      "cx": 0.55,
+      "foot": 0.97
+     },
+     "expr": "wipe_tears"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "motion": "the old man turns his face a little aside and quietly wipes a tear with the back of his hand",
+   "_id": "S3",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    1
+   ],
+   "plate": "a quiet Korean residential alley on a winter night seen at eye level, low houses with warm windows, a street lamp with soft orange light, snow on the ground, light snow falling, no glass, no signs with letters",
+   "key_seed": 1401,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.52,
+      "cx": 0.45,
+      "foot": 0.97
+     },
+     "expr": "coat_phone"
+    }
+   ],
+   "must": [
+    "snow",
+    "phone",
+    "lamp"
+   ],
+   "motion": "the man with the phone at his ear lowers his head and breathes slowly, light snow falls",
+   "_id": "S4",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    2
+   ],
+   "end": 31.9,
+   "plate": "the front gate of an old Korean countryside house at dawn seen at eye level, a low stone wall, a small wooden gate, blue morning light, a dirt road, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.56,
+      "cx": 0.32,
+      "foot": 0.96
+     },
+     "expr": "guard"
+    },
+    {
+     "char": "son",
+     "place": {
+      "h": 0.38,
+      "cx": 0.7,
+      "foot": 0.95
+     },
+     "flip": true
+    }
+   ],
+   "must": [
+    "gate"
+   ],
+   "motion": "the father in his work uniform pats the little boy on the head with a gentle smile, the boy looks up at him",
+   "_id": "S5",
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    2
+   ],
+   "plate": "the front gate of an old Korean countryside house at dawn seen at eye level, a low stone wall, a small wooden gate, blue morning light, a dirt road, no glass, no signs with letters",
+   "key_seed": 1405,
+   "cast": [
+    {
+     "char": "son",
+     "place": {
+      "h": 0.45,
+      "cx": 0.5,
+      "foot": 0.96
+     }
+    }
+   ],
+   "must": [
+    "gate"
+   ],
+   "motion": "the little boy waves goodbye with one hand and smiles bravely",
+   "_id": "S6",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    3
+   ],
+   "end": 37.2,
+   "plate": "the front door area of a Korean apartment at dawn seen at eye level, a shoe cabinet, a wooden floor, soft blue morning light from the hall, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.35,
+      "foot": 0.98
+     },
+     "expr": "bye"
+    },
+    {
+     "char": "son",
+     "place": {
+      "h": 0.38,
+      "cx": 0.72,
+      "foot": 0.95
+     },
+     "flip": true
+    }
+   ],
+   "must": [
+    "door"
+   ],
+   "motion": "the man in his suit waves goodbye with a tired smile, the little boy waves back",
+   "_id": "S7",
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    3
+   ],
+   "plate": "an underground Korean subway platform at dawn seen at eye level, tiled walls, a yellow safety line, cold white lights, a few benches, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "sigh"
+    }
+   ],
+   "must": [
+    "platform"
+   ],
+   "motion": "the man in his suit sighs quietly and looks down, the cold lights flicker softly",
+   "_id": "S8",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "end": 43.5,
+   "plate": "inside a Korean city bus at night seen at eye level, rows of blue seats, metal hand poles, dim warm lights, dark windows with blurred city lights, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "coat_phone"
+    }
+   ],
+   "must": [
+    "bus",
+    "phone"
+   ],
+   "motion": "the man holds the phone to his ear and listens, a small smile on his tired face, the bus sways gently",
+   "_id": "S9",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "plate": "the living room of an old Korean countryside house at night seen at eye level, wooden floor, a low wooden table, a warm yellow lamp, old wallpaper, a wall calendar without letters, a small potted plant, no glass, no signs with letters",
+   "key_seed": 1402,
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.58,
+      "cx": 0.42,
+      "foot": 0.97
+     },
+     "expr": "phone_smile"
+    }
+   ],
+   "must": [
+    "lamp",
+    "phone"
+   ],
+   "motion": "the old man laughs softly into the phone and nods",
+   "_id": "S10",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    5
+   ],
+   "end": 50.0,
+   "plate": "a small old Korean countryside kitchen at night seen at eye level, a low wooden table with one bowl of rice and a small side dish, a warm hanging bulb, old wooden cupboards, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.56,
+      "cx": 0.55,
+      "foot": 0.97
+     },
+     "expr": "phone_smile"
+    }
+   ],
+   "must": [
+    "table",
+    "phone"
+   ],
+   "motion": "the old man holds the phone and smiles, looking at the bowl of rice on the table",
+   "_id": "S11",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    5
+   ],
+   "plate": "a quiet Korean residential alley on a winter night seen at eye level, low houses with warm windows, a street lamp with soft orange light, snow on the ground, light snow falling, no glass, no signs with letters",
+   "key_seed": 1401,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.55,
+      "foot": 0.98
+     },
+     "expr": "coat_phone"
+    }
+   ],
+   "must": [
+    "snow",
+    "phone"
+   ],
+   "motion": "the man smiles through his tears with the phone at his ear, light snow falls",
+   "_id": "S12",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "end": 59.4,
+   "plate": "close view of a Korean residential alley at night under a street lamp, warm orange light, falling snow, blurred lit windows behind, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.72,
+      "cx": 0.5,
+      "foot": 1.0
+     },
+     "expr": "coat_phone"
+    }
+   ],
+   "must": [
+    "snow",
+    "phone"
+   ],
+   "motion": "the man closes his eyes with the phone at his ear and a tear rolls down, light snow falls",
+   "_id": "S13",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "plate": "the living room of an old Korean countryside house at night seen at eye level, wooden floor, a low wooden table, a warm yellow lamp, old wallpaper, a wall calendar without letters, a small potted plant, no glass, no signs with letters",
+   "key_seed": 1402,
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.64,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "wipe_tears"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "motion": "the old man wipes his eyes and then smiles gently",
+   "_id": "S14",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "end": 65.2,
+   "plate": "close view of a Korean residential alley at night under a street lamp, warm orange light, falling snow, blurred lit windows behind, no glass, no signs with letters",
+   "key_seed": 1413,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.72,
+      "cx": 0.5,
+      "foot": 1.0
+     },
+     "expr": "coat_phone"
+    }
+   ],
+   "must": [
+    "snow",
+    "phone"
+   ],
+   "motion": "the man speaks softly into the phone and smiles warmly through his tears, light snow falls",
+   "_id": "S15",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": "outro",
+   "plate": "the front gate of an old Korean countryside house on a snowy day seen at eye level, a low stone wall, a small wooden gate, soft white snow, warm light from the house, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "grandpa",
+     "place": {
+      "h": 0.54,
+      "cx": 0.33,
+      "foot": 0.96
+     }
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.67,
+      "foot": 0.98
+     },
+     "expr": "coat_hug",
+     "flip": true
+    }
+   ],
+   "must": [
+    "gate",
+    "snow"
+   ],
+   "motion": "the old man and his grown son stand together and smile at each other warmly, the old man pats his son's arm, light snow falls",
+   "_id": "S16",
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  }
+ ]
+}
