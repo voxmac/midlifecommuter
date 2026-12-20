@@ -1,0 +1,24 @@
+name: songprep
+# Song prep on the free CPU runner only (picked take -> vocals + lyric line timing). No Kaggle, no Modal, no Lightning.
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: "song id, e.g. MC14", required: true}
+permissions: {contents: write, issues: write}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          e=${{ inputs.id }}
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs faster-whisper soundfile numpy
+          D=out/$e; python tools/song_prep.py songs/$e.json $D
+          TAG="$e-prep-$(date -u +%m%d-%H%M)"
+          gh release create "$TAG" $D/*.mp3 $D/timing.json $D/report.json --prerelease --title "$e prep" --notes "Vocals + lyric timing."
+          python tools/song_body.py $D/report.json $REPO $TAG > body.md; gh issue create --title "Song prep: $e" --body-file body.md
