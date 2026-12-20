@@ -1,0 +1,27 @@
+{
+ "id": "CAST21",
+ "type": "cast",
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "engine": "qwen_edit",
+ "chars": [
+  "m",
+  "grandpa"
+ ],
+ "pairs": [
+  [
+   "m",
+   "coat_phone"
+  ],
+  [
+   "grandpa",
+   "phone_smile"
+  ],
+  [
+   "grandpa",
+   "wipe_tears"
+  ]
+ ],
+ "per_item": 3,
+ "note": "MC14 / SH14: M calling his old father on the way home; the father (grandpa) answering with a smile, and wiping a tear."
+}
