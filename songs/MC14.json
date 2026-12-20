@@ -15,7 +15,7 @@
   14473,
   14511
  ],
- "lightning_gpu": "T4",
+ "lightning_gpu": "L40S",
  "style": "classic emotional Korean ballad in the style of the great 2000s K-ballads, a memorable lyrical singable melody, warm grand piano, acoustic guitar, lush string section and cello, gentle drums from the second chorus, one man sings alone: a husky warm Korean male ballad voice in his 40s, perfectly in tune with clear accurate pitch, close and tender in the verse, the chorus soars naturally with a smooth heartfelt belt, holding back tears, deeply moving, the same man from start to end, a short piano ending",
  "note": "Song 14 (BALLAD 2 of 3). Same recipe that the user approved in MC13: a question hook sung at 0 s, husky voice that sings high notes naturally (smooth, not sharp), 8 lines, ~55 s Short. Instruments differ from MC13 (acoustic guitar + harmonica instead of electric guitar). Story: on the way home M calls his old father; he now sees his father's back in himself. Take 2 (user 2026-12-20: no emotion, off-pitch singing): switched from the fast 2B turbo model (8 steps, 0.6B planner) to the best ACE-Step setup - XL sft DiT, 4B LM planner, 50 steps, CFG 7, shift 3. User picked v4 (2026-12-20: 'these songs are great; keep this ballad style'). The take stopped dead at 70.4 s -> faded out over the last 4.2 s; saved as assets/MC14_v1.mp3 (pick 1); original kept as MC14_v4_orig.mp3.",
  "lyrics": "[Chorus]\n아버지도 이렇게 버티셨나요\n말없이 돌아서 우셨나요\n그때는 몰랐던 그 뒷모습이\n이제는 내 모습이 됐네요\n\n[Verse]\n퇴근길 전화 한 통 걸어\n밥은 드셨냐고 묻는다\n\n[Chorus]\n아버지도 이렇게 버티셨나요\n보고 싶다고 처음 말해요",

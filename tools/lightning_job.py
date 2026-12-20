@@ -94,6 +94,11 @@ def main():
                 tail = st.run(f"tail -c 600 {H}/job/run.log 2>/dev/null || tail -c 600 {H}/job/setup.log 2>/dev/null")
             except Exception as ex:   # an interruptible machine can be taken back
                 log("Studio not answering:", repr(ex)[:200]); status = "lost"; tail = ""
+                lost = locals().get("lost_n", 0) + 1; lost_n = lost
+                if lost >= 8:   # SH14/MC14 2026-12-20: a T4 stopped answering right after the job started and the run
+                    raise RuntimeError("Studio stopped answering for 8 minutes (machine taken back or crashed)")   # waited 40 min
+                continue
+            lost_n = 0
             if tail and tail != last:
                 print(tail[-600:], flush=True); last = tail
             if status in ("done", "failed"):
