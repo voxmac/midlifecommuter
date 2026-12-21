@@ -11,6 +11,9 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           pip install -q kaggle six
+          KAGGLE_KEY=$(printf '%s' "$KAGGLE_KEY" | tr -d '[:space:]"'"'"); export KAGGLE_KEY
+          KAGGLE_USERNAME=$(printf '%s' "$KAGGLE_USERNAME" | tr -d '[:space:]"'"'"); export KAGGLE_USERNAME
+          echo "key length ${#KAGGLE_KEY}, starts with ${KAGGLE_KEY:0:4}"
           mkdir -p ~/.kaggle
           if echo "$KAGGLE_KEY" | grep -Eq '^[0-9a-f]{32}$'; then printf '{"username":"%s","key":"%s"}' "$KAGGLE_USERNAME" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
           else printf '%s' "$KAGGLE_KEY" > ~/.kaggle/access_token; export KAGGLE_API_TOKEN=$KAGGLE_KEY; fi
