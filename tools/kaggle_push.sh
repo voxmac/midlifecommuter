@@ -4,6 +4,7 @@ e=$1; f=$2; U=$KAGGLE_USERNAME
 if ! command -v kaggle >/dev/null; then pip install -q kaggle six >/dev/null; fi
 if [ ! -f ~/.kaggle/kaggle.json ] && [ ! -f ~/.kaggle/access_token ]; then
   mkdir -p ~/.kaggle
+  KAGGLE_KEY=$(printf '%s' "$KAGGLE_KEY" | tr -d "[:space:]\"'"); export KAGGLE_KEY
   if echo "$KAGGLE_KEY" | grep -Eq '^[0-9a-f]{32}$'; then printf '{"username":"%s","key":"%s"}' "$U" "$KAGGLE_KEY" > ~/.kaggle/kaggle.json
   else printf '%s' "$KAGGLE_KEY" > ~/.kaggle/access_token; export KAGGLE_API_TOKEN=$KAGGLE_KEY; fi
   chmod 600 ~/.kaggle/*
