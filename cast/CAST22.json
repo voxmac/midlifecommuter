@@ -1,0 +1,18 @@
+{
+ "id": "CAST22",
+ "type": "cast",
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "engine": "qwen_edit",
+ "chars": [
+  "m"
+ ],
+ "pairs": [
+  [
+   "m",
+   "coat_phone_calm"
+  ]
+ ],
+ "per_item": 3,
+ "note": "SH14 fix (user 2026-12-22): M cried in almost every call scene; only the climax keeps tears. Calm phone pose for the rest."
+}
