@@ -10,8 +10,8 @@
  "lead": "m",
  "outro_sec": 2.2,
  "qc": false,
- "keys_only": true,
- "make_plates": true,
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 1,
  "thumb": {
   "text": [
@@ -34,7 +34,7 @@
   ],
   "made_for_kids": false
  },
- "note": "MC14 ballad 「아버지도 이렇게 버티셨나요」 (XL sft take v4, faded end). Story: M phones his old father on the way home; the father answers in his countryside house; flashback of the father leaving for work at dawn and the little son waving, mirrored by M leaving his own son today; ends with M visiting his father in the snow. One key per scene to save Lightning credit.",
+ "note": "MC14 ballad 「아버지도 이렇게 버티셨나요」 (XL sft take v4, faded end). Story: M phones his old father on the way home; the father answers in his countryside house; flashback of the father leaving for work at dawn and the little son waving, mirrored by M leaving his own son today; ends with M visiting his father in the snow. One key per scene to save Lightning credit. | keys from Kaggle SH14-1222-0414 (5 h on T4), all 16 v1 picked. Animate on Kaggle.",
  "scenes": [
   {
    "lines": [
@@ -62,7 +62,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S1.png",
+   "plate_image": "plate_SH14_S1.png"
   },
   {
    "lines": [
@@ -89,7 +91,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S2.png",
+   "plate_image": "plate_SH14_S2.png"
   },
   {
    "lines": [
@@ -117,7 +121,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S3.png",
+   "plate_image": "plate_SH14_S3.png"
   },
   {
    "lines": [
@@ -146,7 +152,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S4.png",
+   "plate_image": "plate_SH14_S4.png"
   },
   {
    "lines": [
@@ -182,7 +190,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S5.png",
+   "plate_image": "plate_SH14_S5.png"
   },
   {
    "lines": [
@@ -208,7 +218,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S6.png",
+   "plate_image": "plate_SH14_S6.png"
   },
   {
    "lines": [
@@ -244,7 +256,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S7.png",
+   "plate_image": "plate_SH14_S7.png"
   },
   {
    "lines": [
@@ -270,7 +284,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S8.png",
+   "plate_image": "plate_SH14_S8.png"
   },
   {
    "lines": [
@@ -298,7 +314,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S9.png",
+   "plate_image": "plate_SH14_S9.png"
   },
   {
    "lines": [
@@ -326,7 +344,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S10.png",
+   "plate_image": "plate_SH14_S10.png"
   },
   {
    "lines": [
@@ -354,7 +374,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S11.png",
+   "plate_image": "plate_SH14_S11.png"
   },
   {
    "lines": [
@@ -382,7 +404,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S12.png",
+   "plate_image": "plate_SH14_S12.png"
   },
   {
    "lines": [
@@ -410,7 +434,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S13.png",
+   "plate_image": "plate_SH14_S13.png"
   },
   {
    "lines": [
@@ -437,7 +463,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S14.png",
+   "plate_image": "plate_SH14_S14.png"
   },
   {
    "lines": [
@@ -466,7 +494,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S15.png",
+   "plate_image": "plate_SH14_S15.png"
   },
   {
    "lines": "outro",
@@ -500,7 +530,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S16.png",
+   "plate_image": "plate_SH14_S16.png"
   }
  ]
 }

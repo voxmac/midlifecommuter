@@ -210,8 +210,8 @@
  "captions": true,
  "props": {},
  "retake": [],
- "keys_only": true,
- "make_plates": true,
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 1,
  "upload": {
   "title": "아버지도 이렇게 버티셨나요? 퇴근길 처음 건 전화 한 통 | 아빠 발라드 #shorts",
@@ -267,7 +267,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S1.png",
+   "plate_image": "plate_SH14_S1.png"
   },
   {
    "id": "S2",
@@ -302,7 +304,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S2.png",
+   "plate_image": "plate_SH14_S2.png"
   },
   {
    "id": "S3",
@@ -337,7 +341,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1402
+   "key_seed": 1402,
+   "key_image": "key_SH14_S3.png",
+   "plate_image": "plate_SH14_S3.png"
   },
   {
    "id": "S4",
@@ -374,7 +380,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1401
+   "key_seed": 1401,
+   "key_image": "key_SH14_S4.png",
+   "plate_image": "plate_SH14_S4.png"
   },
   {
    "id": "S5",
@@ -419,7 +427,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S5.png",
+   "plate_image": "plate_SH14_S5.png"
   },
   {
    "id": "S6",
@@ -454,7 +464,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1405
+   "key_seed": 1405,
+   "key_image": "key_SH14_S6.png",
+   "plate_image": "plate_SH14_S6.png"
   },
   {
    "id": "S7",
@@ -499,7 +511,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S7.png",
+   "plate_image": "plate_SH14_S7.png"
   },
   {
    "id": "S8",
@@ -533,7 +547,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S8.png",
+   "plate_image": "plate_SH14_S8.png"
   },
   {
    "id": "S9",
@@ -568,7 +584,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S9.png",
+   "plate_image": "plate_SH14_S9.png"
   },
   {
    "id": "S10",
@@ -604,7 +622,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1402
+   "key_seed": 1402,
+   "key_image": "key_SH14_S10.png",
+   "plate_image": "plate_SH14_S10.png"
   },
   {
    "id": "S11",
@@ -639,7 +659,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S11.png",
+   "plate_image": "plate_SH14_S11.png"
   },
   {
    "id": "S12",
@@ -675,7 +697,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1401
+   "key_seed": 1401,
+   "key_image": "key_SH14_S12.png",
+   "plate_image": "plate_SH14_S12.png"
   },
   {
    "id": "S13",
@@ -710,7 +734,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S13.png",
+   "plate_image": "plate_SH14_S13.png"
   },
   {
    "id": "S14",
@@ -745,7 +771,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1402
+   "key_seed": 1402,
+   "key_image": "key_SH14_S14.png",
+   "plate_image": "plate_SH14_S14.png"
   },
   {
    "id": "S15",
@@ -781,7 +809,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1413
+   "key_seed": 1413,
+   "key_image": "key_SH14_S15.png",
+   "plate_image": "plate_SH14_S15.png"
   },
   {
    "id": "S16",
@@ -827,7 +857,9 @@
    "avoid": [
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH14_S16.png",
+   "plate_image": "plate_SH14_S16.png"
   }
  ]
 }
