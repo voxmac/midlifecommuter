@@ -11,7 +11,7 @@
  "outro_sec": 2.2,
  "qc": false,
  "keys_only": false,
- "make_plates": false,
+ "make_plates": true,
  "key_variants": 1,
  "thumb": {
   "text": [
@@ -34,7 +34,7 @@
   ],
   "made_for_kids": false
  },
- "note": "MC14 ballad 「아버지도 이렇게 버티셨나요」 (XL sft take v4, faded end). Story: M phones his old father on the way home; the father answers in his countryside house; flashback of the father leaving for work at dawn and the little son waving, mirrored by M leaving his own son today; ends with M visiting his father in the snow. One key per scene to save Lightning credit. | keys from Kaggle SH14-1222-0414 (5 h on T4), all 16 v1 picked. Animate on Kaggle.",
+ "note": "MC14 ballad 「아버지도 이렇게 버티셨나요」 (XL sft take v4, faded end). Story: M phones his old father on the way home; the father answers in his countryside house; flashback of the father leaving for work at dawn and the little son waving, mirrored by M leaving his own son today; ends with M visiting his father in the snow. One key per scene to save Lightning credit. | keys from Kaggle SH14-1222-0414 (5 h on T4), all 16 v1 picked. Animate on Kaggle. | user 2026-12-22: M cried in almost every call scene -> tears only in S13 (2nd chorus); S1 S4 S9 S12 S15 use coat_phone_calm (CAST22, with glasses), phone kept at the ear; S11 grandpa no longer brings the phone to his mouth.",
  "scenes": [
   {
    "lines": [
@@ -50,21 +50,19 @@
       "cx": 0.5,
       "foot": 0.98
      },
-     "expr": "coat_phone"
+     "expr": "coat_phone_calm"
     }
    ],
    "must": [
     "snow",
     "phone"
    ],
-   "motion": "the man holds the phone to his ear, his eyes fill with tears and he tries to smile, light snow falls",
+   "motion": "the man holds the phone to his ear with a calm tired face and waits for the call to be answered, light snow falls",
    "_id": "S1",
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH14_S1.png",
-   "plate_image": "plate_SH14_S1.png"
+   ]
   },
   {
    "lines": [
@@ -139,7 +137,7 @@
       "cx": 0.45,
       "foot": 0.97
      },
-     "expr": "coat_phone"
+     "expr": "coat_phone_calm"
     }
    ],
    "must": [
@@ -147,14 +145,12 @@
     "phone",
     "lamp"
    ],
-   "motion": "the man with the phone at his ear lowers his head and breathes slowly, light snow falls",
+   "motion": "the man keeps the phone at his ear and slowly lowers his head, listening quietly, light snow falls",
    "_id": "S4",
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH14_S4.png",
-   "plate_image": "plate_SH14_S4.png"
+   ]
   },
   {
    "lines": [
@@ -302,21 +298,19 @@
       "cx": 0.5,
       "foot": 0.98
      },
-     "expr": "coat_phone"
+     "expr": "coat_phone_calm"
     }
    ],
    "must": [
     "bus",
     "phone"
    ],
-   "motion": "the man holds the phone to his ear and listens, a small smile on his tired face, the bus sways gently",
+   "motion": "the man keeps the phone at his ear and listens with a small smile, the bus sways gently",
    "_id": "S9",
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH14_S9.png",
-   "plate_image": "plate_SH14_S9.png"
+   ]
   },
   {
    "lines": [
@@ -369,7 +363,7 @@
     "table",
     "phone"
    ],
-   "motion": "the old man holds the phone and smiles, looking at the bowl of rice on the table",
+   "motion": "the old man keeps the phone at his ear and smiles at the bowl of rice on the table",
    "_id": "S11",
    "avoid": [
     "Are there more than 1 people?",
@@ -392,21 +386,19 @@
       "cx": 0.55,
       "foot": 0.98
      },
-     "expr": "coat_phone"
+     "expr": "coat_phone_calm"
     }
    ],
    "must": [
     "snow",
     "phone"
    ],
-   "motion": "the man smiles through his tears with the phone at his ear, light snow falls",
+   "motion": "the man keeps the phone at his ear and laughs softly, light snow falls",
    "_id": "S12",
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH14_S12.png",
-   "plate_image": "plate_SH14_S12.png"
+   ]
   },
   {
    "lines": [
@@ -429,7 +421,7 @@
     "snow",
     "phone"
    ],
-   "motion": "the man closes his eyes with the phone at his ear and a tear rolls down, light snow falls",
+   "motion": "the man keeps the phone at his ear, closes his eyes and a single tear rolls down his cheek, light snow falls",
    "_id": "S13",
    "avoid": [
     "Are there more than 1 people?",
@@ -482,21 +474,19 @@
       "cx": 0.5,
       "foot": 1.0
      },
-     "expr": "coat_phone"
+     "expr": "coat_phone_calm"
     }
    ],
    "must": [
     "snow",
     "phone"
    ],
-   "motion": "the man speaks softly into the phone and smiles warmly through his tears, light snow falls",
+   "motion": "the man keeps the phone at his ear and smiles warmly as he speaks, light snow falls",
    "_id": "S15",
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH14_S15.png",
-   "plate_image": "plate_SH14_S15.png"
+   ]
   },
   {
    "lines": "outro",
@@ -534,5 +524,13 @@
    "key_image": "key_SH14_S16.png",
    "plate_image": "plate_SH14_S16.png"
   }
+ ],
+ "retake": [
+  "S1",
+  "S4",
+  "S9",
+  "S11",
+  "S12",
+  "S15"
  ]
 }

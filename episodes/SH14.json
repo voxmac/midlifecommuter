@@ -209,9 +209,16 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S1",
+  "S4",
+  "S9",
+  "S11",
+  "S12",
+  "S15"
+ ],
  "keys_only": false,
- "make_plates": false,
+ "make_plates": true,
  "key_variants": 1,
  "upload": {
   "title": "아버지도 이렇게 버티셨나요? 퇴근길 처음 건 전화 한 통 | 아빠 발라드 #shorts",
@@ -245,12 +252,12 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man holds the phone to his ear, his eyes fill with tears and he tries to smile, light snow falls",
+   "motion": "the man holds the phone to his ear with a calm tired face and waits for the call to be answered, light snow falls",
    "frames": 65,
    "cast": [
     {
      "char": "m",
-     "expr": "coat_phone",
+     "expr": "coat_phone_calm",
      "flip": false,
      "place": {
       "h": 0.6,
@@ -267,9 +274,7 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH14_S1.png",
-   "plate_image": "plate_SH14_S1.png"
+   ]
   },
   {
    "id": "S2",
@@ -356,12 +361,12 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man with the phone at his ear lowers his head and breathes slowly, light snow falls",
+   "motion": "the man keeps the phone at his ear and slowly lowers his head, listening quietly, light snow falls",
    "frames": 101,
    "cast": [
     {
      "char": "m",
-     "expr": "coat_phone",
+     "expr": "coat_phone_calm",
      "flip": false,
      "place": {
       "h": 0.52,
@@ -380,9 +385,7 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1401,
-   "key_image": "key_SH14_S4.png",
-   "plate_image": "plate_SH14_S4.png"
+   "key_seed": 1401
   },
   {
    "id": "S5",
@@ -562,12 +565,12 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man holds the phone to his ear and listens, a small smile on his tired face, the bus sways gently",
+   "motion": "the man keeps the phone at his ear and listens with a small smile, the bus sways gently",
    "frames": 69,
    "cast": [
     {
      "char": "m",
-     "expr": "coat_phone",
+     "expr": "coat_phone_calm",
      "flip": false,
      "place": {
       "h": 0.6,
@@ -584,9 +587,7 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ],
-   "key_image": "key_SH14_S9.png",
-   "plate_image": "plate_SH14_S9.png"
+   ]
   },
   {
    "id": "S10",
@@ -637,7 +638,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the old man holds the phone and smiles, looking at the bowl of rice on the table",
+   "motion": "the old man keeps the phone at his ear and smiles at the bowl of rice on the table",
    "frames": 49,
    "cast": [
     {
@@ -674,12 +675,12 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man smiles through his tears with the phone at his ear, light snow falls",
+   "motion": "the man keeps the phone at his ear and laughs softly, light snow falls",
    "frames": 113,
    "cast": [
     {
      "char": "m",
-     "expr": "coat_phone",
+     "expr": "coat_phone_calm",
      "flip": false,
      "place": {
       "h": 0.6,
@@ -697,9 +698,7 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1401,
-   "key_image": "key_SH14_S12.png",
-   "plate_image": "plate_SH14_S12.png"
+   "key_seed": 1401
   },
   {
    "id": "S13",
@@ -712,7 +711,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man closes his eyes with the phone at his ear and a tear rolls down, light snow falls",
+   "motion": "the man keeps the phone at his ear, closes his eyes and a single tear rolls down his cheek, light snow falls",
    "frames": 49,
    "cast": [
     {
@@ -786,12 +785,12 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man speaks softly into the phone and smiles warmly through his tears, light snow falls",
+   "motion": "the man keeps the phone at his ear and smiles warmly as he speaks, light snow falls",
    "frames": 57,
    "cast": [
     {
      "char": "m",
-     "expr": "coat_phone",
+     "expr": "coat_phone_calm",
      "flip": false,
      "place": {
       "h": 0.72,
@@ -809,9 +808,7 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1413,
-   "key_image": "key_SH14_S15.png",
-   "plate_image": "plate_SH14_S15.png"
+   "key_seed": 1413
   },
   {
    "id": "S16",
