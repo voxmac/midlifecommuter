@@ -913,7 +913,7 @@ EDITS = {
     "coat_phone": "Dress the {n} in a long dark charcoal wool overcoat and a thick knitted red scarf; he holds a small black phone to his ear "
                   "with one hand, his eyes glistening with held-back tears and a trembling gentle smile, no briefcase.",
     "coat_phone_calm": "Dress the {n} in a long dark charcoal wool overcoat and a thick knitted red scarf; he holds a small black phone to his ear "
-                       "with one hand, a calm tired face with a small gentle smile, dry eyes, no briefcase.",
+                       "with one hand; he keeps his thick black round glasses on; a calm tired face with a small gentle smile, dry eyes, no briefcase.",
     "phone_smile": "Make the {n} hold a small old flip phone to his ear with one hand and smile warmly with crinkled eyes, "
                    "wearing a brown knitted cardigan over a checked shirt.",
     "wipe_tears": "Make the {n} wear a brown knitted cardigan over a checked shirt and gently wipe a tear from his eye with the back of one hand, "
