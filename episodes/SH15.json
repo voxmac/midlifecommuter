@@ -257,7 +257,7 @@
  "retake": [],
  "keys_only": true,
  "make_plates": true,
- "key_variants": 1,
+ "key_variants": 2,
  "upload": {
   "title": "당신도 오늘 많이 힘들었죠? 식은 밥 데워 놓고 기다린 아내에게 | 아빠 발라드 #shorts",
   "description": "괜찮다며 먼저 웃어 주던 사람, 식은 밥 데워 놓고 기다리던 밤.\n고맙단 말 한 번 못 했던 남편이 잠든 아내의 거칠어진 손을 봅니다.\n\n🎵 당신도 오늘 많이 힘들었죠 - MIDLIFE COMMUTER\n💬 오늘 곁에 있는 사람에게 \"고마워\" 한마디 어떠세요? 댓글로 남겨 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#부부 #아내 #고마워 #퇴근길 #가장 #위로노래 #발라드 #MIDLIFECOMMUTER #shorts",
@@ -311,7 +311,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "assets/key_SH15_S1.png",
+   "plate_image": "assets/plate_SH15_S1.png"
   },
   {
    "id": "S2",
@@ -329,7 +331,7 @@
    "cast": [
     {
      "char": "wife",
-     "expr": "apron_bowl",
+     "expr": "apron_bowl_calm",
      "flip": false,
      "place": {
       "h": 0.6,
@@ -364,7 +366,7 @@
    "cast": [
     {
      "char": "wife",
-     "expr": "apron_bowl",
+     "expr": "apron_bowl_calm",
      "flip": false,
      "place": {
       "h": 0.62,
@@ -416,7 +418,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1502
+   "key_seed": 1502,
+   "key_image": "assets/key_SH15_S4.png",
+   "plate_image": "assets/plate_SH15_S4.png"
   },
   {
    "id": "S5",
@@ -450,7 +454,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "assets/key_SH15_S5.png",
+   "plate_image": "assets/plate_SH15_S5.png"
   },
   {
    "id": "S6",
@@ -484,7 +490,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "assets/key_SH15_S6.png",
+   "plate_image": "assets/plate_SH15_S6.png"
   },
   {
    "id": "S7",
@@ -520,7 +528,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1502
+   "key_seed": 1502,
+   "key_image": "assets/key_SH15_S7.png",
+   "plate_image": "assets/plate_SH15_S7.png"
   },
   {
    "id": "S8",
@@ -555,7 +565,7 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1505
+   "key_seed": 1512
   },
   {
    "id": "S9",
@@ -589,7 +599,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "assets/key_SH15_S9.png",
+   "plate_image": "assets/plate_SH15_S9.png"
   },
   {
    "id": "S10",
@@ -624,7 +636,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1509
+   "key_seed": 1509,
+   "key_image": "assets/key_SH15_S10.png",
+   "plate_image": "assets/plate_SH15_S10.png"
   },
   {
    "id": "S11",
@@ -658,7 +672,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "assets/key_SH15_S11.png",
+   "plate_image": "assets/plate_SH15_S11.png"
   },
   {
    "id": "S12",
@@ -666,7 +682,7 @@
     35.44,
     43.99
    ],
-   "plate": "a Korean apartment window at night seen from inside at eye level, curtains slightly open, city lights far away, a dim room, a small potted plant on the sill, no glass, no signs with letters",
+   "plate": "a Korean apartment window at night seen from inside at eye level, curtains slightly open, city lights far away, a dim room with a plain wooden floor, a small potted plant on the sill, no glass, no signs with letters",
    "camera": {
     "move": "push",
     "amount": 0.04
@@ -692,7 +708,8 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_seed": 1520
   },
   {
    "id": "S13",
@@ -727,7 +744,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1511
+   "key_seed": 1511,
+   "key_image": "assets/key_SH15_S13.png",
+   "plate_image": "assets/plate_SH15_S13.png"
   },
   {
    "id": "S14",
@@ -761,7 +780,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "assets/key_SH15_S14.png",
+   "plate_image": "assets/plate_SH15_S14.png"
   },
   {
    "id": "S15",
@@ -774,7 +795,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man smiles warmly at his wife and opens his arms a little, the woman laughs with happy tears",
+   "motion": "the man smiles warmly at his wife and opens his arms a little, the woman laughs happily",
    "frames": 105,
    "cast": [
     {
@@ -807,7 +828,9 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1514
+   "key_seed": 1514,
+   "key_image": "assets/key_SH15_S15.png",
+   "plate_image": "assets/plate_SH15_S15.png"
   },
   {
    "id": "S16",
@@ -875,7 +898,9 @@
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1514
+   "key_seed": 1514,
+   "key_image": "assets/key_SH15_S16.png",
+   "plate_image": "assets/plate_SH15_S16.png"
   }
  ]
 }
