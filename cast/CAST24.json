@@ -1,0 +1,18 @@
+{
+ "id": "CAST24",
+ "type": "cast",
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "engine": "qwen_edit",
+ "chars": [
+  "wife"
+ ],
+ "pairs": [
+  [
+   "wife",
+   "apron_bowl_calm"
+  ]
+ ],
+ "per_item": 3,
+ "note": "SH15 retake: the apron_bowl cutout had tear streaks; tears belong to S13 only."
+}

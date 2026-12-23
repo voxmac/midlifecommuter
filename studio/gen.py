@@ -985,6 +985,8 @@ EDITS["stretch"] = ("Make the {n} stretch both arms high above his head with fin
 EDITS_WIFE = {
     "apron_bowl": ("Put a plain light-green kitchen apron with no letters over the {n}'s clothes; she holds one bowl of steaming white rice "
                    "in both hands in front of her chest and smiles warmly but tiredly. Full body from head to shoes."),
+    "apron_bowl_calm": ("Put a plain light-green kitchen apron with no letters over the {n}'s clothes; she holds one bowl of steaming white rice "
+                        "in both hands in front of her chest; a calm gentle smile, dry eyes, bright soft eyes looking ahead. Full body from head to shoes."),
     "shoulder": ("Put a plain light-green kitchen apron with no letters over the {n}'s clothes; she rubs her tired shoulder with one hand, "
                  "eyes half closed, a weary but gentle face. Full body from head to shoes."),
     "sleep": ("Show the {n} sleeping peacefully on her side in a single bed under a thick cream-coloured blanket pulled up to her shoulders, "
