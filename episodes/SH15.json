@@ -255,8 +255,8 @@
  "captions": true,
  "props": {},
  "retake": [],
- "keys_only": true,
- "make_plates": true,
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 2,
  "upload": {
   "title": "당신도 오늘 많이 힘들었죠? 식은 밥 데워 놓고 기다린 아내에게 | 아빠 발라드 #shorts",
@@ -348,7 +348,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH15_S2.png",
+   "plate_image": "plate_SH15_S2.png"
   },
   {
    "id": "S3",
@@ -383,7 +385,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1502
+   "key_seed": 1502,
+   "key_image": "key_SH15_S3.png",
+   "plate_image": "plate_SH15_S3.png"
   },
   {
    "id": "S4",
@@ -565,7 +569,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1512
+   "key_seed": 1512,
+   "key_image": "key_SH15_S8.png",
+   "plate_image": "plate_SH15_S8.png"
   },
   {
    "id": "S9",
@@ -709,7 +715,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1520
+   "key_seed": 1520,
+   "key_image": "key_SH15_S12.png",
+   "plate_image": "plate_SH15_S12.png"
   },
   {
    "id": "S13",

@@ -8,8 +8,8 @@
  "lead": "m",
  "outro_sec": 4.0,
  "qc": false,
- "keys_only": true,
- "make_plates": true,
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 2,
  "thumb": {
   "text": [
@@ -89,7 +89,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH15_S2.png",
+   "plate_image": "plate_SH15_S2.png"
   },
   {
    "lines": [
@@ -117,7 +119,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH15_S3.png",
+   "plate_image": "plate_SH15_S3.png"
   },
   {
    "lines": [
@@ -265,7 +269,9 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_image": "key_SH15_S8.png",
+   "plate_image": "plate_SH15_S8.png"
   },
   {
    "lines": [
@@ -381,7 +387,9 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_seed": 1520
+   "key_seed": 1520,
+   "key_image": "key_SH15_S12.png",
+   "plate_image": "plate_SH15_S12.png"
   },
   {
    "lines": [
