@@ -10,7 +10,7 @@
  "qc": false,
  "keys_only": true,
  "make_plates": true,
- "key_variants": 1,
+ "key_variants": 2,
  "thumb": {
   "text": [
    "당신도 오늘",
@@ -77,7 +77,7 @@
       "cx": 0.5,
       "foot": 0.97
      },
-     "expr": "apron_bowl"
+     "expr": "apron_bowl_calm"
     }
    ],
    "must": [
@@ -106,7 +106,7 @@
       "cx": 0.4,
       "foot": 0.98
      },
-     "expr": "apron_bowl"
+     "expr": "apron_bowl_calm"
     }
    ],
    "must": [
@@ -244,7 +244,7 @@
     3
    ],
    "plate": "a Korean apartment kitchen sink area late at night seen at eye level, a small warm under-cabinet light, a dish rack with plates, tiled wall, dark window covered by a curtain, no glass, no signs with letters",
-   "key_seed": 1505,
+   "key_seed": 1512,
    "cast": [
     {
      "char": "wife",
@@ -359,7 +359,7 @@
    "lines": [
     5
    ],
-   "plate": "a Korean apartment window at night seen from inside at eye level, curtains slightly open, city lights far away, a dim room, a small potted plant on the sill, no glass, no signs with letters",
+   "plate": "a Korean apartment window at night seen from inside at eye level, curtains slightly open, city lights far away, a dim room with a plain wooden floor, a small potted plant on the sill, no glass, no signs with letters",
    "cast": [
     {
      "char": "m",
@@ -380,7 +380,8 @@
    "avoid": [
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
-   ]
+   ],
+   "key_seed": 1520
   },
   {
    "lines": [
