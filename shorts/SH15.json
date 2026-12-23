@@ -61,8 +61,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S1.png",
-   "plate_image": "assets/plate_SH15_S1.png"
+   "key_image": "key_SH15_S1.png",
+   "plate_image": "plate_SH15_S1.png"
   },
   {
    "lines": [
@@ -146,8 +146,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S4.png",
-   "plate_image": "assets/plate_SH15_S4.png"
+   "key_image": "key_SH15_S4.png",
+   "plate_image": "plate_SH15_S4.png"
   },
   {
    "lines": [
@@ -175,8 +175,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S5.png",
-   "plate_image": "assets/plate_SH15_S5.png"
+   "key_image": "key_SH15_S5.png",
+   "plate_image": "plate_SH15_S5.png"
   },
   {
    "lines": [
@@ -204,8 +204,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S6.png",
-   "plate_image": "assets/plate_SH15_S6.png"
+   "key_image": "key_SH15_S6.png",
+   "plate_image": "plate_SH15_S6.png"
   },
   {
    "lines": [
@@ -236,8 +236,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S7.png",
-   "plate_image": "assets/plate_SH15_S7.png"
+   "key_image": "key_SH15_S7.png",
+   "plate_image": "plate_SH15_S7.png"
   },
   {
    "lines": [
@@ -293,8 +293,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S9.png",
-   "plate_image": "assets/plate_SH15_S9.png"
+   "key_image": "key_SH15_S9.png",
+   "plate_image": "plate_SH15_S9.png"
   },
   {
    "lines": [
@@ -323,8 +323,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S10.png",
-   "plate_image": "assets/plate_SH15_S10.png"
+   "key_image": "key_SH15_S10.png",
+   "plate_image": "plate_SH15_S10.png"
   },
   {
    "lines": [
@@ -352,8 +352,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S11.png",
-   "plate_image": "assets/plate_SH15_S11.png"
+   "key_image": "key_SH15_S11.png",
+   "plate_image": "plate_SH15_S11.png"
   },
   {
    "lines": [
@@ -411,8 +411,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S13.png",
-   "plate_image": "assets/plate_SH15_S13.png"
+   "key_image": "key_SH15_S13.png",
+   "plate_image": "plate_SH15_S13.png"
   },
   {
    "lines": [
@@ -438,8 +438,8 @@
     "Are there more than 1 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S14.png",
-   "plate_image": "assets/plate_SH15_S14.png"
+   "key_image": "key_SH15_S14.png",
+   "plate_image": "plate_SH15_S14.png"
   },
   {
    "lines": [
@@ -478,8 +478,8 @@
     "Are there more than 2 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S15.png",
-   "plate_image": "assets/plate_SH15_S15.png"
+   "key_image": "key_SH15_S15.png",
+   "plate_image": "plate_SH15_S15.png"
   },
   {
    "lines": "outro",
@@ -533,8 +533,8 @@
     "Are there more than 4 people?",
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
-   "key_image": "assets/key_SH15_S16.png",
-   "plate_image": "assets/plate_SH15_S16.png"
+   "key_image": "key_SH15_S16.png",
+   "plate_image": "plate_SH15_S16.png"
   }
  ]
 }
