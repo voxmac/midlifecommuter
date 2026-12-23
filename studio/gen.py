@@ -981,7 +981,17 @@ EDITS_MH["apron"] = ("Put a plain mustard-yellow kitchen apron with no letters o
                      "holding a feather duster in his right hand, a resigned funny smile, standing, full body from head to shoes.")
 EDITS["stretch"] = ("Make the {n} stretch both arms high above his head with fingers interlaced, eyes closed, a blissful relieved smile, "
                     "standing, no briefcase, empty hands. Same clothes.")
-EDITS_BY_CHAR = {"mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID}
+# MC15 「당신도 오늘 많이 힘들었죠」: the wife who waits up for him every night
+EDITS_WIFE = {
+    "apron_bowl": ("Put a plain light-green kitchen apron with no letters over the {n}'s clothes; she holds one bowl of steaming white rice "
+                   "in both hands in front of her chest and smiles warmly but tiredly. Full body from head to shoes."),
+    "shoulder": ("Put a plain light-green kitchen apron with no letters over the {n}'s clothes; she rubs her tired shoulder with one hand, "
+                 "eyes half closed, a weary but gentle face. Full body from head to shoes."),
+    "sleep": ("Show the {n} sleeping peacefully on her side in a single bed under a thick cream-coloured blanket pulled up to her shoulders, "
+              "eyes closed, calm tired face, one hand resting on top of the blanket, only her head and that hand showing. "
+              "Side view of the whole bed with its wooden frame, nothing else."),
+}
+EDITS_BY_CHAR = {"mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID, "wife": EDITS_WIFE}
 KEEP = " Keep exactly the same character design, colours, proportions and glossy 3D animated style. Plain light grey background."
 
 def cast_candidates_edit(spec, out_dir):

@@ -22,6 +22,7 @@
   15211
  ],
  "style": "classic emotional Korean ballad in the style of the great 2000s K-ballads, a memorable lyrical singable melody, warm grand piano, soft acoustic guitar, lush string section and cello, gentle drums from the second chorus, one man sings alone: a husky warm Korean male ballad voice in his 40s, perfectly in tune with clear accurate pitch, close and tender in the verse, the chorus soars naturally with a smooth heartfelt belt, holding back tears, deeply moving, the same man from start to end, a gentle piano ending that rings out softly",
- "note": "Song 15 (BALLAD 3 of 3). Same approved recipe as MC14 (XL sft + 4B LM, 50 steps, CFG 7; the user: 'these ballads are great'), question hook first, 8 lines. offload on because Kaggle runs on a 16 GB T4. Story: a husband finally thanks his wife - she waited with warmed-up rice every night; he notices her rough hands while she sleeps. XL sft + 4B ran out of memory on the Kaggle T4 (fp32) -> 2B sft + 1.7B LM, still 50 steps / CFG 7.",
- "lyrics": "[Chorus]\n당신도 오늘 많이 힘들었죠\n괜찮다며 먼저 웃어 주던 사람\n식은 밥 데워 놓고 기다린 밤\n고맙단 말 한 번 못 했네요\n\n[Verse]\n잠든 얼굴 위로 이불 덮으며\n거칠어진 작은 손을 봤어요\n\n[Chorus]\n당신도 오늘 많이 힘들었죠\n이제는 내가 안아 줄게요"
+ "note": "Song 15 (BALLAD 3 of 3). Same approved recipe as MC14 (XL sft + 4B LM, 50 steps, CFG 7; the user: 'these ballads are great'), question hook first, 8 lines. offload on because Kaggle runs on a 16 GB T4. Story: a husband finally thanks his wife - she waited with warmed-up rice every night; he notices her rough hands while she sleeps. XL sft + 4B ran out of memory on the Kaggle T4 (fp32) -> 2B sft + 1.7B LM, still 50 steps / CFG 7. User picked v2 (2026-12-23).",
+ "lyrics": "[Chorus]\n당신도 오늘 많이 힘들었죠\n괜찮다며 먼저 웃어 주던 사람\n식은 밥 데워 놓고 기다린 밤\n고맙단 말 한 번 못 했네요\n\n[Verse]\n잠든 얼굴 위로 이불 덮으며\n거칠어진 작은 손을 봤어요\n\n[Chorus]\n당신도 오늘 많이 힘들었죠\n이제는 내가 안아 줄게요",
+ "pick": 2
 }

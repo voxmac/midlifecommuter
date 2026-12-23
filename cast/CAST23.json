@@ -1,0 +1,26 @@
+{
+ "id": "CAST23",
+ "type": "cast",
+ "gpu": "T4",
+ "lightning_gpu": "L40S",
+ "engine": "qwen_edit",
+ "chars": [
+  "wife"
+ ],
+ "pairs": [
+  [
+   "wife",
+   "apron_bowl"
+  ],
+  [
+   "wife",
+   "shoulder"
+  ],
+  [
+   "wife",
+   "sleep"
+  ]
+ ],
+ "per_item": 3,
+ "note": "MC15 / SH15: the wife waiting up with warmed rice, tired shoulder, asleep (M covers her with the blanket)."
+}
