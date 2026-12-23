@@ -1,0 +1,515 @@
+{
+ "id": "SH15",
+ "slug": "당신도오늘",
+ "song": "MC15",
+ "pick": 2,
+ "seconds": 71.0,
+ "gpu": "T4",
+ "lead": "m",
+ "outro_sec": 4.0,
+ "qc": false,
+ "keys_only": true,
+ "make_plates": true,
+ "key_variants": 1,
+ "thumb": {
+  "text": [
+   "당신도 오늘",
+   "많이 힘들었죠"
+  ]
+ },
+ "upload": {
+  "title": "당신도 오늘 많이 힘들었죠? 식은 밥 데워 놓고 기다린 아내에게 | 아빠 발라드 #shorts",
+  "description": "괜찮다며 먼저 웃어 주던 사람, 식은 밥 데워 놓고 기다리던 밤.\n고맙단 말 한 번 못 했던 남편이 잠든 아내의 거칠어진 손을 봅니다.\n\n🎵 당신도 오늘 많이 힘들었죠 - MIDLIFE COMMUTER\n💬 오늘 곁에 있는 사람에게 \"고마워\" 한마디 어떠세요? 댓글로 남겨 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#부부 #아내 #고마워 #퇴근길 #가장 #위로노래 #발라드 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "부부",
+   "아내",
+   "고마워",
+   "퇴근길",
+   "가장",
+   "위로 노래",
+   "발라드",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "note": "MC15 ballad (v2, 2B sft). Story: M comes home late; his wife waits with warmed rice, rubs her tired shoulder alone; she falls asleep, he sees her rough hand; a single tear only at the 2nd chorus (S13); morning hug and family. Kaggle T4, one key per scene.",
+ "scenes": [
+  {
+   "lines": [
+    0
+   ],
+   "end": 15.4,
+   "plate": "the front entrance of a Korean apartment late at night seen at eye level, a shoe area, a wooden floor, a warm dim ceiling light, a brown front door, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.62,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "sigh"
+    }
+   ],
+   "must": [
+    "door"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man has just come home late, he stands still, lowers his head and lets out a long tired breath",
+   "_id": "S1",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    0
+   ],
+   "plate": "a cosy Korean apartment kitchen late at night seen at eye level, a wooden dining table with one bowl of rice and small side dishes under a warm pendant lamp, cream walls, curtains drawn, a wall clock without numbers, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "apron_bowl"
+    }
+   ],
+   "must": [
+    "table",
+    "lamp"
+   ],
+   "motion": "the woman holds the bowl of rice in both hands and smiles warmly, waiting",
+   "_id": "S2",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    1
+   ],
+   "end": 21.1,
+   "plate": "a cosy Korean apartment kitchen late at night seen at eye level, a wooden dining table with one bowl of rice and small side dishes under a warm pendant lamp, cream walls, curtains drawn, a wall clock without numbers, no glass, no signs with letters",
+   "key_seed": 1502,
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.62,
+      "cx": 0.4,
+      "foot": 0.98
+     },
+     "expr": "apron_bowl"
+    }
+   ],
+   "must": [
+    "table"
+   ],
+   "motion": "the woman keeps her gentle smile and nods softly as if saying it is okay",
+   "_id": "S3",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    1
+   ],
+   "plate": "a cosy Korean apartment kitchen late at night seen at eye level, a wooden dining table with one bowl of rice and small side dishes under a warm pendant lamp, cream walls, curtains drawn, a wall clock without numbers, no glass, no signs with letters",
+   "key_seed": 1502,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.6,
+      "foot": 0.98
+     },
+     "expr": "smile"
+    }
+   ],
+   "must": [
+    "table"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man smiles back a little awkwardly and rubs the back of his neck",
+   "_id": "S4",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    2
+   ],
+   "end": 28.2,
+   "plate": "a Korean apartment kitchen sink area late at night seen at eye level, a small warm under-cabinet light, a dish rack with plates, tiled wall, dark window covered by a curtain, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "shoulder"
+    }
+   ],
+   "must": [
+    "sink"
+   ],
+   "motion": "the woman alone by the sink slowly rubs her tired shoulder and closes her eyes for a moment",
+   "_id": "S5",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    2
+   ],
+   "plate": "a Korean apartment kitchen doorway late at night seen at eye level, a warm light from the kitchen, a dark hallway wall, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "sigh"
+    }
+   ],
+   "must": [
+    "doorway"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man stops in the doorway and watches quietly, his face full of regret",
+   "_id": "S6",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    3
+   ],
+   "end": 34.0,
+   "plate": "a cosy Korean apartment kitchen late at night seen at eye level, a wooden dining table with one bowl of rice and small side dishes under a warm pendant lamp, cream walls, curtains drawn, a wall clock without numbers, no glass, no signs with letters",
+   "key_seed": 1502,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.45,
+      "foot": 0.98
+     },
+     "expr": "sigh"
+    }
+   ],
+   "must": [
+    "table",
+    "lamp"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man looks down at the bowl of rice on the table and presses his lips together",
+   "_id": "S7",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    3
+   ],
+   "plate": "a Korean apartment kitchen sink area late at night seen at eye level, a small warm under-cabinet light, a dish rack with plates, tiled wall, dark window covered by a curtain, no glass, no signs with letters",
+   "key_seed": 1505,
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.58,
+      "cx": 0.55,
+      "foot": 0.97
+     },
+     "expr": "shoulder",
+     "flip": true
+    }
+   ],
+   "must": [
+    "sink"
+   ],
+   "motion": "the woman stretches her neck slowly and gives a small tired smile to herself",
+   "_id": "S8",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "end": 41.5,
+   "plate": "a dim quiet Korean apartment room at night seen at eye level, a small warm table lamp on a wooden nightstand, soft curtains, a wooden floor, a framed family photo without faces, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.42,
+      "cx": 0.5,
+      "foot": 0.9
+     },
+     "expr": "sleep"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "motion": "the woman sleeps peacefully, breathing slowly, the lamp glows softly",
+   "_id": "S9",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "plate": "a dim quiet Korean apartment room at night seen at eye level, a small warm table lamp on a wooden nightstand, soft curtains, a wooden floor, a framed family photo without faces, no glass, no signs with letters",
+   "key_seed": 1509,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "smile"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man looks down gently with a soft smile, standing very still in the quiet room",
+   "_id": "S10",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    5
+   ],
+   "end": 47.1,
+   "plate": "close view of a dim quiet Korean apartment room at night, a small warm table lamp glow, soft curtains, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "sleep"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "motion": "the woman sleeps peacefully, her hand resting on the blanket, the lamp glows softly",
+   "_id": "S11",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    5
+   ],
+   "plate": "a Korean apartment window at night seen from inside at eye level, curtains slightly open, city lights far away, a dim room, a small potted plant on the sill, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.98
+     },
+     "expr": "sigh"
+    }
+   ],
+   "must": [
+    "window"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man stands by the window and breathes out slowly, thinking",
+   "_id": "S12",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "end": 58.6,
+   "plate": "close view of a dim quiet Korean apartment room at night, a small warm table lamp glow, soft curtains, no glass, no signs with letters",
+   "key_seed": 1511,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.72,
+      "cx": 0.5,
+      "foot": 1.0
+     },
+     "expr": "sigh"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man closes his eyes and a single tear rolls down his cheek",
+   "_id": "S13",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "plate": "a bright Korean apartment kitchen on a sunny morning seen at eye level, a wooden dining table with breakfast bowls, warm sunlight through curtains, cream walls, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.97
+     }
+    }
+   ],
+   "must": [
+    "table"
+   ],
+   "motion": "the woman in the morning light turns and smiles in surprise, her hand on her chest",
+   "_id": "S14",
+   "avoid": [
+    "Are there more than 1 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "plate": "a bright Korean apartment kitchen on a sunny morning seen at eye level, a wooden dining table with breakfast bowls, warm sunlight through curtains, cream walls, no glass, no signs with letters",
+   "key_seed": 1514,
+   "cast": [
+    {
+     "char": "m",
+     "place": {
+      "h": 0.6,
+      "cx": 0.35,
+      "foot": 0.98
+     },
+     "expr": "smile"
+    },
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.56,
+      "cx": 0.72,
+      "foot": 0.97
+     },
+     "expr": "laugh",
+     "flip": true
+    }
+   ],
+   "must": [
+    "table"
+   ],
+   "dressed_for_work": true,
+   "motion": "the man smiles warmly at his wife and opens his arms a little, the woman laughs with happy tears",
+   "_id": "S15",
+   "avoid": [
+    "Are there more than 2 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  },
+  {
+   "lines": "outro",
+   "plate": "a bright Korean apartment kitchen on a sunny morning seen at eye level, a wooden dining table with breakfast bowls, warm sunlight through curtains, cream walls, no glass, no signs with letters",
+   "key_seed": 1514,
+   "cast": [
+    {
+     "char": "son",
+     "place": {
+      "h": 0.4,
+      "cx": 0.2,
+      "foot": 0.95
+     }
+    },
+    {
+     "char": "m",
+     "place": {
+      "h": 0.55,
+      "cx": 0.42,
+      "foot": 0.98
+     },
+     "expr": "smile"
+    },
+    {
+     "char": "daughter",
+     "place": {
+      "h": 0.36,
+      "cx": 0.63,
+      "foot": 0.95
+     },
+     "expr": "cheer"
+    },
+    {
+     "char": "wife",
+     "place": {
+      "h": 0.5,
+      "cx": 0.8,
+      "foot": 0.96
+     },
+     "expr": "laugh",
+     "flip": true
+    }
+   ],
+   "must": [
+    "table"
+   ],
+   "dressed_for_work": true,
+   "motion": "the family stands around the breakfast table laughing together in the morning sun",
+   "_id": "S16",
+   "avoid": [
+    "Are there more than 4 people?",
+    "Does the picture suddenly change into a different scene or camera angle?"
+   ]
+  }
+ ]
+}
