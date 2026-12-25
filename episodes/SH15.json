@@ -275,7 +275,7 @@
  },
  "gpu": "T4",
  "kaggle_accel": "NvidiaTeslaT4",
- "kaggle_suffix": "",
+ "kaggle_suffix": "-r2",
  "lightning_gpu": "L40S",
  "lightning_interruptible": true,
  "shots": [
