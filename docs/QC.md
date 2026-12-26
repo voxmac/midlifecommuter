@@ -322,3 +322,8 @@ action, not effort words that change the body.
   video background estimate (keyframe with the people inpainted) nor the clean plate; only pieces connected to the core;
   small holes filled; still solid. `matte_v7: true` on a shot falls back.
 - Relock dumps mattes with BGLOCK_DUMP (relock.yml): SAM alpha | solid matte | final | outside-key mask.
+
+## GPU roles (decided 2026-12-26)
+- Kaggle: songs, CAST cutouts, keyframes/plates only. Video animation (Wan) on Kaggle stays QUEUED forever (SH15 2026-12-23..26, also earlier) -> never send animation to Kaggle.
+- Lightning: video animation only, when monthly credits return.
+- SH15: all 16 keys + plates picked (assets/key_SH15_S*.png); next step = animate on Lightning (keys_only false, already set; drop kaggle_suffix).
