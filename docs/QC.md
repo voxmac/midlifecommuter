@@ -340,3 +340,6 @@ action, not effort words that change the body.
 - bg_lock v9 (2027-01-01): inside the keyframe silhouette, pixels differing from the clean plate stay solid (fixed see-through
   legs/briefcase, SH15 S4/S10/S15). Side effect: Wan's breath puff next to a face is kept too (SH15 S12) -> such shots use
   "matte_v8": true. Check for grey puffs beside faces after v9.
+- SH15 S11 (2027-01-01): Wan invented a man walking in with a teacup beside the sleeping wife (empty space at the right of the
+  frame); bg_lock hid most of him but left see-through legs and ate half the blanket. Fix = re-render with "alone in the quiet
+  room ... everything else stays completely still" + new video_seed. Check raw Wan (relock sheet) when a ghost appears.

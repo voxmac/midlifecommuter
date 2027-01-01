@@ -353,7 +353,7 @@
    "must": [
     "lamp"
    ],
-   "motion": "the woman sleeps peacefully, her hand resting on the blanket, the lamp glows softly",
+   "motion": "the sleeping woman is alone in the quiet room; she breathes slowly under the blanket, her hand still on top; the lamp glows softly and everything else stays completely still",
    "_id": "S11",
    "avoid": [
     "Are there more than 1 people?",
@@ -361,8 +361,7 @@
    ],
    "key_image": "key_SH15_S11.png",
    "plate_image": "plate_SH15_S11.png",
-   "track": false,
-   "lock_grow": 0.03
+   "video_seed": 1511
   },
   {
    "lines": [
@@ -548,5 +547,8 @@
    "key_image": "key_SH15_S16.png",
    "plate_image": "plate_SH15_S16.png"
   }
+ ],
+ "retake": [
+  "S11"
  ]
 }

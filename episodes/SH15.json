@@ -254,7 +254,9 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S11"
+ ],
  "keys_only": false,
  "make_plates": false,
  "key_variants": 2,
@@ -658,7 +660,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the woman sleeps peacefully, her hand resting on the blanket, the lamp glows softly",
+   "motion": "the sleeping woman is alone in the quiet room; she breathes slowly under the blanket, her hand still on top; the lamp glows softly and everything else stays completely still",
    "frames": 57,
    "cast": [
     {
@@ -682,8 +684,7 @@
    ],
    "key_image": "key_SH15_S11.png",
    "plate_image": "plate_SH15_S11.png",
-   "lock_grow": 0.03,
-   "track": false
+   "video_seed": 1511
   },
   {
    "id": "S12",
