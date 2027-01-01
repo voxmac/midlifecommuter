@@ -334,3 +334,6 @@ action, not effort words that change the body.
   (e.g. nurse, delivery rider, cook, teacher, construction worker, taxi driver, office worker, shop owner, farmer, cleaner).
 - Outfits and places must vary per scene and fit each person's job/age; no repeated suit-and-briefcase look.
 - M may appear, but as one of many; new characters need new CAST runs on Kaggle (cheap) before keys.
+- Song themes too (user, 2027-01-01): each song is about a different person/job/age (a student before exams, a young job seeker,
+  a night-shift nurse, a delivery rider in the rain, a retiring father, a grandmother at the market...), not always the
+  middle-aged office dad. Lyrics, characters and places all follow that song's person. Keep ballad 7 : upbeat 3.
