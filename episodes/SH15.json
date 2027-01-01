@@ -254,7 +254,10 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [],
+ "retake": [
+  "S7",
+  "S8"
+ ],
  "keys_only": false,
  "make_plates": false,
  "key_variants": 2,
@@ -509,7 +512,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the man looks down at the bowl of rice on the table and presses his lips together",
+   "motion": "the man looks down at the table and presses his lips together, the briefcase stays low in his hand",
    "frames": 61,
    "cast": [
     {
@@ -526,7 +529,8 @@
    ],
    "must": [
     "table",
-    "lamp"
+    "lamp",
+    "briefcase"
    ],
    "avoid": [
     "Are there more than 1 people?",
@@ -547,7 +551,7 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the woman stretches her neck slowly and gives a small tired smile to herself",
+   "motion": "the woman rolls her shoulder slowly with her eyes closed, a calm relieved face with dry eyes",
    "frames": 85,
    "cast": [
     {

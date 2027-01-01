@@ -231,10 +231,11 @@
    ],
    "must": [
     "table",
-    "lamp"
+    "lamp",
+    "briefcase"
    ],
    "dressed_for_work": true,
-   "motion": "the man looks down at the bowl of rice on the table and presses his lips together",
+   "motion": "the man looks down at the table and presses his lips together, the briefcase stays low in his hand",
    "_id": "S7",
    "avoid": [
     "Are there more than 1 people?",
@@ -264,7 +265,7 @@
    "must": [
     "sink"
    ],
-   "motion": "the woman stretches her neck slowly and gives a small tired smile to herself",
+   "motion": "the woman rolls her shoulder slowly with her eyes closed, a calm relieved face with dry eyes",
    "_id": "S8",
    "avoid": [
     "Are there more than 1 people?",
@@ -544,5 +545,9 @@
    "key_image": "key_SH15_S16.png",
    "plate_image": "plate_SH15_S16.png"
   }
+ ],
+ "retake": [
+  "S7",
+  "S8"
  ]
 }
