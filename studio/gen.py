@@ -314,6 +314,8 @@ def shot_members(shot):
 
 CAMERA_WORDS = re.compile(r"\bcamera (tracks|follows|moves|pans|pulls|pushes|tilts|circles|zooms)\b", re.I)
 
+FEMALE_CHARS = {"wife", "grandma", "daughter", "jmom", "wm", "nurse", "teacher_f"}
+
 def wan_prompt(s):
     """Wan runs at cfg 1: the negative prompt does nothing and every word here pulls. Only what should be seen."""
     steady = "" if CAMERA_WORDS.search(s["motion"]) else ", the camera stays still"
@@ -321,8 +323,12 @@ def wan_prompt(s):
     # walked in). Say how many there are, singular for one.
     n = len([m for m in shot_members(s) if not m["char"].startswith("prop:")])
     if n == 1:
+        # SH15 S11: this said "he ... his hands" for the sleeping WIFE, and Wan walked a man in with a teacup (twice).
+        ch0 = [m for m in shot_members(s) if not m["char"].startswith("prop:")][0]["char"]
+        fem = ch0 in FEMALE_CHARS or ch0.startswith(("wife", "grandma", "daughter", "jmom", "wm", "girl", "woman"))
+        he, his = ("she", "her") if fem else ("he", "his")
         who = ("only one person is in the picture the whole time, the same face and design as in the first frame, "
-               "he stays where he stands and what he holds stays in his hands")
+               f"{he} stays where {he} is and what {he} holds stays in {his} hands")
     elif n > 1:
         num = {2: "two", 3: "three", 4: "four", 5: "five"}.get(n, str(n))
         who = (f"only these {num} people are in the picture the whole time, the same faces and designs as in the first frame, "
