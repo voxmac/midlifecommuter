@@ -569,6 +569,10 @@ def video_bg_estimate(key, base):
     est = cv2.inpaint(k8, hole, 9, cv2.INPAINT_TELEA)
     return cv2.GaussianBlur(est, (0, 0), 1.5).astype(np.float32)
 
+def cv2_blur(f):
+    import cv2
+    return cv2.GaussianBlur(f, (0, 0), 1.2).astype(np.float32)
+
 def hysteresis_matte(sm, f, bgest, plate=None):
     """bg_lock v8 matte (SH12 S15/S16): SAM 2's soft mask is coarse - the background around and between the people
     sits at 0.4-0.6 (blue ground blotches between the legs, a grey patch beside the head on the repainted plate).
@@ -718,6 +722,13 @@ def bg_lock(shot, key_png, video):
                 a = solid_matte(alpha[i], f, plateL)   # v7: no see-through limbs
                 a0_ = a
                 if not shot.get("matte_v7"): a = hysteresis_matte(alpha[i], f, bgEst, None if use_base else plateLb)   # v8
+                # v9 (SH15 S4/S10/S15, user: "transparent husband"): SAM 2's alpha drops the dark trousers and the brown
+                # briefcase against a rug or chair legs, and the clean plate showed through them - see-through legs/props.
+                # Inside the keyframe's own (slightly shrunk) silhouette, a pixel that differs from the clean plate is the
+                # character or what he holds: always solid there.
+                if not use_base and not shot.get("matte_v8"):
+                    dpl = np.abs(cv2_blur(f) - plateLb).mean(2)
+                    a = np.maximum(a, (ownCore & (dpl > 28)).astype(np.float32))
                 dd = os.environ.get("BGLOCK_DUMP")
                 if dd and i in (len(frames) // 4, len(frames) // 2):   # matte debugging (relock): SAM alpha | solid | after rim drop
                     Image.fromarray(np.concatenate([alpha[i].astype(np.uint8), (a0_ * 255).astype(np.uint8), (a * 255).astype(np.uint8),
