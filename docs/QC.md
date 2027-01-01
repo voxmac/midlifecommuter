@@ -327,3 +327,4 @@ action, not effort words that change the body.
 - Kaggle: songs, CAST cutouts, keyframes/plates only. Video animation (Wan) on Kaggle stays QUEUED forever (SH15 2026-12-23..26, also earlier) -> never send animation to Kaggle.
 - Lightning: video animation only, when monthly credits return.
 - SH15: all 16 keys + plates picked (assets/key_SH15_S*.png); next step = animate on Lightning (keys_only false, already set; drop kaggle_suffix).
+- 2027-01-01: Modal credits refilled. Split: Kaggle (auto, state/no_modal kept) = songs, CAST, keys/plates; Modal L40S (runner=modal, by hand) = Wan animation and retakes.

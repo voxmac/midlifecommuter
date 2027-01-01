@@ -273,9 +273,9 @@
   ],
   "made_for_kids": false
  },
- "gpu": "T4",
+ "gpu": "L40S",
  "kaggle_accel": "NvidiaTeslaT4",
- "kaggle_suffix": "-r4",
+ "kaggle_suffix": "",
  "lightning_gpu": "L40S",
  "lightning_interruptible": true,
  "shots": [
