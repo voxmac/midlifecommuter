@@ -328,3 +328,9 @@ action, not effort words that change the body.
 - Lightning: video animation only, when monthly credits return.
 - SH15: all 16 keys + plates picked (assets/key_SH15_S*.png); next step = animate on Lightning (keys_only false, already set; drop kaggle_suffix).
 - 2027-01-01: Modal credits refilled. Split: Kaggle (auto, state/no_modal kept) = songs, CAST, keys/plates; Modal L40S (runner=modal, by hand) = Wan animation and retakes.
+
+## Cast direction (user, 2027-01-01) - from SH16 on
+- Not M-centred. Each Short: a varied cast across ages (student, young adult, middle-aged, elderly) and jobs
+  (e.g. nurse, delivery rider, cook, teacher, construction worker, taxi driver, office worker, shop owner, farmer, cleaner).
+- Outfits and places must vary per scene and fit each person's job/age; no repeated suit-and-briefcase look.
+- M may appear, but as one of many; new characters need new CAST runs on Kaggle (cheap) before keys.
