@@ -360,7 +360,9 @@
     "Does the picture suddenly change into a different scene or camera angle?"
    ],
    "key_image": "key_SH15_S11.png",
-   "plate_image": "plate_SH15_S11.png"
+   "plate_image": "plate_SH15_S11.png",
+   "track": false,
+   "lock_grow": 0.03
   },
   {
    "lines": [
