@@ -1,0 +1,27 @@
+{
+ "type": "song",
+ "lang": "ko",
+ "voice": "male",
+ "time": "4",
+ "gpu": "T4",
+ "dit": "acestep-v15-sft",
+ "lm": "acestep-5Hz-lm-1.7B",
+ "steps": 50,
+ "cfg": 7.0,
+ "shift": 3.0,
+ "offload": true,
+ "id": "MC16",
+ "title": "오늘도 콜이 울린다",
+ "bpm": 118,
+ "key": "E major",
+ "duration": 60,
+ "seeds": [
+  16101,
+  16137,
+  16173,
+  16211
+ ],
+ "style": "bright upbeat Korean city pop funk, punchy drums, slap bass, bright brass stabs, handclaps, funky rhythm guitar and sparkling electric piano, a catchy sing-along chorus that starts at the very first second, one man sings alone: a bright clear young Korean male voice in his twenties, energetic and cheerful, perfectly on pitch, easy natural high notes in the chorus, playful rhythmic verses, the same young man from start to end, a short bright instrumental ending",
+ "lyrics": "[Chorus]\n오늘도 콜이 울린다 띵동\n헬멧 쓰고 달려간다\n비가 와도 눈이 와도\n따끈하게 배달 완료\n\n[Verse]\n엘리베이터 고장 난 날\n십오 층을 뛰어올랐죠\n숨이 턱 끝까지 차올라도\n문 앞에서 웃어 봐요\n\n[Bridge]\n고생 많으셨어요 그 한마디\n오늘 하루 다 녹았죠\n\n[Chorus]\n오늘도 콜이 울린다 띵동\n내일도 달려간다",
+ "note": "Song 16 (UPBEAT, 1 of the 7:3 block). New direction (user 2027-01-01): songs about different people/jobs/ages - this one is a young delivery rider in his twenties. 웃픈: the call rings 'ding-dong', helmet on, rain or snow he delivers it hot; the elevator is broken, he runs up 15 floors, out of breath but smiling at the door; warm end: 'thank you for your trouble' melts the whole day. Hook first at 1 s: 오늘도 콜이 울린다 띵동. 14 lines at 118 BPM, ~60 s. Recipe: 2B sft + 1.7B LM, 50 steps, CFG 7, shift 3 (pitch accuracy; Kaggle T4). Runs on Kaggle (songs), animation later on Modal."
+}
