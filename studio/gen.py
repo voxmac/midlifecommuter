@@ -182,6 +182,11 @@ BIBLE = {
     "friend": "Korean man in his late 40s, M's old school friend, chubby and cheerful, short hair, padded olive jacket over a hoodie, baseball cap",
     "grandma": "Korean grandmother in her mid 70s, M's mother, short permed grey hair, gentle wrinkled smiling face, floral blouse and a purple padded vest",
     "grandpa": "Korean grandfather in his late 70s, M's father, thin white hair, kind wrinkled face, beige jacket over a sweater, walking cane",
+    # SH16 (MC16 delivery rider) - varied cast, 2027-01-01
+    "rider": "Korean young man about 24, food delivery rider, yellow open-face helmet, yellow jacket over a blue top, dark grey pants, blue sneakers",
+    "nurse": "Korean woman about 30, hospital night-shift nurse, light blue scrubs and cap, white shoes",
+    "student": "Korean high school boy about 17, round glasses, grey school blazer with a striped tie, grey trousers",
+    "builder": "Korean construction worker in his mid 50s, white safety helmet, grey moustache, orange high-visibility vest over an orange shirt, jeans, brown boots",
 }
 
 def gen_image(prompt, neg=NEG_3D, w=None, h=None, seed=None, init=None, denoise=1.0, steps=30, cfg=6.0, prefix="img",
@@ -890,7 +895,9 @@ CAST_BG = (138, 143, 153)
 NAMES = {"pip": "duckling", "momo": "pink frog", "tock": "baby turtle", "bibi": "little pink cloud", "m": "middle-aged office worker man",
          "wife": "woman", "son": "boy", "daughter": "little girl", "junior": "young office worker", "boss": "older manager", "friend": "chubby man",
          "grandma": "grandmother", "grandpa": "grandfather", "mh": "middle-aged man with round glasses in a grey knit cardigan",
-         "jun": "young man in a grey hoodie", "wm": "woman in a beige blazer", "jmom": "older woman"}
+         "jun": "young man in a grey hoodie", "wm": "woman in a beige blazer", "jmom": "older woman",
+         "rider": "young delivery rider in a yellow jacket and yellow helmet", "nurse": "nurse in light blue scrubs",
+         "student": "high school boy in a grey school blazer", "builder": "older construction worker in a white safety helmet"}
 EDITS = {
     "sad": "Change only the facial expression: the {n} is crying sadly with big tears rolling down and a downturned mouth.",
     "laugh": "Change only the facial expression: the {n} is laughing out loud with joy, eyes squeezed shut into happy curves, mouth wide open.",
@@ -1010,7 +1017,18 @@ EDITS_WIFE = {
               "eyes closed, calm tired face, one hand resting on top of the blanket, only her head and that hand showing. "
               "Side view of the whole bed with its wooden frame, nothing else."),
 }
-EDITS_BY_CHAR = {"mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID, "wife": EDITS_WIFE}
+BAG = "a square black insulated delivery food bag with no letters"
+EDITS_RIDER = {
+    "bag": f"Make the {{n}} hold {BAG} in both hands at chest height, a bright friendly grin, ready to go. Same clothes and helmet. Full body from head to shoes.",
+    "phone": "Make the {n} hold a smartphone in his right hand at chest height and look at its screen with an excited eager grin. Same clothes and helmet. Full body from head to shoes.",
+    "stairs": f"Make the {{n}} run up a flight of stairs, one knee raised high, {BAG} in his right hand, a determined face with small sweat drops. Same clothes and helmet. Full body from head to shoes.",
+    "breath": f"Make the {{n}} bend forward with both hands on his knees, panting with his mouth open, tired but funny face, {BAG} on the floor by his feet. Same clothes and helmet. Full body from head to shoes.",
+    "give": f"Make the {{n}} hold {BAG} out forward with both hands as if handing it over, a warm polite smile. Same clothes and helmet. Full body from head to shoes.",
+    "moved": "Make the {n} put his right hand on his chest, eyes gently closed, a relieved happy moved smile. Same clothes and helmet, empty left hand. Full body from head to shoes.",
+}
+EDITS["bag_happy"] = "Make the {n} hold a brown paper takeaway food bag with no letters in both hands at chest height, a surprised delighted smile. Same clothes. Full body from head to shoes."
+EDITS["thank"] = "Make the {n} hold a brown paper takeaway food bag with no letters in both hands and bow a little, a warm grateful smile. Same clothes. Full body from head to shoes."
+EDITS_BY_CHAR = {"rider": EDITS_RIDER, "mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID, "wife": EDITS_WIFE}
 KEEP = " Keep exactly the same character design, colours, proportions and glossy 3D animated style. Plain light grey background."
 
 def cast_candidates_edit(spec, out_dir):

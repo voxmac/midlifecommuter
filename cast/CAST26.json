@@ -1,0 +1,69 @@
+{
+ "id": "CAST26",
+ "type": "cast",
+ "gpu": "T4",
+ "engine": "qwen_edit",
+ "chars": [
+  "rider",
+  "nurse",
+  "student",
+  "builder",
+  "grandma"
+ ],
+ "pairs": [
+  [
+   "rider",
+   "bag"
+  ],
+  [
+   "rider",
+   "phone"
+  ],
+  [
+   "rider",
+   "stairs"
+  ],
+  [
+   "rider",
+   "breath"
+  ],
+  [
+   "rider",
+   "give"
+  ],
+  [
+   "rider",
+   "moved"
+  ],
+  [
+   "nurse",
+   "sigh"
+  ],
+  [
+   "nurse",
+   "bag_happy"
+  ],
+  [
+   "student",
+   "sigh"
+  ],
+  [
+   "student",
+   "bag_happy"
+  ],
+  [
+   "builder",
+   "sigh"
+  ],
+  [
+   "builder",
+   "bag_happy"
+  ],
+  [
+   "grandma",
+   "thank"
+  ]
+ ],
+ "per_item": 2,
+ "note": "SH16 poses/expressions for the new varied cast."
+}
