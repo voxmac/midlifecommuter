@@ -4,12 +4,12 @@
  "song": "MC16",
  "pick": 4,
  "seconds": 61.0,
- "gpu": "T4",
+ "gpu": "L40S",
  "lead": "rider",
  "outro_sec": 4.0,
  "qc": false,
- "keys_only": true,
- "make_plates": true,
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 1,
  "thumb": {
   "text": [
@@ -54,7 +54,9 @@
     "puddle",
     "phone"
    ],
-   "motion": "the young rider looks at his phone, grins and nods quickly, ready to go, rain falls softly"
+   "motion": "the young rider looks at his phone, grins and nods quickly, ready to go, rain falls softly",
+   "key_image": "key_SH16_S1.png",
+   "plate_image": "plate_SH16_S1.png"
   },
   {
    "lines": [
@@ -75,7 +77,9 @@
    "must": [
     "lamp"
    ],
-   "motion": "the rider lifts the food bag a little and gives a bright thumbs-up grin"
+   "motion": "the rider lifts the food bag a little and gives a bright thumbs-up grin",
+   "key_image": "key_SH16_S2.png",
+   "plate_image": "plate_SH16_S2.png"
   },
   {
    "lines": [
@@ -96,7 +100,9 @@
    "must": [
     "lamp"
    ],
-   "motion": "the rider hugs the food bag close to keep it warm and smiles as snow falls gently"
+   "motion": "the rider hugs the food bag close to keep it warm and smiles as snow falls gently",
+   "key_image": "key_SH16_S3.png",
+   "plate_image": "plate_SH16_S3.png"
   },
   {
    "lines": [
@@ -117,7 +123,9 @@
    "must": [
     "counter"
    ],
-   "motion": "the tired nurse holds the warm food bag and breaks into a happy surprised smile"
+   "motion": "the tired nurse holds the warm food bag and breaks into a happy surprised smile",
+   "key_image": "key_SH16_S4.png",
+   "plate_image": "plate_SH16_S4.png"
   },
   {
    "lines": [
@@ -140,7 +148,9 @@
     "cone",
     "door"
    ],
-   "motion": "the rider looks at the closed elevator doors, his smile drops and his shoulders sag comically"
+   "motion": "the rider looks at the closed elevator doors, his smile drops and his shoulders sag comically",
+   "key_image": "key_SH16_S5.png",
+   "plate_image": "plate_SH16_S5.png"
   },
   {
    "lines": [
@@ -166,7 +176,9 @@
    "camera": {
     "move": "tilt_up",
     "amount": 0.06
-   }
+   },
+   "key_image": "key_SH16_S6.png",
+   "plate_image": "plate_SH16_S6.png"
   },
   {
    "lines": [
@@ -187,7 +199,9 @@
    "must": [
     "steps"
    ],
-   "motion": "the rider bends over with his hands on his knees, panting hard, then lifts his head and laughs weakly"
+   "motion": "the rider bends over with his hands on his knees, panting hard, then lifts his head and laughs weakly",
+   "key_image": "key_SH16_S7.png",
+   "plate_image": "plate_SH16_S7.png"
   },
   {
    "lines": [
@@ -208,7 +222,9 @@
    "must": [
     "door"
    ],
-   "motion": "the rider straightens up, fixes his helmet and puts on a big bright smile holding out the food bag"
+   "motion": "the rider straightens up, fixes his helmet and puts on a big bright smile holding out the food bag",
+   "key_image": "key_SH16_S8.png",
+   "plate_image": "plate_SH16_S8.png"
   },
   {
    "lines": [
@@ -239,7 +255,9 @@
    "must": [
     "door"
    ],
-   "motion": "the grandmother takes the food bag and bows a little with a warm grateful smile, the rider bows back"
+   "motion": "the grandmother takes the food bag and bows a little with a warm grateful smile, the rider bows back",
+   "key_image": "key_SH16_S9.png",
+   "plate_image": "plate_SH16_S9.png"
   },
   {
    "lines": [
@@ -260,7 +278,9 @@
    "must": [
     "hallway"
    ],
-   "motion": "the rider puts his hand on his chest, closes his eyes and smiles, deeply moved"
+   "motion": "the rider puts his hand on his chest, closes his eyes and smiles, deeply moved",
+   "key_image": "key_SH16_S10.png",
+   "plate_image": "plate_SH16_S10.png"
   },
   {
    "lines": [
@@ -280,7 +300,9 @@
    "must": [
     "table"
    ],
-   "motion": "the construction worker laughs happily and gives a big thumbs-up at lunchtime"
+   "motion": "the construction worker laughs happily and gives a big thumbs-up at lunchtime",
+   "key_image": "key_SH16_S11.png",
+   "plate_image": "plate_SH16_S11.png"
   },
   {
    "lines": [
@@ -301,7 +323,9 @@
    "must": [
     "desk"
    ],
-   "motion": "the tired student holds the food bag and his face lights up with a shy happy smile"
+   "motion": "the tired student holds the food bag and his face lights up with a shy happy smile",
+   "key_image": "key_SH16_S12.png",
+   "plate_image": "plate_SH16_S12.png"
   },
   {
    "lines": "outro",
@@ -357,7 +381,9 @@
    "must": [
     "flower"
    ],
-   "motion": "everyone smiles and waves together in the soft morning light"
+   "motion": "everyone smiles and waves together in the soft morning light",
+   "key_image": "key_SH16_S13.png",
+   "plate_image": "plate_SH16_S13.png"
   }
  ]
 }

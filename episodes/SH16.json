@@ -288,8 +288,8 @@
  "captions": true,
  "props": {},
  "retake": [],
- "keys_only": true,
- "make_plates": true,
+ "keys_only": false,
+ "make_plates": false,
  "key_variants": 1,
  "upload": {
   "title": "오늘도 콜이 울린다 띵동! 고장 난 엘리베이터, 15층 계단 뛰는 배달 라이더 | 응원송 #shorts",
@@ -306,7 +306,7 @@
   ],
   "made_for_kids": false
  },
- "gpu": "T4",
+ "gpu": "L40S",
  "kaggle_accel": "NvidiaTeslaT4",
  "kaggle_suffix": "",
  "lightning_gpu": "L40S",
@@ -341,7 +341,9 @@
    "must": [
     "puddle",
     "phone"
-   ]
+   ],
+   "key_image": "key_SH16_S1.png",
+   "plate_image": "plate_SH16_S1.png"
   },
   {
    "id": "S2",
@@ -371,7 +373,9 @@
    ],
    "must": [
     "lamp"
-   ]
+   ],
+   "key_image": "key_SH16_S2.png",
+   "plate_image": "plate_SH16_S2.png"
   },
   {
    "id": "S3",
@@ -401,7 +405,9 @@
    ],
    "must": [
     "lamp"
-   ]
+   ],
+   "key_image": "key_SH16_S3.png",
+   "plate_image": "plate_SH16_S3.png"
   },
   {
    "id": "S4",
@@ -431,7 +437,9 @@
    ],
    "must": [
     "counter"
-   ]
+   ],
+   "key_image": "key_SH16_S4.png",
+   "plate_image": "plate_SH16_S4.png"
   },
   {
    "id": "S5",
@@ -463,7 +471,9 @@
     "elevator",
     "cone",
     "door"
-   ]
+   ],
+   "key_image": "key_SH16_S5.png",
+   "plate_image": "plate_SH16_S5.png"
   },
   {
    "id": "S6",
@@ -494,7 +504,9 @@
    "must": [
     "stairs",
     "handrail"
-   ]
+   ],
+   "key_image": "key_SH16_S6.png",
+   "plate_image": "plate_SH16_S6.png"
   },
   {
    "id": "S7",
@@ -524,7 +536,9 @@
    ],
    "must": [
     "steps"
-   ]
+   ],
+   "key_image": "key_SH16_S7.png",
+   "plate_image": "plate_SH16_S7.png"
   },
   {
    "id": "S8",
@@ -554,7 +568,9 @@
    ],
    "must": [
     "door"
-   ]
+   ],
+   "key_image": "key_SH16_S8.png",
+   "plate_image": "plate_SH16_S8.png"
   },
   {
    "id": "S9",
@@ -595,7 +611,9 @@
    ],
    "must": [
     "door"
-   ]
+   ],
+   "key_image": "key_SH16_S9.png",
+   "plate_image": "plate_SH16_S9.png"
   },
   {
    "id": "S10",
@@ -625,7 +643,9 @@
    ],
    "must": [
     "hallway"
-   ]
+   ],
+   "key_image": "key_SH16_S10.png",
+   "plate_image": "plate_SH16_S10.png"
   },
   {
    "id": "S11",
@@ -655,7 +675,9 @@
    ],
    "must": [
     "table"
-   ]
+   ],
+   "key_image": "key_SH16_S11.png",
+   "plate_image": "plate_SH16_S11.png"
   },
   {
    "id": "S12",
@@ -685,7 +707,9 @@
    ],
    "must": [
     "desk"
-   ]
+   ],
+   "key_image": "key_SH16_S12.png",
+   "plate_image": "plate_SH16_S12.png"
   },
   {
    "id": "S13",
@@ -760,7 +784,9 @@
    "must": [
     "flower"
    ],
-   "key_seed": 1613
+   "key_seed": 1613,
+   "key_image": "key_SH16_S13.png",
+   "plate_image": "plate_SH16_S13.png"
   }
  ]
 }
