@@ -390,7 +390,8 @@
    ],
    "key_seed": 1520,
    "key_image": "key_SH15_S12.png",
-   "plate_image": "plate_SH15_S12.png"
+   "plate_image": "plate_SH15_S12.png",
+   "matte_v8": true
   },
   {
    "lines": [

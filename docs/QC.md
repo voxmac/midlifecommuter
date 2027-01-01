@@ -337,3 +337,6 @@ action, not effort words that change the body.
 - Song themes too (user, 2027-01-01): each song is about a different person/job/age (a student before exams, a young job seeker,
   a night-shift nurse, a delivery rider in the rain, a retiring father, a grandmother at the market...), not always the
   middle-aged office dad. Lyrics, characters and places all follow that song's person. Keep ballad 7 : upbeat 3.
+- bg_lock v9 (2027-01-01): inside the keyframe silhouette, pixels differing from the clean plate stay solid (fixed see-through
+  legs/briefcase, SH15 S4/S10/S15). Side effect: Wan's breath puff next to a face is kept too (SH15 S12) -> such shots use
+  "matte_v8": true. Check for grey puffs beside faces after v9.
