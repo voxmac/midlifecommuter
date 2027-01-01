@@ -254,9 +254,7 @@
  "tracker": false,
  "captions": true,
  "props": {},
- "retake": [
-  "S11"
- ],
+ "retake": [],
  "keys_only": false,
  "make_plates": false,
  "key_variants": 2,

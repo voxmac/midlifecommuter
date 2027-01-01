@@ -343,3 +343,4 @@ action, not effort words that change the body.
 - SH15 S11 (2027-01-01): Wan invented a man walking in with a teacup beside the sleeping wife (empty space at the right of the
   frame); bg_lock hid most of him but left see-through legs and ate half the blanket. Fix = re-render with "alone in the quiet
   room ... everything else stays completely still" + new video_seed. Check raw Wan (relock sheet) when a ghost appears.
+- wan_prompt (2027-01-01): a lone woman was described as 'he ... his hands' -> Wan added a man (SH15 S11 twice). Now she/her via FEMALE_CHARS; add new female characters there.
