@@ -1,0 +1,365 @@
+{
+ "id": "SH16",
+ "slug": "콜이울린다",
+ "song": "MC16",
+ "pick": 4,
+ "seconds": 61.0,
+ "gpu": "T4",
+ "lead": "rider",
+ "outro_sec": 4.0,
+ "qc": false,
+ "keys_only": true,
+ "make_plates": true,
+ "key_variants": 1,
+ "thumb": {
+  "text": [
+   "오늘도 콜이",
+   "울린다 띵동"
+  ]
+ },
+ "upload": {
+  "title": "오늘도 콜이 울린다 띵동! 고장 난 엘리베이터, 15층 계단 뛰는 배달 라이더 | 응원송 #shorts",
+  "description": "비가 와도 눈이 와도 따끈하게 배달 완료.\n엘리베이터 고장 난 날 십오 층을 뛰어오른 라이더에게 할머니가 건넨 한마디, \"고생 많으셨어요.\"\n\n🎵 오늘도 콜이 울린다 - MIDLIFE COMMUTER\n💬 오늘 문 앞에서 만난 라이더님께 한마디 남겨 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#배달라이더 #라이더 #응원송 #고생많으셨어요 #청년 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "배달 라이더",
+   "라이더",
+   "응원송",
+   "고생 많으셨어요",
+   "간호사",
+   "수험생",
+   "건설 노동자",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "note": "MC16 upbeat (v4). First song of the varied-cast direction: a 24-year-old delivery rider; nurse, student, builder, grandma as customers. Keys on Kaggle, animation on Modal.",
+ "scenes": [
+  {
+   "lines": [
+    0
+   ],
+   "plate": "a rainy Korean city street at night seen at eye level, wet asphalt with puddles reflecting warm shop lights, blurred neon glow, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "phone"
+    }
+   ],
+   "must": [
+    "puddle",
+    "phone"
+   ],
+   "motion": "the young rider looks at his phone, grins and nods quickly, ready to go, rain falls softly"
+  },
+  {
+   "lines": [
+    1
+   ],
+   "plate": "a Korean street corner at night under a warm street lamp, wet ground, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.6,
+      "cx": 0.45,
+      "foot": 0.97
+     },
+     "expr": "bag"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "motion": "the rider lifts the food bag a little and gives a bright thumbs-up grin"
+  },
+  {
+   "lines": [
+    2
+   ],
+   "plate": "a quiet Korean alley at night with soft snow falling, snow on the ground, warm windows of small houses, a street lamp, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "bag"
+    }
+   ],
+   "must": [
+    "lamp"
+   ],
+   "motion": "the rider hugs the food bag close to keep it warm and smiles as snow falls gently"
+  },
+  {
+   "lines": [
+    3
+   ],
+   "plate": "a Korean hospital nurse station at night seen at eye level, a long counter with a computer, soft white ceiling lights, a quiet corridor behind, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "nurse",
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "bag_happy"
+    }
+   ],
+   "must": [
+    "counter"
+   ],
+   "motion": "the tired nurse holds the warm food bag and breaks into a happy surprised smile"
+  },
+  {
+   "lines": [
+    4
+   ],
+   "plate": "a Korean apartment ground-floor lobby at night seen at eye level, two closed metal elevator doors, a yellow cone standing in front of them, tiled floor, fluorescent light, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.58,
+      "cx": 0.42,
+      "foot": 0.97
+     },
+     "expr": "bag"
+    }
+   ],
+   "must": [
+    "elevator",
+    "cone",
+    "door"
+   ],
+   "motion": "the rider looks at the closed elevator doors, his smile drops and his shoulders sag comically"
+  },
+  {
+   "lines": [
+    5
+   ],
+   "plate": "a Korean apartment concrete stairwell seen from below, grey steps going up, a green painted wall, a metal handrail, a dim ceiling light, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "stairs"
+    }
+   ],
+   "must": [
+    "stairs",
+    "handrail"
+   ],
+   "motion": "the rider runs on the spot up the stairs with quick determined steps, he stays in the same place in the picture, the food bag held tight",
+   "camera": {
+    "move": "tilt_up",
+    "amount": 0.06
+   }
+  },
+  {
+   "lines": [
+    6
+   ],
+   "plate": "a Korean apartment stairwell landing at night, grey concrete steps, a green painted wall, a dim light, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "breath"
+    }
+   ],
+   "must": [
+    "steps"
+   ],
+   "motion": "the rider bends over with his hands on his knees, panting hard, then lifts his head and laughs weakly"
+  },
+  {
+   "lines": [
+    7
+   ],
+   "plate": "a Korean apartment hallway on a high floor at night, a beige front door, a small doormat, warm ceiling light, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "give"
+    }
+   ],
+   "must": [
+    "door"
+   ],
+   "motion": "the rider straightens up, fixes his helmet and puts on a big bright smile holding out the food bag"
+  },
+  {
+   "lines": [
+    8
+   ],
+   "plate": "a Korean apartment doorway on a high floor at night seen from the hallway, an open beige front door, warm light from inside, a doormat, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.56,
+      "cx": 0.3,
+      "foot": 0.97
+     },
+     "expr": "give"
+    },
+    {
+     "char": "grandma",
+     "place": {
+      "h": 0.48,
+      "cx": 0.72,
+      "foot": 0.97
+     },
+     "expr": "thank",
+     "flip": true
+    }
+   ],
+   "must": [
+    "door"
+   ],
+   "motion": "the grandmother takes the food bag and bows a little with a warm grateful smile, the rider bows back"
+  },
+  {
+   "lines": [
+    9
+   ],
+   "plate": "a Korean apartment hallway on a high floor at night, warm ceiling light, a window view of city lights at the far end, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.6,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "moved"
+    }
+   ],
+   "must": [
+    "hallway"
+   ],
+   "motion": "the rider puts his hand on his chest, closes his eyes and smiles, deeply moved"
+  },
+  {
+   "lines": [
+    10
+   ],
+   "plate": "a Korean construction site at lunchtime on a sunny day, steel beams, stacked bricks, a small folding table, blue sky, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "builder",
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "bag_happy"
+    }
+   ],
+   "must": [
+    "table"
+   ],
+   "motion": "the construction worker holds the food bag and laughs happily"
+  },
+  {
+   "lines": [
+    11
+   ],
+   "plate": "a quiet Korean study cafe late at night, rows of wooden desks with desk lamps, bookshelves, warm dim light, no glass, no signs with letters",
+   "cast": [
+    {
+     "char": "student",
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97
+     },
+     "expr": "bag_happy"
+    }
+   ],
+   "must": [
+    "desk"
+   ],
+   "motion": "the tired student holds the food bag and his face lights up with a shy happy smile"
+  },
+  {
+   "lines": "outro",
+   "plate": "a Korean apartment entrance in the early morning with a small flower bed, soft sunrise light, trees, no glass, no signs with letters",
+   "key_seed": 1613,
+   "cast": [
+    {
+     "char": "nurse",
+     "place": {
+      "h": 0.44,
+      "cx": 0.19,
+      "foot": 0.95
+     },
+     "expr": "bag_happy"
+    },
+    {
+     "char": "student",
+     "place": {
+      "h": 0.44,
+      "cx": 0.36,
+      "foot": 0.96
+     },
+     "expr": "bag_happy"
+    },
+    {
+     "char": "rider",
+     "place": {
+      "h": 0.52,
+      "cx": 0.53,
+      "foot": 0.98
+     },
+     "expr": "moved"
+    },
+    {
+     "char": "builder",
+     "place": {
+      "h": 0.46,
+      "cx": 0.69,
+      "foot": 0.96
+     },
+     "expr": "bag_happy"
+    },
+    {
+     "char": "grandma",
+     "place": {
+      "h": 0.4,
+      "cx": 0.83,
+      "foot": 0.95
+     },
+     "expr": "thank",
+     "flip": true
+    }
+   ],
+   "must": [
+    "flower"
+   ],
+   "motion": "everyone smiles and waves together in the soft morning light"
+  }
+ ]
+}
