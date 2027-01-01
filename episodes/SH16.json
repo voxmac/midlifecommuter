@@ -481,7 +481,7 @@
    "cast": [
     {
      "char": "rider",
-     "expr": "stairs",
+     "expr": "bag",
      "flip": false,
      "place": {
       "h": 0.6,
@@ -638,12 +638,12 @@
     "move": "push",
     "amount": 0.04
    },
-   "motion": "the construction worker holds the food bag and laughs happily",
+   "motion": "the construction worker laughs happily and gives a big thumbs-up at lunchtime",
    "frames": 57,
    "cast": [
     {
      "char": "builder",
-     "expr": "bag_happy",
+     "expr": null,
      "flip": false,
      "place": {
       "h": 0.58,
@@ -736,7 +736,7 @@
     },
     {
      "char": "builder",
-     "expr": "bag_happy",
+     "expr": null,
      "flip": false,
      "place": {
       "h": 0.46,

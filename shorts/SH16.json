@@ -155,7 +155,7 @@
       "cx": 0.5,
       "foot": 0.97
      },
-     "expr": "stairs"
+     "expr": "bag"
     }
    ],
    "must": [
@@ -274,14 +274,13 @@
       "h": 0.58,
       "cx": 0.5,
       "foot": 0.97
-     },
-     "expr": "bag_happy"
+     }
     }
    ],
    "must": [
     "table"
    ],
-   "motion": "the construction worker holds the food bag and laughs happily"
+   "motion": "the construction worker laughs happily and gives a big thumbs-up at lunchtime"
   },
   {
    "lines": [
@@ -342,8 +341,7 @@
       "h": 0.46,
       "cx": 0.69,
       "foot": 0.96
-     },
-     "expr": "bag_happy"
+     }
     },
     {
      "char": "grandma",
