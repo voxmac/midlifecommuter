@@ -1,0 +1,28 @@
+{
+ "id": "CAST25",
+ "type": "cast",
+ "gpu": "T4",
+ "note": "SH16 (MC16 delivery rider) new varied cast - user 2027-01-01: different ages/jobs, not M-centred. Pick one master each.",
+ "design": {
+  "rider": {
+   "prompt": "stylized 3d animated movie character, Korean young man about 24 years old, food delivery motorbike rider, slim and energetic, short black hair, bright friendly grin, wearing an open-face blue scooter helmet with the visor up, bright yellow rain jacket with no letters or logos, black cargo pants, black sneakers, black gloves, empty hands, cartoon proportions",
+   "count": 4,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  },
+  "nurse": {
+   "prompt": "stylized 3d animated movie character, Korean woman about 30 years old, hospital night-shift nurse, hair tied back in a low bun, tired but kind smile, light blue nurse scrubs with a white cardigan, white nurse shoes, a name badge, empty hands, cartoon proportions",
+   "count": 3,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  },
+  "student": {
+   "prompt": "stylized 3d animated movie character, Korean high school boy about 17 years old, studying late, neat black hair, round glasses, navy school blazer uniform with a white shirt and striped tie, grey trousers, white sneakers, empty hands, cartoon proportions, shy smile",
+   "count": 3,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  },
+  "builder": {
+   "prompt": "stylized 3d animated movie character, Korean construction worker in his mid 50s, sturdy build, sun-tanned friendly face, short grey hair, white safety helmet, orange high-visibility vest over a dark blue work shirt, khaki work pants, brown work boots, empty hands, cartoon proportions, warm grin",
+   "count": 3,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  }
+ }
+}
