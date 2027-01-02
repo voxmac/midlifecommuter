@@ -220,9 +220,10 @@
     }
    ],
    "must": [
-    "door"
+    "door",
+    "bag"
    ],
-   "motion": "the rider straightens up, fixes his helmet and puts on a big bright smile holding out the food bag",
+   "motion": "the rider takes a deep breath at the door and breaks into a big bright smile, both hands keep holding the food bag out in front of him",
    "key_image": "key_SH16_S8.png",
    "plate_image": "plate_SH16_S8.png"
   },
@@ -385,5 +386,8 @@
    "key_image": "key_SH16_S13.png",
    "plate_image": "plate_SH16_S13.png"
   }
+ ],
+ "retake": [
+  "S8"
  ]
 }
