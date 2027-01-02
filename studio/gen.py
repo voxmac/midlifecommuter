@@ -187,6 +187,11 @@ BIBLE = {
     "nurse": "Korean woman about 30, hospital night-shift nurse, light blue scrubs and cap, white shoes",
     "student": "Korean high school boy about 17, round glasses, grey school blazer with a striped tie, grey trousers",
     "builder": "Korean construction worker in his mid 50s, white safety helmet, grey moustache, orange high-visibility vest over an orange shirt, jeans, brown boots",
+    # SH17 (MC17 market mother ballad)
+    "vmom": "Korean woman about 62, traditional market vegetable seller, grey hair in a headscarf band, grey quilted jacket, dark apron, baggy trousers",
+    "son35": "Korean man about 35, office worker, neat black hair, navy coat over a grey sweater, dark trousers, brown shoes",
+    "kidson": "Korean boy about 9, bowl-cut black hair, red puffer jacket, blue jeans, red sneakers, blue backpack",
+    "fishman": "Korean man about 55, traditional market fish seller, bald, round glasses, yellow apron over a blue shirt, rubber boots",
 }
 
 def gen_image(prompt, neg=NEG_3D, w=None, h=None, seed=None, init=None, denoise=1.0, steps=30, cfg=6.0, prefix="img",
@@ -897,7 +902,9 @@ NAMES = {"pip": "duckling", "momo": "pink frog", "tock": "baby turtle", "bibi": 
          "grandma": "grandmother", "grandpa": "grandfather", "mh": "middle-aged man with round glasses in a grey knit cardigan",
          "jun": "young man in a grey hoodie", "wm": "woman in a beige blazer", "jmom": "older woman",
          "rider": "young delivery rider in a yellow jacket and yellow helmet", "nurse": "nurse in light blue scrubs",
-         "student": "high school boy in a grey school blazer", "builder": "older construction worker in a white safety helmet"}
+         "student": "high school boy in a grey school blazer", "builder": "older construction worker in a white safety helmet",
+         "vmom": "grey-haired market vegetable seller mother in a grey quilted jacket and apron", "son35": "man in a navy coat",
+         "kidson": "little boy in a red puffer jacket", "fishman": "bald fish seller with glasses and a yellow apron"}
 EDITS = {
     "sad": "Change only the facial expression: the {n} is crying sadly with big tears rolling down and a downturned mouth.",
     "laugh": "Change only the facial expression: the {n} is laughing out loud with joy, eyes squeezed shut into happy curves, mouth wide open.",
@@ -1028,7 +1035,17 @@ EDITS_RIDER = {
 }
 EDITS["bag_happy"] = "Make the {n} hold a brown paper takeaway food bag with no letters in both hands at chest height, a surprised delighted smile. Same clothes. Full body from head to shoes."
 EDITS["thank"] = "Make the {n} hold a brown paper takeaway food bag with no letters in both hands and bow a little, a warm grateful smile. Same clothes. Full body from head to shoes."
-EDITS_BY_CHAR = {"rider": EDITS_RIDER, "mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID, "wife": EDITS_WIFE}
+EDITS_VMOM = {
+    "cold": "Make the {n} rub her bare hands together in front of her mouth and blow warm breath on them in the cold, a tired but gentle face, no basket. Same clothes. Full body from head to shoes.",
+    "wrap": "Make the {n} hold a small food container wrapped in a cloth bundle in both hands at her chest, a warm shy smile, no basket. Same clothes. Full body from head to shoes.",
+    "tired": "Make the {n} stand with slumped shoulders, eyes half closed, a tired worn-out face after a long day, empty hands, no basket. Same clothes. Full body from head to shoes.",
+    "smile": "Make the {n} smile warmly with soft crinkled eyes, empty hands together in front of her, no basket. Same clothes. Full body from head to shoes.",
+    "tear": "Make the {n} hold out both hands forward gently, a single tear on one cheek, a moved warm smile, no basket. Same clothes. Full body from head to shoes.",
+}
+EDITS_SON35 = {
+    "reach": "Make the {n} reach out both hands forward gently as if to hold someone's hands, a warm tender face with glistening eyes. Same clothes. Full body from head to shoes.",
+}
+EDITS_BY_CHAR = {"rider": EDITS_RIDER, "vmom": EDITS_VMOM, "son35": EDITS_SON35, "mh": EDITS_MH, "jun": EDITS_JUN, "wm": EDITS_WM, "daughter": EDITS_KID, "wife": EDITS_WIFE}
 KEEP = " Keep exactly the same character design, colours, proportions and glossy 3D animated style. Plain light grey background."
 
 def cast_candidates_edit(spec, out_dir):

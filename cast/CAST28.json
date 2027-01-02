@@ -1,0 +1,56 @@
+{
+ "id": "CAST28",
+ "type": "cast",
+ "gpu": "T4",
+ "engine": "qwen_edit",
+ "chars": [
+  "vmom",
+  "son35",
+  "kidson",
+  "fishman"
+ ],
+ "pairs": [
+  [
+   "vmom",
+   "cold"
+  ],
+  [
+   "vmom",
+   "wrap"
+  ],
+  [
+   "vmom",
+   "tired"
+  ],
+  [
+   "vmom",
+   "smile"
+  ],
+  [
+   "vmom",
+   "tear"
+  ],
+  [
+   "son35",
+   "sigh"
+  ],
+  [
+   "son35",
+   "smile"
+  ],
+  [
+   "son35",
+   "reach"
+  ],
+  [
+   "kidson",
+   "smile"
+  ],
+  [
+   "fishman",
+   "smile"
+  ]
+ ],
+ "per_item": 2,
+ "note": "SH17 poses."
+}
