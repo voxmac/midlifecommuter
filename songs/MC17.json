@@ -23,5 +23,6 @@
  ],
  "style": "classic emotional Korean ballad in the style of the great 2000s K-ballads, a memorable lyrical singable melody, warm grand piano, acoustic guitar, lush string section and cello, gentle drums from the second chorus, one man sings alone: a husky warm Korean male ballad voice in his 30s, perfectly in tune with clear accurate pitch, close and tender in the verse, the chorus soars naturally with a smooth heartfelt belt, holding back tears, deeply moving, the same man from start to end, a short piano ending",
  "lyrics": "[Chorus]\n엄마 손은 왜 늘 차가웠나요\n새벽 시장 바람 속에서\n\n[Verse]\n좌판 위에 쌓인 채소처럼\n당신의 하루는 무거웠죠\n남은 거 싸 왔다 웃던 그 밤\n그게 제일 맛있었어요\n\n[Chorus]\n엄마 손은 왜 늘 차가웠나요\n이제 내가 꼭 잡아 줄게요",
- "note": "Song 17 (BALLAD). Varied-people direction: a son in his 30s sings to his mother who has run a vegetable stall at the traditional market for decades. Hook first: 엄마 손은 왜 늘 차가웠나요. Tears only in one key scene. Recipe the user loves: XL sft + 4B LM, 50 steps, CFG 7, shift 3 -> too big for the Kaggle T4, so this song runs on Modal L40S (Kaggle keeps CAST/keys)."
+ "note": "Song 17 (BALLAD). Varied-people direction: a son in his 30s sings to his mother who has run a vegetable stall at the traditional market for decades. Hook first: 엄마 손은 왜 늘 차가웠나요. Tears only in one key scene. Recipe the user loves: XL sft + 4B LM, 50 steps, CFG 7, shift 3 -> too big for the Kaggle T4, so this song runs on Modal L40S (Kaggle keeps CAST/keys). | User picked v4 (2027-01-02).",
+ "pick": 4
 }

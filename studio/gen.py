@@ -319,7 +319,7 @@ def shot_members(shot):
 
 CAMERA_WORDS = re.compile(r"\bcamera (tracks|follows|moves|pans|pulls|pushes|tilts|circles|zooms)\b", re.I)
 
-FEMALE_CHARS = {"wife", "grandma", "daughter", "jmom", "wm", "nurse", "teacher_f"}
+FEMALE_CHARS = {"wife", "grandma", "daughter", "jmom", "wm", "nurse", "teacher_f", "vmom"}
 
 def wan_prompt(s):
     """Wan runs at cfg 1: the negative prompt does nothing and every word here pulls. Only what should be seen."""

@@ -1,0 +1,28 @@
+{
+ "id": "CAST27",
+ "type": "cast",
+ "gpu": "T4",
+ "note": "SH17 (MC17 market mother ballad) new cast.",
+ "design": {
+  "vmom": {
+   "prompt": "stylized 3d animated movie character, Korean woman about 62 years old, traditional market vegetable seller, short permed dark hair with grey streaks, warm weathered kind face, a thick padded floral vest over a maroon sweater, a dark apron, loose dark trousers, rubber boots, empty hands, cartoon proportions",
+   "count": 3,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  },
+  "son35": {
+   "prompt": "stylized 3d animated movie character, Korean man about 35 years old, office worker, neat short black hair, gentle face, navy wool coat over a grey sweater and white shirt collar, dark trousers, brown shoes, empty hands, cartoon proportions",
+   "count": 3,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  },
+  "kidson": {
+   "prompt": "stylized 3d animated movie character, Korean boy about 9 years old, round face, bowl-cut black hair, red puffer jacket, blue jeans, white sneakers, a small school backpack, empty hands, cartoon proportions, cheerful",
+   "count": 3,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  },
+  "fishman": {
+   "prompt": "stylized 3d animated movie character, Korean man about 55 years old, traditional market fish seller, bald head with a towel tied around it, big friendly grin, a long yellow rubber apron over a blue work shirt, black rubber boots, empty hands, cartoon proportions",
+   "count": 3,
+   "stylize": "Turn this person into a stylized 3D animated feature-film character like a modern Pixar or Disney movie: slightly larger head, big glossy expressive eyes, soft rounded friendly features, smooth stylized skin, warm cinematic lighting. Keep the same hairstyle, clothes and colours. Full body from head to shoes, standing, plain light grey background."
+  }
+ }
+}
