@@ -1,0 +1,868 @@
+{
+ "id": "SH17",
+ "slug": "엄마손",
+ "format": "mv",
+ "aspect": "9:16",
+ "lead": "vmom",
+ "song": {
+  "file": "MC17_v4",
+  "at": 0.0,
+  "skip": 11.06,
+  "sfx_vol": 0.0
+ },
+ "lyrics_tl": [
+  [
+   [
+    "엄마",
+    1.0,
+    2.4
+   ],
+   [
+    "손은",
+    2.4,
+    3.42
+   ],
+   [
+    "왜",
+    3.42,
+    3.8
+   ],
+   [
+    "늘",
+    3.8,
+    4.26
+   ],
+   [
+    "차가웠나요",
+    4.26,
+    6.18
+   ]
+  ],
+  [
+   [
+    "새벽",
+    6.18,
+    9.08
+   ],
+   [
+    "시장",
+    9.08,
+    10.04
+   ],
+   [
+    "바람",
+    10.04,
+    11.74
+   ],
+   [
+    "속에서",
+    11.74,
+    13.02
+   ]
+  ],
+  [
+   [
+    "좌판",
+    13.02,
+    15.98
+   ],
+   [
+    "위에",
+    15.98,
+    16.48
+   ],
+   [
+    "쌓인",
+    16.48,
+    17.56
+   ],
+   [
+    "채소처럼",
+    17.56,
+    18.92
+   ]
+  ],
+  [
+   [
+    "당신의",
+    21.6,
+    23.0
+   ],
+   [
+    "하루는",
+    23.0,
+    24.34
+   ],
+   [
+    "무거웠죠",
+    24.34,
+    26.42
+   ]
+  ],
+  [
+   [
+    "남은",
+    26.42,
+    29.36
+   ],
+   [
+    "거",
+    29.36,
+    29.6
+   ],
+   [
+    "싸",
+    29.6,
+    30.06
+   ],
+   [
+    "왔다",
+    30.06,
+    30.98
+   ],
+   [
+    "웃던",
+    30.98,
+    31.8
+   ],
+   [
+    "그",
+    31.8,
+    32.5
+   ],
+   [
+    "밤",
+    32.5,
+    33.1
+   ]
+  ],
+  [
+   [
+    "그게",
+    33.1,
+    35.92
+   ],
+   [
+    "제일",
+    35.92,
+    36.72
+   ],
+   [
+    "맛있었어요",
+    36.72,
+    39.2
+   ]
+  ],
+  [
+   [
+    "엄마",
+    44.3,
+    45.7
+   ],
+   [
+    "손은",
+    45.7,
+    46.74
+   ],
+   [
+    "왜",
+    46.74,
+    47.08
+   ],
+   [
+    "늘",
+    47.08,
+    47.48
+   ],
+   [
+    "차가웠나요",
+    47.48,
+    49.42
+   ]
+  ],
+  [
+   [
+    "이제",
+    49.42,
+    52.18
+   ],
+   [
+    "내가",
+    52.18,
+    53.08
+   ],
+   [
+    "꼭",
+    53.08,
+    54.1
+   ],
+   [
+    "잡아",
+    54.1,
+    54.62
+   ],
+   [
+    "줄게요",
+    54.62,
+    56.04
+   ]
+  ]
+ ],
+ "font": "Jua-Regular",
+ "font_url": "https://github.com/google/fonts/raw/main/ofl/jua/Jua-Regular.ttf",
+ "thumb": {
+  "layout": "split",
+  "font": "blackhan",
+  "colors": "mint",
+  "shot": "S17",
+  "text": [
+   "엄마 손은 왜",
+   "늘 차가웠나요"
+  ]
+ },
+ "brand": "MIDLIFE COMMUTER",
+ "cap_y": 0.83,
+ "cap_size": 60,
+ "cap_line": true,
+ "top_label": null,
+ "title_card": {
+  "font": "blackhan",
+  "colors": "mint",
+  "text": [
+   "엄마 손은 왜",
+   "늘 차가웠나요"
+  ],
+  "until": 4.5
+ },
+ "qc": false,
+ "budget_min": 220,
+ "wan_min": 8,
+ "hook": [],
+ "end_tag": "",
+ "loop_drop": false,
+ "chirps": false,
+ "tracker": false,
+ "captions": true,
+ "props": {},
+ "retake": [],
+ "keys_only": true,
+ "make_plates": true,
+ "key_variants": 2,
+ "upload": {
+  "title": "엄마 손은 왜 늘 차가웠나요… 새벽 시장 좌판 지킨 어머니께 | 발라드 #shorts",
+  "description": "새벽 시장 바람 속에서 좌판을 지킨 엄마.\n남은 거 싸 왔다며 웃던 그 밤, 그게 제일 맛있었어요.\n이제 내가 꼭 잡아 줄게요.\n\n🎵 엄마 손은 왜 늘 차가웠나요 - MIDLIFE COMMUTER\n💬 어머니 손 잡아 드린 게 언제인가요? 댓글로 남겨 주세요.\n\n가사는 사람이 쓰고, 음악(ACE-Step)과 그림은 AI와 함께 만들었습니다.\n\n#엄마 #시장 #어머니 #발라드 #감성 #MIDLIFECOMMUTER #shorts",
+  "tags": [
+   "엄마",
+   "어머니",
+   "시장",
+   "발라드",
+   "새벽시장",
+   "MIDLIFE COMMUTER"
+  ],
+  "made_for_kids": false
+ },
+ "gpu": "T4",
+ "kaggle_accel": "NvidiaTeslaT4",
+ "kaggle_suffix": "",
+ "lightning_gpu": "L40S",
+ "lightning_interruptible": true,
+ "shots": [
+  {
+   "id": "S1",
+   "slot": [
+    0.0,
+    0.85
+   ],
+   "plate": "a Korean traditional market vegetable stall at dawn seen at eye level, wooden crates of cabbages, radishes and green onions, a striped canvas awning, a bare light bulb hanging, blue dawn light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the mother rubs her cold hands together and blows warm breath on them, her breath misting faintly in the dawn cold",
+   "frames": 21,
+   "cast": [
+    {
+     "char": "vmom",
+     "expr": "cold",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "crates",
+    "bulb"
+   ],
+   "key_seed": 1701
+  },
+  {
+   "id": "S2",
+   "slot": [
+    0.85,
+    6.03
+   ],
+   "plate": "a Korean traditional market alley at dawn, rows of stalls with canvas awnings, boxes of fish on ice, a bare light bulb, blue dawn light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the fish seller next to her grins and waves a hand in greeting, the awnings sway a little in the wind",
+   "frames": 89,
+   "cast": [
+    {
+     "char": "fishman",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "boxes",
+    "bulb"
+   ]
+  },
+  {
+   "id": "S3",
+   "slot": [
+    6.03,
+    6.03
+   ],
+   "plate": "a Korean traditional market vegetable stall at dawn seen at eye level, wooden crates of cabbages, radishes and green onions, a striped canvas awning, a bare light bulb hanging, blue dawn light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "a cold wind blows, the mother hunches her shoulders and pulls her jacket tighter, the awning flaps",
+   "frames": 5,
+   "cast": [
+    {
+     "char": "vmom",
+     "expr": "tired",
+     "flip": false,
+     "place": {
+      "h": 0.58,
+      "cx": 0.42,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "crates",
+    "awning"
+   ],
+   "key_seed": 1701
+  },
+  {
+   "id": "S4",
+   "slot": [
+    6.03,
+    12.87
+   ],
+   "plate": "a Korean traditional market alley in the morning, stalls with vegetables and fruit, canvas awnings, soft light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "an old customer smiles warmly and nods at the stall",
+   "frames": 117,
+   "cast": [
+    {
+     "char": "grandma",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.5,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "stalls"
+   ]
+  },
+  {
+   "id": "S5",
+   "slot": [
+    12.87,
+    12.87
+   ],
+   "plate": "a Korean traditional market vegetable stall at dawn seen at eye level, wooden crates of cabbages, radishes and green onions, a striped canvas awning, a bare light bulb hanging, blue dawn light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the mother smiles gently and straightens a bundle of green onions on the crate",
+   "frames": 5,
+   "cast": [
+    {
+     "char": "vmom",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.55,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "crates"
+   ],
+   "key_seed": 1701
+  },
+  {
+   "id": "S6",
+   "slot": [
+    12.87,
+    21.45
+   ],
+   "plate": "a Korean traditional market vegetable stall in the afternoon, crates of cabbages and radishes, a striped canvas awning, warm sunlight, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the little boy with a school backpack smiles brightly and waves, just home from school",
+   "frames": 121,
+   "cast": [
+    {
+     "char": "kidson",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.42,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "crates"
+   ]
+  },
+  {
+   "id": "S7",
+   "slot": [
+    21.45,
+    21.45
+   ],
+   "plate": "a Korean traditional market at dusk, stalls being closed with covers, a bare light bulb, orange evening sky, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the mother sighs deeply and rubs her lower back after the long day",
+   "frames": 5,
+   "cast": [
+    {
+     "char": "vmom",
+     "expr": "tired",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "bulb",
+    "stalls"
+   ]
+  },
+  {
+   "id": "S8",
+   "slot": [
+    21.45,
+    26.27
+   ],
+   "plate": "a narrow Korean alley at night with old houses, a street lamp, a low wall, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the tired mother stands under the street lamp and slowly lifts her head, a faint smile",
+   "frames": 85,
+   "cast": [
+    {
+     "char": "vmom",
+     "expr": "tired",
+     "flip": true,
+     "place": {
+      "h": 0.54,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "lamp",
+    "wall"
+   ]
+  },
+  {
+   "id": "S9",
+   "slot": [
+    26.27,
+    26.27
+   ],
+   "plate": "the front door of a small old Korean home at night seen from inside, a wooden door open, warm light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the mother comes home and lifts the wrapped food bundle with a bright shy smile",
+   "frames": 5,
+   "cast": [
+    {
+     "char": "vmom",
+     "expr": "wrap",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "door"
+   ]
+  },
+  {
+   "id": "S10",
+   "slot": [
+    26.27,
+    32.95
+   ],
+   "plate": "a small old Korean home at night, a low wooden folding table on a warm yellow floor mat, a small lamp, a cupboard, warm dim light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the little boy's face lights up with a big happy grin",
+   "frames": 113,
+   "cast": [
+    {
+     "char": "kidson",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.42,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "table",
+    "lamp"
+   ],
+   "key_seed": 1709
+  },
+  {
+   "id": "S11",
+   "slot": [
+    32.95,
+    32.95
+   ],
+   "plate": "a small old Korean home at night, a low wooden folding table on a warm yellow floor mat, a small lamp, a cupboard, warm dim light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the boy laughs happily at the table while his mother watches him with a gentle smile",
+   "frames": 5,
+   "cast": [
+    {
+     "char": "kidson",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.42,
+      "cx": 0.4,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "vmom",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.54,
+      "cx": 0.68,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "table",
+    "lamp"
+   ],
+   "key_seed": 1709
+  },
+  {
+   "id": "S12",
+   "slot": [
+    32.95,
+    44.15
+   ],
+   "plate": "a small old Korean home at night, a low wooden folding table on a warm yellow floor mat, a small lamp, a cupboard, warm dim light, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the mother smiles softly, her tired eyes crinkling with quiet happiness",
+   "frames": 121,
+   "cast": [
+    {
+     "char": "vmom",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "table",
+    "lamp"
+   ],
+   "key_seed": 1709
+  },
+  {
+   "id": "S13",
+   "slot": [
+    44.15,
+    44.15
+   ],
+   "plate": "a Korean city street in the evening today, office buildings, street lamps, a bus stop bench, soft blue dusk, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the grown-up son stops on the street and looks down, remembering, with a quiet sigh",
+   "frames": 5,
+   "cast": [
+    {
+     "char": "son35",
+     "expr": "sigh",
+     "flip": false,
+     "place": {
+      "h": 0.58,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "lamps",
+    "bench"
+   ]
+  },
+  {
+   "id": "S14",
+   "slot": [
+    44.15,
+    49.27
+   ],
+   "plate": "the entrance of a Korean traditional market in the evening, a stone path, rows of stalls with canvas awnings in the distance, warm bulbs, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the son stands at the market entrance and gazes ahead at the stalls, his eyes soft",
+   "frames": 89,
+   "cast": [
+    {
+     "char": "son35",
+     "expr": "sigh",
+     "flip": false,
+     "place": {
+      "h": 0.56,
+      "cx": 0.5,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "stalls",
+    "bulbs"
+   ]
+  },
+  {
+   "id": "S15",
+   "slot": [
+    49.27,
+    49.27
+   ],
+   "plate": "a Korean traditional market vegetable stall in the evening, crates of cabbages and radishes, a striped canvas awning, a warm bare bulb, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "the son gently takes his mother's hands in his, she smiles with a single tear on her cheek",
+   "frames": 5,
+   "cast": [
+    {
+     "char": "son35",
+     "expr": "reach",
+     "flip": false,
+     "place": {
+      "h": 0.58,
+      "cx": 0.36,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "vmom",
+     "expr": "tear",
+     "flip": true,
+     "place": {
+      "h": 0.52,
+      "cx": 0.66,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "crates",
+    "bulb"
+   ],
+   "key_seed": 1715
+  },
+  {
+   "id": "S16",
+   "slot": [
+    49.27,
+    56.34
+   ],
+   "plate": "a Korean traditional market vegetable stall in the evening, crates of cabbages and radishes, a striped canvas awning, a warm bare bulb, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "mother and son smile at each other warmly under the soft bulb light",
+   "frames": 121,
+   "cast": [
+    {
+     "char": "son35",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.58,
+      "cx": 0.38,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "vmom",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.52,
+      "cx": 0.64,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "crates",
+    "bulb"
+   ],
+   "key_seed": 1715
+  },
+  {
+   "id": "S17",
+   "slot": [
+    56.34,
+    50.94
+   ],
+   "plate": "a Korean traditional market alley in the bright morning, stalls with vegetables and fish, canvas awnings, soft sunshine, no glass, no signs with letters",
+   "camera": {
+    "move": "push",
+    "amount": 0.04
+   },
+   "motion": "everyone smiles warmly together in the morning market",
+   "frames": -79,
+   "cast": [
+    {
+     "char": "fishman",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.48,
+      "cx": 0.2,
+      "foot": 0.96,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "vmom",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.48,
+      "cx": 0.42,
+      "foot": 0.97,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "son35",
+     "expr": "smile",
+     "flip": false,
+     "place": {
+      "h": 0.54,
+      "cx": 0.6,
+      "foot": 0.98,
+      "shadow": 0.45
+     }
+    },
+    {
+     "char": "grandma",
+     "expr": "smile",
+     "flip": true,
+     "place": {
+      "h": 0.44,
+      "cx": 0.8,
+      "foot": 0.96,
+      "shadow": 0.45
+     }
+    }
+   ],
+   "must": [
+    "stalls"
+   ],
+   "key_seed": 1717
+  }
+ ]
+}
